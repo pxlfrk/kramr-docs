@@ -12,6 +12,70 @@ Dieselbe Liste zeigt die Anwendung den Administratoren in den Einstellungen unte
 
 <!-- release-notes:start - generated from CHANGELOG.md, do not edit -->
 
+## Version 1.10.0 (27.11.2026)
+
+Schlagworte: Tarife · Leihschein · Rücksprache · Ansprechpersonen · amosWEB
+
+### Neue Funktionen
+
+- 📦 Jedes Material hat je Tarif einen eigenen Preis und eine eigene Verleihbarkeit; Formular, Bestandsübersicht (Preisspalten im Menü „Ansicht“), Sammelbearbeitung, CSV, Einbettung und amosWEB-Zuordnung folgen der Tarifliste, und ein neuer Tarif ist zunächst überall verleihbar und kostenlos.
+- 📦 An Kategorien und Material lässt sich eine Ansprechperson aus dem Verzeichnis eintragen, keine Person wählen oder die der übergeordneten Kategorie erben; das Material zeigt, wer gilt und woher, und beim Löschen einer Person nennt kramr, wie viele Stellen danach wieder erben.
+- 📦 Das Material zeigt unter den Preisen, mit welchem amosWEB-Artikel es abgerechnet wird.
+- 📋 Jede Ausleihe wählt einen Tarif oder die Eigennutzung, ohne Vorgabe; ihr Preis bleibt, auch wenn der Tarif später umbenannt oder archiviert wird, und ein Tarifwechsel vor der Abholung legt die Positionen neu fest. Übersicht, Kalender, Packliste, Anfrage-Übernahme und Historie nennen den Tarif, und hinter dem Ausleiher steht seine Organisation.
+- 📋 Wer Material anfragt, wählt seinen Tarif selbst anhand der öffentlichen Beschreibung; die Geschäftsstelle sieht den Wunsch bei der Übernahme vorbelegt und bestätigt oder ändert ihn.
+- 📋 Die Genehmigung einer Ausleihe hält den Leihschein als Revision fest; er lässt sich im Buchungsdetail als PDF mit Unterschriftsfeld und Ausleihbedingungen ansehen, nach „Zurück zu Entwurf“ als „nicht mehr gültig“.
+- 📋 Bei der Genehmigung bekommt der Ausleihkontakt den Leihschein per E-Mail und bestätigt ihn mit einem Klick; das Buchungsdetail zeigt, ob und wie bestätigt wurde, die Sachbearbeitung kann eine Bestätigung vor Ort (Papier oder mündlich) eintragen, und ohne Bestätigung bleibt die Abholung mit Hinweis möglich.
+- 📋 Ändert sich eine genehmigte Ausleihe, zeigt das Buchungsdetail die Änderungen vorher und nachher, und „Kontakt informieren“ schickt genau eine Mail mit dem neuen Leihschein; Zusatzkosten und Stornierungen erfährt der Kontakt ebenfalls per Mail, ohne neu bestätigen zu müssen.
+- 📋 Braucht Material eine Rücksprache (festgelegt an Kategorie und Material), zeigt die Buchung die Karte „Rücksprache“ mit der Ansprechperson; „Rücksprache gehalten“ vermerkt das Gespräch mit Notiz, wer ohne Vermerk genehmigt, bestätigt das ausdrücklich, und die Übernahme einer Anfrage weist darauf hin.
+- 📋 Statt anzurufen, schickt die Geschäftsstelle der Ansprechperson eine Zusammenfassung ihrer Positionen per Mail; die Person bestätigt oder lehnt über den Link ab (mit Begründung), gibt bei Bedarf eine Anmerkung und eine Auflage für die Packliste mit, und die Geschäftsstelle wird benachrichtigt.
+- 📋 Ändern sich nach Antwort oder Vermerk Zeitraum, Ausleiher oder die Positionen der Person, zeigt die Rücksprache „Veraltet“ mit den Änderungen und verlangt beim Genehmigen wieder die Bestätigung; bei der Abholung ist eine ungeklärte Rücksprache nur ein Hinweis, und die Einbettung sagt am Material, dass eine Rücksprache die Bearbeitung verlängern kann.
+- 📋 Unter „Öffnungszeiten“ hinterlegt ein Admin, wann die Geschäftsstelle besetzt ist, mit Bundesland, kirchlichen Feiertagen und Ausnahmen wie Betriebsferien. Fällt ein Abhol- oder Rückgabetermin nicht hinein, nennt kramr den Grund und verlangt beim Setzen, Ändern, Genehmigen und Übernehmen eine Bestätigung; die Buchungsübersicht zeigt den Hinweis und filtert danach.
+- 📋 Wer eine Anfrage übernimmt, ablehnt oder einen Anfrage-Link ausstellt, sieht vorher, welche E-Mail an wen hinausgeht; das Buchungsdetail zeigt unter „Mitteilungen“, wann sie gesendet wurde, und die Einstellungen erklären unter „Wann erfährt der Kontakt was?“ alle Anlässe.
+- ⚙️ Unter „Tarife“ pflegt ein Admin bis zu sechs Tarife (anfangs „Intern“ und „Extern“): umbenennen, ergänzen, ordnen, archivieren und wieder aktivieren; ein schon verwendeter Tarif wird beim Löschen archiviert.
+- ⚙️ Jeder Tarif trägt eine öffentliche Beschreibung, für wen er gilt, und einen internen Hinweis, wie die Sachbearbeitung im Zweifel entscheidet; die Tarifwahl in Buchung und Anfrage-Übernahme zeigt beides, und der Hinweis erreicht nie die Rolle „nur lesen“.
+- ⚙️ Unter „Ausleihbedingungen“ pflegen Admins einen Bedingungstext in Fassungen, mit Entwurf, Vorschau und Veröffentlichen; wer eine Anfrage einreicht, bestätigt die gültige Fassung, und Fassung und Zeitpunkt stehen an der Anfrage.
+- ⚙️ Unter „Ansprechpersonen“ pflegt ein Admin ein Verzeichnis von Personen, die zu Material Auskunft geben (Name, Funktion, E-Mail, Handynummer, Foto), mit einer Standardperson, die sich erst löschen lässt, wenn eine andere gewählt ist.
+- ⚙️ Eine Einbettung kann im Materialdetail unter „Bei Fragen“ die Ansprechperson zeigen: Der Admin schaltet das je Einbettung ein (Vorgabe aus) und hakt an der Person an, ob Name, Foto, E-Mail und Handynummer öffentlich sind; gezeigt wird nur, was beides erlaubt.
+- ⚙️ Wer ohne Rolle angemeldet ist, sieht auf der Seite „Kein Zugriff“, an wen er sich wenden kann: Admins lassen sich in der Nutzerverwaltung als Ansprechperson für Berechtigungen markieren, und in den Einstellungen steht ein Hinweistext der Organisation.
+- ⚙️ Unter „Integrationen“ schaltet ein Admin das amosWEB-Modul ein, verbindet kramr mit einem Mandanten, erneuert oder beendet die Verbindung und hinterlegt die Angaben für Rechnungen; ohne Zugangsdaten in der Umgebung bleibt das Modul aus.
+- ⚙️ In den amosWEB-Einstellungen trägt ein Admin Artikelgruppen mit Bezeichner ein, wählt einen Fallback-Artikel und Artikel für Beschädigung, Verschmutzung und Verlust und ordnet jedem Material mit Preis einen Artikel zu; kramr gleicht jeden Morgen ab und meldet, wenn ein verwendeter Artikel nicht mehr nutzbar ist.
+
+### Verbesserungen
+
+- 📦 Die Kategorien stehen wie die Standorte als Tabelle mit Verbindungslinien, und „Unterkategorie“ legt direkt eine Kategorie unter der gewählten an.
+- 📋 Die Karte „Status“ oben in der Buchung zeigt den Verlauf von Entwurf bis Zurückgegeben samt Bezahlung; Konflikt, überfällig und unvollständig stehen am betroffenen Schritt und führen zur passenden Karte. Termine nennen den Wochentag, die Bemerkung steht bei „Wer und wann“, beim Bearbeiten kommen die Stammdaten zuerst, und eine Position mit zu wenig Bestand trägt ein Warnzeichen.
+- 📋 In den Materialpositionen einer Buchung mit Konflikt trägt jede betroffene Position das Kennzeichen „Konflikt“, auch wenn dasselbe Material mehrfach gebucht ist oder in einem Set steckt.
+- 📋 Die Aktionen einer Buchung stehen in Gruppen (vorwärts, bearbeiten, zurück) mit „Stornieren“ zuletzt und ohne Symbole; „Wird sofort gespeichert“ steht als ruhiger Text hinter der Kartenüberschrift.
+- 📋 Beim Speichern eines unvollständigen Buchungs- oder Kontaktformulars meldet jedes fehlende Pflichtfeld sich in der eingestellten Sprache, die Aktionsbox nennt die Zahl, und der Cursor springt ins erste Feld.
+- 📋 Dialoge mit Eingabe sind breiter, bauen ihr Feld wie jedes Formular auf und nennen im Titel, worauf sie wirken – „Buchung B26-3 stornieren“, „Anfrage von … ablehnen“, „Kontakt … anonymisieren“.
+- 📋 E-Mail-Adressen und Telefonnummern in Tabellen stehen in Textfarbe und werden erst beim Darüberfahren oder Fokussieren unterstrichen; Buchungsnummer und Ausleiher bleiben fette Verweise.
+- 👤 Beim Anonymisieren eines Kontakts werden auch Name und E-Mail auf Leihscheinen und Bestätigungen ersetzt; Buchungsnummer, Zeitpunkt, Fassung und Prüfsumme bleiben als Nachweis.
+- ⚙️ Der Betreiber kann die Instanz als „development“ oder „demo“ kennzeichnen; dann zeigt die Oberfläche dauerhaft eine Leiste über der Kopfzeile und der Tab-Titel ein Präfix, damit niemand sie für die echte Instanz hält.
+- ⚙️ Die Einbettung zeigt in der Verwaltung ihre Adresse zum Kopieren, und mit `?single` öffnet sich die Seite eines Materials ohne „Zurück zur Übersicht“; so lässt sich beides ohne iFrame verlinken.
+- ⚙️ Kann der Anmeldedienst E-Mail-Adressen nicht als bestätigt melden, kann der Betreiber kramr ausdrücklich erlauben, sie trotzdem zu übernehmen, damit die Personen ihre Mails bekommen; die Betreiberdoku nennt das Risiko.
+- 🖥️ kramr hat ein neues Zeichen: ein orangefarbener Anhänger, dessen Spitze ein „k“ bildet, in der Kopfzeile, auf der Anmeldeseite, im Browser-Tab und in den E-Mails.
+- 🖥️ Kartenüberschriften stehen größer und kräftiger, alle Tabellenköpfe haben denselben Stil, und nur die sortierte Spalte ist hervorgehoben.
+- 🖥️ Tabellen in Karten (Materialpositionen, Bezahlung, Sets) laufen bis zum Kartenrand, und im Material trennen Linien statt Kästen die Parameter und Preisgruppen.
+- 🖥️ In Tabellen hebt sich die Zeile unter dem Mauszeiger und beim Tastaturfokus ab, Mengen, Preise und Beträge stehen rechtsbündig mit gleich breiten Ziffern, und im Bestand ist eine ausgewählte Zeile eingefärbt.
+- 🖥️ Blau steht nur noch für Bedienbares und Aktuelles: Tarif-Kennzeichen und gleichbleibende Hinweise im Buchungsformular sind neutral, und die gewählte Ansicht („Tabelle“ oder „Kalender“) ist hell hinterlegt statt gefüllt.
+- 🖥️ Auswahlfelder, Filter-Chips und Schaltflächen sind einheitlicher: ein Auswahlbaustein, eckigere Chips mit deutlichem Zustand „an“, das Sperren-Filter trägt sein Wort, die Buchungssuche eine Lupe, und Farbwechsel laufen kurz und entfallen bei reduzierter Bewegung.
+- 🖥️ Eingabefelder haben einen deutlicheren Rahmen, und deaktivierte Schaltflächen, Filter und Felder bleiben lesbar.
+- 🖥️ Buchungen, Bestand, Kontakte und Anfragen zeigen Titel, Suche und „… anlegen“ sofort und behalten sie beim Laden und bei einem Fehler; nur die Tabelle weicht dem Platzhalter oder der Fehlermeldung.
+- 🖥️ Auch Material und der kurze Kontaktdialog melden fehlende Pflichtfelder am Feld, nach dem ersten Speichern erneut beim Verlassen des Feldes, und alle einzeiligen Tabellenzeilen sind gleich hoch.
+- 🖥️ Auf dem Smartphone verschiebt sich das Changelog nicht mehr seitlich, „Als abgeholt markieren“ bleibt einzeilig, und im Buchungsformular stehen Abhol- und Rückgabetermin untereinander statt sich zu überlappen.
+- 🖥️ Das Changelog nutzt die ganze Breite: links springt eine Leiste zu jeder Version ab 1.0, Einträge stehen enger, der Fachbereich ist ein Symbol mit Legende unter dem Titel, „Läuft gerade“ steht hervorgehoben im Seitenkopf, und eine Version kann Schlagworte tragen, die auch eingeklappt zu sehen sind.
+
+### Fehlerbehebungen
+
+- 📋 Eine Anfrage für eine Person der eigenen Organisation lässt sich jetzt übernehmen; die Buchung erhält die Verleihart Eigennutzung und die gewählte zuständige Person.
+- 📋 Mehrere Hinweise in der Karte „Status“ einer Buchung überlappen sich nicht mehr: Jeder bricht innerhalb seines Schritts um und bleibt vollständig lesbar.
+- ⚙️ Im Dialog „Artikelgruppe hinzufügen“ bricht die Schaltfläche „Artikel anzeigen“ nicht mehr um.
+- ⚙️ Bei Anmeldediensten, deren Adresse keinen Pfad hat (etwa Pocket ID oder Google), wird der erste Administrator wieder eingerichtet, und beim Wechsel der Rollenquelle zurück auf die eingebaute Nutzerverwaltung behält er seine Rolle.
+
+### Unter der Haube
+
+- ⚙️ Die alten Preis- und Verleihbarkeitsfelder des Materials sind entfernt, weil alles über Tarife läuft; zurück auf eine Version vor den Tarifen geht es nur über das Backup.
+
 ## Version 1.9.0 (29.10.2026)
 
 ### Neue Funktionen

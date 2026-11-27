@@ -90,12 +90,25 @@ Ein Neustart während einer Störung des Anbieters führt also nicht zu einem Co
 Klartext-HTTP ist nur für eine Adresse auf demselben Rechner erlaubt, gedacht für Tests.
 Jede andere `http://`-Adresse als `KRAMR_OIDC_ISSUER_URL` oder `KRAMR_SERVER_PUBLIC_URL` lehnt kramr beim Start ab und nennt die Variable.
 
-**Der Anbieter muss die E-Mail-Adresse als bestätigt melden.**
+**Der Anbieter muss die E-Mail-Adresse als bestätigt melden** (Ausnahme: siehe „Anbieter ohne bestätigte Adressen“ unten).
 kramr nimmt die Adresse aus dem ID-Token nur über, wenn dort `"email_verified": true` steht und der Scope `email` freigegeben ist.
 Sonst bleibt die Adresse des Kontos leer, auch eine früher gespeicherte verschwindet bei der nächsten Anmeldung, und die Person bekommt keine Mails.
 Das Log nennt es mit dem Satz „carries an e-mail address that is not verified“ bzw. „not marked verified“.
 Prüfen kannst du es, indem du dich einmal anmeldest und in der Nutzerverwaltung nachsiehst, ob die Adresse erscheint.
 Liefert dein Anbieter den Claim nicht, stelle ihn dort ein (bei vielen heißt die Option „E-Mail bestätigt“ oder „Email verified“).
+
+### Anbieter ohne bestätigte Adressen
+
+Manche Anbieter können eine Adresse nur über einen eigenen Mailversand bestätigen, der in kleinen Installationen oft fehlt, oder liefern `email_verified` gar nicht.
+Für diesen Fall gibt es `KRAMR_OIDC_TRUST_UNVERIFIED_EMAIL=true`.
+Damit übernimmt kramr die Adresse aus `email` auch bei `"email_verified": false` und bei fehlendem Claim, unabhängig von der Rollenquelle.
+Beim Start schreibt kramr einmal eine Warnung ins Log, dass die Variable gesetzt ist; die Warnung bei jeder Anmeldung entfällt.
+
+**Das Risiko:** Die Adresse ist Ziel von Benachrichtigungen mit Buchungsdaten.
+Kann sich jemand beim Anbieter selbst registrieren oder die Adresse seines Kontos selbst ändern und dabei eine beliebige Adresse eintragen, bekommt er die Mails dieser Adresse.
+Setze die Variable deshalb nur, wenn ausschließlich du als Betreiber Konten und Adressen beim Anbieter anlegst und änderst.
+Schalte dafür die Selbstregistrierung ab (bei Pocket ID etwa `ALLOW_USER_SIGNUPS` nicht auf `open`) und ebenso die Möglichkeit, das eigene Konto samt E-Mail-Adresse selbst zu bearbeiten.
+Kann dein Anbieter Adressen bestätigen, ist das der bessere Weg.
 
 Die Anmelde-Routen haben ein eigenes Rate-Limit (`KRAMR_AUTH_RATE_LIMIT`); die Abfrage der eigenen Sitzung (`GET /api/auth/session`) zählt nicht mit.
 Der Zähler liegt im Arbeitsspeicher des Prozesses und läuft je Client-Adresse.

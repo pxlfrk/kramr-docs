@@ -39,6 +39,10 @@ einer Transaktion und hinterlässt keinen halben Stand.
 - **Redirect-URI:** Beim Anbieter muss `<öffentliche-url>/api/auth/callback` genau eingetragen sein.
 - **Issuer:** `KRAMR_OIDC_ISSUER_URL` wird zeichengenau mit dem `iss`-Claim
   verglichen, einschließlich eines abschließenden Schrägstrichs.
+  Trage den Wert genau so ein, wie der Anbieter ihn im Feld `issuer` seines Discovery-Dokuments (`/.well-known/openid-configuration`) nennt; kramr hängt nichts an.
+  Bekommt das Bootstrap-Konto deshalb keine Admin-Rolle, nennt das Log bei seiner Anmeldung beide Issuer („is not KRAMR_OIDC_ISSUER_URL“).
+- **Konto ohne E-Mail-Adresse:** Der Anbieter meldet die Adresse nicht als bestätigt.
+  Schalte die Bestätigung beim Anbieter ein, oder lies den Abschnitt „Anbieter ohne bestätigte Adressen“ unter [Anmeldung und Rollen](../configuration/anmeldung-und-rollen.md).
 - **Alle Anfragen erscheinen mit derselben Adresse?** Hinter einem Proxy
   muss `KRAMR_SERVER_TRUST_PROXY=true` gesetzt sein, und der Proxy muss die
   `X-Forwarded-*`-Header liefern.
