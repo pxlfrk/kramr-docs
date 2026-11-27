@@ -15,6 +15,7 @@ kramr zeigt ihn bei Entwürfen und genehmigten Buchungen, deren Material sich im
 - **Mengenmaterial:** Es gibt erst einen Konflikt, wenn die gewünschte Menge die im Zeitraum freie Menge übersteigt.
 - **Einzelne Einheiten:** Jede Einheit kann im Zeitraum nur einmal belegt sein.
 - **Die Meldung** nennt die Menge in dieser Buchung, den Bestand und die im Zeitraum freie Menge, dazu die Buchungen, die das Material belegen. Entwürfe anderer Buchungen verbrauchen nichts und stehen getrennt als „vorgemerkt“.
+- **In den Materialpositionen** trägt jede betroffene Position neben dem Materialnamen das Kennzeichen „Konflikt“. So findest du sie auch, wenn dasselbe Material mehrfach in der Buchung steht oder zu einem Set gehört.
 - **Bei abgeholten Buchungen** gilt der Hinweis nur für die noch nicht abgeholten Positionen. Was schon unterwegs ist, ist fest.
 
 Zwei genehmigte Buchungen können sich technisch überschneiden.
