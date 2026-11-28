@@ -161,7 +161,7 @@ Es fügt einen `caddy-docker-proxy`-Container hinzu und hängt die Regeln als La
 
 ```bash
 curl -fsSL -o compose.caddy.yaml \
-  https://pxlfrk.github.io/kramr-docs/downloads/compose.caddy.yaml
+  https://kramr.de/downloads/compose.caddy.yaml
 docker compose -f compose.yaml -f compose.caddy.yaml up -d
 ```
 

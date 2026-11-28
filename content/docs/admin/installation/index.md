@@ -25,9 +25,9 @@ direkt aus dem Internet erreichbar.
    ```bash
    mkdir -p /opt/kramr && cd /opt/kramr
    curl -fsSL -o compose.yaml \
-     https://pxlfrk.github.io/kramr-docs/downloads/compose.yaml
+     https://kramr.de/downloads/compose.yaml
    curl -fsSL -o .env \
-     https://pxlfrk.github.io/kramr-docs/downloads/production.env.example
+     https://kramr.de/downloads/production.env.example
    ```
 
    Verwende die Produktivvorlage, nicht die Entwicklungsvorlage des Projekts:

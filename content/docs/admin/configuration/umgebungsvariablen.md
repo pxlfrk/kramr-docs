@@ -7,7 +7,7 @@ order: 21
 
 # Umgebungsvariablen
 
-Die [Produktivvorlage](https://pxlfrk.github.io/kramr-docs/downloads/production.env.example) enthält die
+Die [Produktivvorlage](https://kramr.de/downloads/production.env.example) enthält die
 Variablen, die du für den Betrieb setzt. Diese Seite führt alle auf. Echte Werte gehören nur in die `.env` auf dem Server. Ungültige
 Werte führen zu einem Startabbruch mit einer klaren Meldung.
 

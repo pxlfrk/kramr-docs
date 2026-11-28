@@ -12,7 +12,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const DIST = resolve(process.argv[2] ?? 'dist');
-const BASE = (process.env['KRAMR_DOCS_BASE'] ?? '/kramr-docs').replace(/\/$/, '');
+const BASE = (process.env['KRAMR_DOCS_BASE'] ?? '/').replace(/\/$/, '');
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {

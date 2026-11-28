@@ -23,10 +23,10 @@ if (iconifyApi !== ICONIFY_DEFAULT) {
   };
 }
 
-// Published under the project path of GitHub Pages. A custom domain
-// later only changes `site` and `base`. `npm run dev` serves from `/`.
-const site = 'https://pxlfrk.github.io';
-const base = process.env['KRAMR_DOCS_BASE'] ?? '/kramr-docs';
+// Published at the root of its own domain. `KRAMR_DOCS_BASE`
+// builds it below a path instead, which the base-path plugin then supports.
+const site = 'https://kramr.de';
+const base = process.env['KRAMR_DOCS_BASE'] ?? '/';
 
 export default defineConfig({
   site,

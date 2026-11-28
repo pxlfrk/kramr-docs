@@ -1,8 +1,9 @@
 /**
  * Astro integration: puts the site's base path in front of the theme's links.
  *
- * The site is published under the project path of GitHub Pages
- * (`/kramr-docs/`). Astro applies `base` to its own assets, but the Lotus theme
+ * The site is published at the root of its domain, where this changes nothing;
+ * it matters only when `KRAMR_DOCS_BASE` builds the site below a path (such as
+ * the project path of GitHub Pages). Astro applies `base` to its own assets, but the Lotus theme
  * writes root-relative links (`/docs/…`, `/api/`, `/`) into its header, sidebar,
  * search index and client scripts without it. The theme is not patched, so
  * after the build the known site-internal prefixes are rewritten in the
