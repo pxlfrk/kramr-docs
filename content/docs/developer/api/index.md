@@ -32,9 +32,9 @@ Bilder werden nur in den Größen `large` und `thumb` ausgeliefert, nie als Orig
 - **Cache:** JSON-Antworten und Fehler sind nie cachebar (`Cache-Control: no-store`). Bilder einer Einbettung sind öffentlich cachebar.
 - **Fehlerformat:** Fehler kommen als JSON im Format `application/problem+json` mit einem stabilen Typ und einem Titel. Das Fehlerobjekt nennt außerdem die `requestId`; dieselbe Kennung steht im Antwortkopf `X-Request-Id` und in den Logzeilen der Anfrage.
 
-## Anfrage-Links
+## Links in Mails
 
-Der Link einer Buchungsanfrage ist ihr einziger Zugang und steht als Pfadsegment in der Adresse, zum Beispiel `/api/public/requests/<Link>`.
+Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache ist jeweils der einzige Zugang und steht als Pfadsegment in der Adresse, zum Beispiel `/api/public/requests/<Link>`, `/api/public/acceptances/<Link>` oder `/api/public/consultations/<Link>`.
 Er steht nie in Abfrageparametern oder Kopfzeilen.
 
 - Ein unbekannter, abgelaufener, widerrufener oder anonymisierter Link antwortet immer gleich mit `404`.

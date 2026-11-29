@@ -92,7 +92,7 @@ Die Sachbearbeitung der Anfragen ist nicht öffentlich.
 - **Katalog:** Eine Einbettung zeigt nur Material, das als online sichtbar markiert ist, und nur Parameter, die als öffentlich gelten. Standorte, interne Parameter, Buchungen und Kontakte erscheinen nie. Einzeleinheiten erscheinen mit ihrer Bezeichnung und ihrem Zustand im Materialdetail und in einer Anfrage; wähle deshalb Bezeichnungen ohne Personenbezug, etwa „Nr. 3“ statt „Zelt der Familie Müller“. Der Katalog einer Einbettung ist für jeden lesbar, der ihre Kennung kennt. Markiere deshalb nur Material als online sichtbar, das jeder sehen darf.
 - **Allow-List:** Die Einstellung für die Website-Einbindung bestimmt, welche Websites eine Einbettung einrahmen dürfen. Sie schützt vor Clickjacking und ist keine Zugriffskontrolle. Leer heißt: keine fremde Website darf einbetten. Trage nur Websites ein, die du kontrollierst, jeweils mit Schema, Host und optional Port, ohne Pfad und ohne Platzhalter.
 - **Begrenzung:** Die öffentlichen Routen haben getrennte Limits für Lesen und Schreiben je Client-Adresse, siehe [Umgebungsvariablen](../configuration/umgebungsvariablen.md). Ein verstecktes Feld und die Obergrenzen schützen vor Missbrauch. Einen externen Captcha-Dienst nutzt kramr nicht.
-- **Anfrage-Links:** Der Link einer Buchungsanfrage ist ihr einziger Zugang. Er ist lang und zufällig, befristet und lässt sich widerrufen. Ein unbekannter, abgelaufener oder widerrufener Link antwortet immer gleich, sodass niemand erfährt, ob es ihn gibt. Antworten dazu werden nie gecacht, und die Anwendung schreibt keine Pfade ins Log.
+- **Links in Mails:** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache ist jeweils der einzige Zugang. Er ist lang und zufällig, befristet und lässt sich widerrufen. Ein unbekannter, abgelaufener oder widerrufener Link antwortet immer gleich, sodass niemand erfährt, ob es ihn gibt. Antworten dazu werden nie gecacht, und die Anwendung schreibt keine Pfade ins Log.
 - **Was du beisteuern musst:** Dein Proxy darf diese Links nicht protokollieren, weder im Access- noch im Error-Log. Siehe [Reverse Proxy](../installation/reverse-proxy.md), Anforderung 5.
 - **E-Mails:** Die Anfrage beginnt mit einer Mail an die angegebene Adresse. Damit wird die Adresse bestätigt, und die Antwort verrät nie, ob eine Adresse schon bekannt war. Das erfordert funktionierenden Mailversand, siehe [Benachrichtigungen](../configuration/benachrichtigungen.md).
 
@@ -145,7 +145,7 @@ Datensicherungen enthalten Daten bis zu ihrer eigenen Löschung weiter; wäge da
 - [ ] Datenbank ohne veröffentlichten Port; die Anwendung nur über den Proxy erreichbar.
 - [ ] Proxy überschreibt keine Sicherheits-Header, vor allem nicht für `/embed/*`, und reicht `Origin` und `Sec-Fetch-Site` unverändert durch.
 - [ ] `KRAMR_SERVER_PUBLIC_URL` ist die Adresse, unter der die Leute kramr öffnen.
-- [ ] Proxy protokolliert Anfrage-Links nicht.
+- [ ] Proxy protokolliert keine Links aus Mails (Anfrage, Leihschein, Rücksprache).
 - [ ] Body-Limit des Proxys mindestens 11 MB.
 - [ ] Allow-List der Einbettung enthält nur eigene Websites.
 - [ ] Nur Material, das jeder sehen darf, ist online sichtbar.

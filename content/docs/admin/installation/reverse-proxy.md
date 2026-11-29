@@ -31,7 +31,7 @@ festgelegte Liste unterstützter Produkte.
    Clients unter derselben Adresse.
 3. **`/healthz` ohne Rate-Limit**, damit ein externer Monitor sich nicht selbst aussperrt.
 4. **Body-Limit mindestens 11 MB.** Bild-Uploads sind bis 10 MB je Datei erlaubt; ein engeres Limit weist Fotos ab, bevor die Anwendung sie sieht.
-5. **Anfrage-Links nicht protokollieren.** Der Link einer Buchungsanfrage steht im Pfad (`/embed/request/…` und `/api/public/requests/…`) und ist der einzige Zugang zur Anfrage. Schalte für diese Präfixe sowohl das Access- als auch das Error-Log des Proxys ab.
+5. **Links in Mails nicht protokollieren.** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache steht im Pfad und ist der einzige Zugang. Die Präfixe sind `/embed/request/…`, `/api/public/requests/…`, `/embed/accept/…`, `/api/public/acceptances/…`, `/embed/consultation/…` und `/api/public/consultations/…`. Schalte für sie sowohl das Access- als auch das Error-Log des Proxys ab.
 
 ## Einbettungen
 
@@ -85,8 +85,8 @@ location /api/auth/ {
     proxy_pass http://app:3000;
 }
 
-# Anfrage-Links: der Pfad ist ein Zugangsnachweis, nicht protokollieren
-location ~* ^/(embed/request|api/public/requests)/ {
+# Links in Mails: der Pfad ist ein Zugangsnachweis, nicht protokollieren
+location ~* ^/(embed/(request|accept|consultation)|api/public/(requests|acceptances|consultations))/ {
     access_log off;
     error_log  /dev/null;
     limit_req zone=kramr_all burst=40 nodelay;
@@ -135,15 +135,15 @@ kramr.example.org {
 Ohne das Modul lässt du den `@auth`-Block weg; das Limit der Anwendung bleibt.
 
 Caddy schreibt ein Access-Log nur mit der Direktive `log`; das Beispiel hat keine.
-Wer `log` ergänzt, nimmt die Anfrage-Links aus (ab Caddy 2.8 `log_skip`, davor `skip_log`):
+Wer `log` ergänzt, nimmt die Links in Mails aus (ab Caddy 2.8 `log_skip`, davor `skip_log`):
 
 ```caddy
-    @requestLinks path_regexp (?i)^/(embed/request|api/public/requests)/
-    log_skip @requestLinks
+    @capabilityLinks path_regexp (?i)^/(embed/(request|accept|consultation)|api/public/(requests|acceptances|consultations))/
+    log_skip @capabilityLinks
 ```
 
 Einen Handler-Fehler, etwa ein `502` bei nicht erreichbarer Anwendung, schreibt Caddy auch ohne `log` samt Adresse in sein Standard-Log.
-Einen Ausschluss nur für die Anfrage-Links gibt es dafür nicht.
+Einen Ausschluss nur für die Links in Mails gibt es dafür nicht.
 Du erfüllst Anforderung 5, indem du diesen Logger in den globalen Optionen ausschließt (dann fehlen alle Handler-Fehler) oder das Standard-Log nur kurz aufbewahrst:
 
 ```caddy
