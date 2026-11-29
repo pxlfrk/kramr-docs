@@ -18,8 +18,9 @@ Was die Anonymisierung zusätzlich erfasst:
 
 - Die entfernten Angaben verschwinden auch aus der Historie der zugehörigen Buchungen, ohne Rücksicht auf Groß- und Kleinschreibung.
   Für jede betroffene Buchung vermerkt die Historie ohne Einzelheiten, dass Kontaktdaten entfernt wurden.
-- In den Freitexten der Buchungen ersetzt kramr sie durch „[redacted]“: in Bemerkung, Stornogrund, Erlassgrund und den Notizen zu Rückgaben.
+- In den Freitexten der Buchungen ersetzt kramr sie durch „[redacted]“: in Bemerkung, Stornogrund, Erlassgrund, den Notizen zu Rückgaben, den Bezeichnungen der Zusatzkosten, den Vermerken zur Rücksprache und den Antworten der Ansprechperson.
   Was der Text sonst enthält, bleibt stehen.
+  Würde ein Text durch das Ersetzen länger als sein Feld erlaubt, kürzt kramr sein Ende und setzt „…“ dahinter; ein Kontaktwert bleibt nie stehen, und die Anonymisierung gelingt trotzdem.
 - Die zusätzlichen Empfänger einer Buchung werden gelöscht, sobald die Buchung zurückgegeben oder storniert ist, und auch aus der Historie der Buchung entfernt.
   Offene Buchungen behalten sie bis dahin, damit Erinnerungen noch ankommen.
 
@@ -31,8 +32,16 @@ Ist eine Ausleihe genehmigt worden, hat kramr ihren Leihschein als Revision fest
 Beim Anonymisieren ersetzt kramr darin Name und E-Mail-Adresse des Kontakts, ebenso seine Angaben in den Bezeichnungen der Zusatzkosten und in Vermerken zu einer Bestätigung vor Ort.
 Als Nachweis bleiben die Buchungsnummer, der Zeitpunkt, die Fassung der Ausleihbedingungen und die Prüfsumme auf dem Leihschein.
 Die Prüfsumme bleibt dieselbe wie bei der Genehmigung; sie beweist daher nicht mehr den Inhalt, sondern nur noch, dass es diesen Leihschein gab.
+Die Bestätigungslinks der Person enden mit der Anonymisierung, auch an Buchungen, die inzwischen jemand anderem gehören; ein Link der früheren Person bleibt dagegen gültig, wenn nur die neue Person anonymisiert wird.
 kramr löscht dabei nichts.
 Wie lange die Organisation Nachweise aufbewahrt, legt sie selbst fest und lässt es rechtlich prüfen; der Hinweis dazu steht unter [Ausleihbedingungen](../configuration/einstellungen.md#ausleihbedingungen).
+
+## Rücksprache
+
+Die Zusammenfassung, die kramr einer Ansprechperson per Mail schickt, nennt den Ausleiher mit Name, Organisation, Telefon und E-Mail.
+Beim Anonymisieren ersetzt kramr diese Angaben in der Zusammenfassung jeder Anfrage, die für diese Person gesendet wurde, auch wenn die Buchung inzwischen jemand anderem gehört.
+Der Link der Antwortseite bleibt, zeigt dann aber nur den anonymisierten Namen.
+Anfragen, die für eine frühere Person gesendet wurden, bleiben unverändert, wenn die neue Person anonymisiert wird.
 
 ## Speicherbegrenzung
 
