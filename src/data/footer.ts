@@ -11,6 +11,7 @@ export const legal = {
   name: 'kramr',
   note: 'freie Software (MIT-Lizenz)',
   imprint: { label: 'Impressum', href: 'https://achimkraemer.com/impressum/' },
+  privacy: { label: 'Datenschutz', href: 'https://achimkraemer.com/datenschutz/' },
 } as const;
 
 /** Icons of the header links, by address (components/HeaderNavbar.astro). */

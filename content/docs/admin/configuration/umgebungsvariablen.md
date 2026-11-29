@@ -28,6 +28,12 @@ Das gilt für diese Variablen:
 
 ```yaml
 services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: ''
+      POSTGRES_PASSWORD_FILE: /run/secrets/kramr_db_password
+    secrets:
+      - kramr_db_password
   app:
     environment:
       KRAMR_DB_URL: ''
@@ -39,13 +45,21 @@ services:
       - kramr_oidc_client_secret
 
 secrets:
+  kramr_db_password:
+    file: /srv/kramr/secrets/db_password
   kramr_db_url:
     file: /srv/kramr/secrets/db_url
   kramr_oidc_client_secret:
     file: /srv/kramr/secrets/oidc_client_secret
 ```
 
-Die mitgelieferte `compose.yaml` verlangt `KRAMR_OIDC_CLIENT_SECRET` und `KRAMR_DB_PASSWORD` weiterhin in der `.env`; setze dort einen Platzhalter oder passe die Datei an.
+Die mitgelieferte `compose.yaml` verlangt `KRAMR_OIDC_CLIENT_SECRET` und `KRAMR_DB_PASSWORD` weiterhin in der `.env`.
+Mit dem Override erreichen beide Werte keinen Dienst mehr, ein Platzhalter in der `.env` genügt also.
+
+- Die Datei `db_password` und die Datei `db_url` tragen dasselbe Passwort.
+- Die Datenbank liest ihr Passwort nur bei der ersten Initialisierung; bei einer bestehenden Installation tragen beide Dateien das bisherige Passwort, erst danach kommt der Platzhalter in die `.env`.
+- Die Datenbank liest die Datei als Benutzer `postgres` (UID 70), und ein Docker-Secret behält die Rechte der Datei auf dem Host: `chown 70 db_password && chmod 0400 db_password`.
+- `KRAMR_DB_PASSWORD_FILE` gibt es nicht als Variable der Anwendung; die Datei geht an `POSTGRES_PASSWORD_FILE` des Datenbank-Images.
 
 <!-- env-registry:start - generated from ops/env-registry.yaml, do not edit -->
 

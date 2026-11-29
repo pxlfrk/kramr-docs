@@ -56,6 +56,7 @@ Der Text beginnt mit einem Symbol für das Ereignis, es folgen Betreff und Einze
 
 Die Adresse baut kramr aus `KRAMR_SERVER_PUBLIC_URL`.
 Sie steht ohne Markdown-Auszeichnung da, damit sie in jedem Ziel lesbar bleibt.
+Namen von Ausleihern, Material und Zuständigen tragen ein unsichtbares Zeichen hinter `@` und `<` und zwischen `]` und `(`, damit ein Name keinen Kanal anpingt und keinen Link setzt.
 
 | Symbol | Ereignis |
 | --- | --- |

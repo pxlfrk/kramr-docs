@@ -10,6 +10,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { foreignScripts } from './script-origins.mjs';
 
 const DIST = resolve(process.argv[2] ?? 'dist');
 const BASE = (process.env['KRAMR_DOCS_BASE'] ?? '/').replace(/\/$/, '');
@@ -52,6 +53,8 @@ for await (const file of walk(DIST)) {
   if (!file.endsWith('.html')) continue;
   pages += 1;
   const html = await readFile(file, 'utf8');
+  for (const src of foreignScripts(html))
+    problems.push(`${file.slice(DIST.length)}: script from a foreign origin ${src}`);
   const refs = [
     ...[...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((m) => m[1]),
     ...[...html.matchAll(/http-equiv="refresh" content="\d+;url=([^"]+)"/g)].map((m) => m[1]),

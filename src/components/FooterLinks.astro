@@ -38,5 +38,11 @@ const docsPage = Astro.url.pathname.includes('/docs/');
     href={legal.imprint.href}
     rel="noreferrer"
     target="_blank">{legal.imprint.label}</a
+  > ·{' '}
+  <a
+    class="lotus-focus-ring font-medium text-(--lotus-text) underline underline-offset-4 transition-colors hover:text-(--lotus-accent)"
+    href={legal.privacy.href}
+    rel="noreferrer"
+    target="_blank">{legal.privacy.label}</a
   >
 </p>
