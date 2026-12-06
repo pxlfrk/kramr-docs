@@ -33,6 +33,10 @@ openssl rand -base64 32
 ```
 
 App-Token und App-Schlüssel gehören zusammen: Wird nur einer von beiden gesetzt, startet kramr nicht.
+
+`KRAMR_AMOSWEB_ALLOWED_HOSTS` legt fest, an welche Hosts kramr diese Geheimnisse senden darf.
+Ohne Wert gilt `*.amosweb.de`, also jede Instanz des gehosteten Dienstes.
+Wer amosWEB unter einer anderen Adresse betreibt, trägt deren Host ein, zum Beispiel `amos.example.org`, oder `*.example.org` für jede Subdomain.
 Alle Einzelheiten stehen auf der Seite [Umgebungsvariablen](umgebungsvariablen.md).
 
 **`KRAMR_SECRETS_KEY` zusammen mit der Umgebung sichern, bevor das Modul eingeschaltet wird.**
@@ -44,7 +48,7 @@ Die Verbindung lässt sich dann nur noch in kramr trennen und muss danach neu he
 1. Die drei Umgebungsvariablen setzen und kramr neu starten.
 2. Unter *Integrationen* das Modul einschalten.
 3. Auf der Seite *amosWEB* im Bereich *Einrichtung* die Adresse der amosWEB-Instanz eintragen und speichern.
-   Erlaubt ist nur `https://` ohne Pfad; offensichtlich interne Adressen lehnt kramr ab.
+   Erlaubt ist nur `https://` ohne Pfad und nur ein Host, den `KRAMR_AMOSWEB_ALLOWED_HOSTS` zulässt; offensichtlich interne Adressen lehnt kramr auch dann ab, wenn die Liste sie nennt.
 4. *Verbindung prüfen* wählen.
    kramr fragt amosWEB mit dem App-Token und zeigt den Tenant.
 5. Den Mandanten wählen und *Verbinden* wählen.
