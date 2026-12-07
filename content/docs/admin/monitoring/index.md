@@ -12,13 +12,14 @@ order: 35
 `GET /healthz` ist öffentlich erreichbar und beantwortet mit `200`:
 
 ```json
-{ "status": "ok", "database": "up", "schemaVersion": "0001", "version": "1.2.1" }
+{ "status": "ok", "database": "up", "jobs": "ok", "schemaVersion": "0001", "version": "1.11.0" }
 ```
 
 | Feld | Bedeutung |
 | --- | --- |
-| `status` | `ok`, oder `degraded`, wenn die Datenbank nicht antwortet. Auch dann kommt `200`, denn der Prozess lebt; die Unterscheidung steht im Rumpf. |
+| `status` | `ok`, oder `degraded`, wenn die Datenbank nicht antwortet oder ein Hintergrundlauf verspätet ist. Auch dann kommt `200`, denn der Prozess lebt; die Unterscheidung steht im Rumpf. |
 | `database` | `up` oder `down`. |
+| `jobs` | `ok`, oder `late`, wenn ein Hintergrundlauf verspätet ist oder der Versand von Benachrichtigungen hängt (siehe unten). |
 | `schemaVersion` | Höchste angewandte Migration. |
 | `version` | Laufende Anwendungsversion. |
 
@@ -26,6 +27,32 @@ Der Endpunkt ist bewusst billig (ein einfaches `SELECT 1`) und wird vom
 Health-Check des Containers alle 30 Sekunden abgefragt. Ein externer Monitor
 sollte auf `"status": "ok"` im Rumpf prüfen, nicht nur auf den Statuscode, und
 braucht am Proxy eine Ausnahme vom Rate-Limit.
+
+### Hintergrundläufe im Health-Endpunkt
+
+Kramr plant tägliche Läufe (zum Beispiel die Erinnerungen um 07:00 Uhr) und häufige Läufe (zum Beispiel den Versand der Benachrichtigungen jede Minute).
+Alle fünf Minuten bewertet die Anwendung diese Läufe und merkt sich das Ergebnis; `/healthz` liest nur diesen gemerkten Wert und bleibt billig.
+`jobs` steht auf `late`, und `status` damit auf `degraded`, wenn eines davon zutrifft:
+
+- Ein täglicher Lauf war seit mehr als 26 Stunden nicht erfolgreich.
+- Ein Lauf im Minuten- bis Halbstundentakt war seit mehr als einer Stunde nicht erfolgreich.
+- Der fällige Versuch einer offenen Zeile im Versand liegt mehr als 15 Minuten zurück.
+
+Gemessen wird ab dem letzten erfolgreichen Lauf, bei einem Lauf ohne Erfolg ab dem Zeitpunkt, an dem er angelegt wurde.
+Ein einzelner fehlgeschlagener Lauf ändert daran nichts; erst das Ausbleiben von Erfolgen macht ihn verspätet.
+Die Schwellen sind fest und lassen sich nicht einstellen.
+Der Health-Check des Containers prüft nur den HTTP-Statuscode und startet den Container wegen eines verspäteten Laufs deshalb nicht neu.
+Der Endpunkt nennt weder Namen noch Zahlen; die Einzelheiten sehen nur Administratoren.
+
+Einige Läufe fangen ihre Fehler selbst ab und enden trotzdem erfolgreich, etwa der Abgleich mit amosWEB.
+Die Karte zeigt sie dann als „Erfolgreich“; den Zustand des Abgleichs zeigt die Seite *Integrationen*.
+
+### Karte „Systemzustand“
+
+Unter *Einstellungen › Version & Updates* zeigt die Karte „Systemzustand“ je geplantem Lauf den Rhythmus, den letzten Lauf mit Zeitpunkt und Ergebnis und das Badge „Verspätet“.
+Darunter stehen die offenen und die aufgegebenen Zeilen im Versand mit dem Alter der ältesten offenen Zeile; „Versand hängt“ erscheint unter derselben Bedingung wie oben.
+Aufgegebene Zeilen führen zu den Zustellfehlern unter *Benachrichtigungen*.
+Die Karte lädt beim Öffnen der Seite und aktualisiert sich nicht von selbst; zum Aktualisieren lädst du die Seite neu.
 
 ## Versionsinformation
 
