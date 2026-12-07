@@ -137,6 +137,12 @@ Datensicherungen enthalten Daten bis zu ihrer eigenen Löschung weiter; wäge da
 - Veröffentlichte Images werden vor der Freigabe auf bekannte Schwachstellen geprüft. Aktualisiere regelmäßig, siehe [Updates und Migrationen](../upgrades/index.md).
 - Setze keine Variable mit Zugangsdaten in einer Datei, die in ein Repository gelangt.
 
+## Sicherheitshinweise in der Anwendung
+
+Welche deiner Einstellungen den Schutz absenken, zeigt kramr Admins auf der Einstellungsseite *Version & Updates* im Abschnitt „Sicherheitshinweise“.
+Beim Start schreibt es für dieselbe Liste je Punkt eine Warnung ins Log.
+Ändern lässt sich dort nichts: Die Werte sind Umgebungsvariablen.
+
 ## Checkliste für Betreiber
 
 - [ ] Zugriff beim OIDC-Anbieter auf die berechtigte Gruppe beschränkt.
