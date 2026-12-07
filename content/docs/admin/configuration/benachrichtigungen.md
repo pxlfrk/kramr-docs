@@ -12,6 +12,20 @@ wird nie direkt bei der Änderung, sondern über eine Warteschlange in der
 Datenbank. Ein Ausfall des Mailservers verliert daher nichts.
 Buchungsanfragen von Websites funktionieren nur mit Mailversand, weil der Link zur Anfrage per E-Mail kommt.
 
+## Einrichtung prüfen
+
+Prüfe beide Wege direkt nach der Einrichtung unter *Verwaltung → System → Benachrichtigungen*, ohne auf die erste Erinnerung zu warten.
+
+- **„Testmail senden“** schickt eine Mail an die Adresse deines eigenen Kontos, im Aussehen deiner Organisation.
+- **„Test-Webhook senden“** schickt eine mit 🧪 beginnende Nachricht an das gespeicherte Ziel.
+  Sie ist in einem echten Kanal für alle sichtbar, die dort mitlesen.
+  Speichere eine Änderung am Ziel, bevor du testest.
+
+Am Knopf steht sofort, ob die Nachricht angenommen wurde, und sonst die Meldung des Mailservers oder der Status des Ziels.
+Was die Meldungen bedeuten, steht unter [Fehlerbehebung](../troubleshooting/index.md#mails-kommen-nicht-an).
+„Gesendet“ heißt, dass der Server die Nachricht angenommen hat; ob sie im Postfach ankommt, prüfst du dort.
+Je Person sind fünf Tests in der Minute möglich.
+
 ## E-Mail
 
 Der Zugang zum Mailserver steht nur in Umgebungsvariablen, siehe [Mail und Webhook](umgebungsvariablen.md#mail-und-webhook).

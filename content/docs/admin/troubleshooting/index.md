@@ -70,6 +70,17 @@ Zeitpunkt überein. Entferne das Bild und lade es erneut hoch.
 
 ## Mails kommen nicht an
 
+Sende zuerst unter *Verwaltung → System → Benachrichtigungen* eine Testmail; die Zeile am Knopf nennt die Ursache.
+
+| Meldung | Ursache |
+| --- | --- |
+| Mailversand ist nicht eingerichtet | `KRAMR_NOTIFICATION_SMTP_HOST` ist nicht gesetzt. |
+| enthält `STARTTLS` | Der Mailserver verschlüsselt nicht, siehe unten. |
+| enthält `535` oder `authentication` | Benutzername oder Passwort wurden abgelehnt; kramr ersetzt beide in der Meldung durch `[redacted]`. |
+| enthält `timeout` oder `ECONNREFUSED` | Host oder Port stimmen nicht, oder eine Firewall sperrt die Verbindung. |
+| Ziel nicht zulässig (Webhook) | Das Ziel ist intern und steht nicht in `KRAMR_NOTIFICATION_WEBHOOK_ALLOWED_HOSTS`. |
+| webhook target responded … (Webhook) | Das Ziel hat die Nachricht mit diesem HTTP-Status abgelehnt. |
+
 Ohne `KRAMR_NOTIFICATION_SMTP_HOST` startet die Anwendung zwar, markiert
 Mails aber als fehlgeschlagen. Prüfe Host, Port, Zugangsdaten und Absender.
 
