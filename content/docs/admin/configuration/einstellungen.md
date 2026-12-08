@@ -33,11 +33,11 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `request_mail.link_staff_issued` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail mit dem Link zur Anfrage, den die Geschäftsstelle ausgestellt hat, je in einer Du- und einer Sie-Fassung. |
 | `request_mail.taken_over` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, dass die Anfrage übernommen wurde, je in einer Du- und einer Sie-Fassung. |
 | `request_mail.declined` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, dass die Anfrage abgelehnt wurde, je in einer Du- und einer Sie-Fassung; der Text muss die Begründung enthalten. |
-| `request_mail.lending_slip` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail mit dem Leihschein, die der Ausleihkontakt bei der Genehmigung einer Ausleihe in einem Tarif erhält, je in einer Du- und einer Sie-Fassung; erlaubte Platzhalter sind die Buchungsnummer, der Name der Organisation und das Ende der Gültigkeit des Links. |
-| `request_mail.booking_changed` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die der Ausleihkontakt nach „Kontakt informieren“ bei einer Änderung der Buchung erhält, je in einer Du- und einer Sie-Fassung; die Gegenüberstellung der Änderungen, die Schaltfläche „Leihschein bestätigen“ und der Leihschein im Anhang sind fest; erlaubte Platzhalter sind die Buchungsnummer, der Name der Organisation und das Ende der Gültigkeit des Links. |
-| `request_mail.extra_charges` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die der Ausleihkontakt bei erfassten Zusatzkosten erhält, je in einer Du- und einer Sie-Fassung; der aktualisierte Leihschein hängt an, eine Bestätigung wird nicht verlangt; erlaubte Platzhalter sind die Buchungsnummer und der Name der Organisation. |
-| `request_mail.booking_cancelled` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die der Ausleihkontakt bei der Stornierung einer Buchung mit Leihschein erhält, je in einer Du- und einer Sie-Fassung; der Stornogrund wird nie genannt; erlaubte Platzhalter sind die Buchungsnummer und der Name der Organisation. |
-| `request_mail.consultation_summary` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail an die Ansprechperson mit der Zusammenfassung zur Rücksprache und dem Link zur Antwortseite, je in einer Du- und einer Sie-Fassung; Zusammenfassung, Angaben zum Ausleiher und Schaltfläche bleiben fest; erlaubte Platzhalter sind die Buchungsnummer, der Name der Organisation, der Name der Ansprechperson und das Gültigkeitsende des Links. |
+| `request_mail.lending_slip` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail mit dem Leihschein, die die ausleihende Person bei der Genehmigung einer Ausleihe in einem Tarif erhält, je in einer Du- und einer Sie-Fassung; erlaubte Platzhalter sind die Buchungsnummer, der Name der Organisation und das Ende der Gültigkeit des Links. |
+| `request_mail.booking_changed` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die die ausleihende Person nach „Ausleihende informieren“ bei einer Änderung der Buchung erhält, je in einer Du- und einer Sie-Fassung; die Gegenüberstellung der Änderungen, die Schaltfläche „Leihschein bestätigen“ und der Leihschein im Anhang sind fest; erlaubte Platzhalter sind die Buchungsnummer, der Name der Organisation und das Ende der Gültigkeit des Links. |
+| `request_mail.extra_charges` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die die ausleihende Person bei erfassten Zusatzkosten erhält, je in einer Du- und einer Sie-Fassung; der aktualisierte Leihschein hängt an, eine Bestätigung wird nicht verlangt; erlaubte Platzhalter sind die Buchungsnummer und der Name der Organisation. |
+| `request_mail.booking_cancelled` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die die ausleihende Person bei der Stornierung einer Buchung mit Leihschein erhält, je in einer Du- und einer Sie-Fassung; der Stornogrund wird nie genannt; erlaubte Platzhalter sind die Buchungsnummer und der Name der Organisation. |
+| `request_mail.consultation_summary` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail an die Ansprechperson mit der Zusammenfassung zur Rücksprache und dem Link zur Antwortseite, je in einer Du- und einer Sie-Fassung; Zusammenfassung, Angaben zur ausleihenden Person und Schaltfläche bleiben fest; erlaubte Platzhalter sind die Buchungsnummer, der Name der Organisation, der Name der Ansprechperson und das Gültigkeitsende des Links. |
 | `booking.select_all_confirm_threshold` | Zahl | `50`, ohne Umgebungsvariable | Ab wie vielen hinzugefügten Positionen „Alle auswählen“ in der Materialauswahl vorher fragt. Eine ganze Zahl von 1 bis 10000. |
 | `extra_charge.cleaning_fee_parameter_type` | parameter-type | leer (keine Reinigungsgebühr vorbelegt) | Der Parameter-Typ, dessen Wert (eine Zahl in €) den Einzelpreis einer Zusatzkosten-Position „verunreinigt“ vorbelegt. Zur Auswahl stehen Zahl-Parameter mit der Einheit „€“; ohne Auswahl wird nichts vorbelegt. |
 | `office.opening_hours` | opening-hours | leer (alle Tage geschlossen, kein Hinweis) | Die Öffnungszeiten der Geschäftsstelle, je Wochentag null bis vier Zeiträume in Ortszeit. Ein Zeitraum reicht bis zum Ende ausschließlich. Solange kein Wochentag einen Zeitraum hat, zeigt kramr keinen Hinweis. |
@@ -154,7 +154,7 @@ Umgibt die einbettende Website den Code mit einem eigenen `sandbox`-Attribut, br
 
 ## E-Mail-Texte an Anfragende
 
-Auf der Seite *E-Mail-Texte* änderst du Betreff und Text der acht E-Mails an Anfragende und Ausleihkontakte: den Link zur Anfrage (selbst angefordert oder von der Geschäftsstelle ausgestellt), die Übernahme, die Ablehnung, die Mail mit dem Leihschein zur Bestätigung und die drei Mails nach einer Änderung (Buchung geändert, Zusatzkosten erfasst, Buchung storniert).
+Auf der Seite *E-Mail-Texte* änderst du Betreff und Text der acht E-Mails an Anfragende und Ausleihende: den Link zur Anfrage (selbst angefordert oder von der Geschäftsstelle ausgestellt), die Übernahme, die Ablehnung, die Mail mit dem Leihschein zur Bestätigung und die drei Mails nach einer Änderung (Buchung geändert, Zusatzkosten erfasst, Buchung storniert).
 Die Schaltfläche „Leihschein bestätigen“, der PDF-Anhang und der Fuß mit dem Grund der Mail sind fest.
 Jede E-Mail gibt es in einer Du- und einer Sie-Fassung; welche verschickt wird, bestimmt die eingestellte Anrede.
 Eine Fassung ist entweder ganz die Vorgabe oder ganz angepasst, teilweise leere Felder nimmt kramr nicht an.
@@ -178,7 +178,7 @@ Im Text stehen Platzhalter in doppelten geschweiften Klammern; welche eine E-Mai
 Ein unbekannter oder in dieser E-Mail nicht erlaubter Platzhalter wird beim Speichern abgewiesen.
 Die Vorschau zeigt die E-Mail mit Beispieldaten als HTML und darunter als Klartext; sie speichert nichts.
 
-Unter den Texten zeigt die Tabelle „Wann erfährt der Kontakt was?“ zu jeder der vier E-Mails, welche Aktion sie auslöst und wann sie in die Warteschlange kommt.
+Unter den Texten zeigt die Tabelle „Welche E-Mail geht wann an Anfragende und Ausleihende?“ zu jeder E-Mail, welche Aktion sie auslöst und wann sie in die Warteschlange kommt.
 Sie ist reine Anzeige und liest dieselbe Liste wie die Hinweiszeilen an den Aktionen.
 
 Eine E-Mail hält den Text fest, mit dem sie eingereiht wurde; eine spätere Änderung wirkt erst auf neue E-Mails.
@@ -203,7 +203,7 @@ Nur ein Admin ändert das Verzeichnis; Sachbearbeitung sieht es in Auswahllisten
 
 ### Rücksprache vor der Genehmigung
 
-Betreff und Text der Mail „Zusammenfassung an die Ansprechperson“ passt du unter Mail-Texte an (Auswahl „Zusammenfassung an die Ansprechperson (Rücksprache)“, Du- und Sie-Fassung); Zusammenfassung, Angaben zum Ausleiher und Schaltfläche bleiben fest.
+Betreff und Text der Mail „Zusammenfassung an die Ansprechperson“ passt du unter Mail-Texte an (Auswahl „Zusammenfassung an die Ansprechperson (Rücksprache)“, Du- und Sie-Fassung); Zusammenfassung, Angaben zur ausleihenden Person und Schaltfläche bleiben fest.
 
 Ob vor der Genehmigung die Ansprechperson gefragt werden muss, legst du an Kategorie und Material fest (Auswahl „Rücksprache vor der Genehmigung“, siehe [Benutzerhandbuch](../../user/inventory/index.md)).
 Es gibt dafür keine globale Einstellung; ohne ausdrücklichen Wert gilt „nicht erforderlich“.

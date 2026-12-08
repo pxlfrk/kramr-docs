@@ -7,12 +7,13 @@ order: 10
 
 # Erste Schritte
 
-kramr verwaltet den Materialverleih eures Vereins: Bestand, Buchungen,
-Kontakte, Abholung und Rückgabe an einem Ort.
+kramr verwaltet den Materialverleih eures Vereins: Bestand, Buchungen, Kontakte, Abholung und Rückgabe an einem Ort.
 
 ## Anmelden
 
-kramr hat keine eigenen Passwörter und keine Registrierung. Die Anmeldung läuft über den Anmeldedienst (OIDC), den euer Verein oder Verband schon nutzt. Wähle „Anmelden“ und melde dich dort an.
+kramr hat keine eigenen Passwörter und keine Registrierung.
+Du meldest dich mit dem Konto eurer Organisation an.
+Wähle „Anmelden“ und melde dich dort an.
 
 Beim **ersten Anmelden** bekommst du zunächst die Rolle „Kein Zugriff“.
 Erst wenn die Administration dir eine Rolle vergibt, siehst du Inhalte.
@@ -23,11 +24,12 @@ Welche Rolle was darf, steht unter [Rollen und Rechte](../roles/index.md).
 
 - **Bestand:** das Material mit Kategorien, Parametern und Bildern.
 - **Buchungen:** Ausleihen und Sperren mit Zeitraum und Status.
-- **Kontakte:** die Personen, die ausleihen.
+- **Kontakte:** die Personen, die ausleihen oder ausgeliehen haben.
 - **Anfragen:** Buchungsanfragen von Websites, die geprüft werden.
 - **Verwaltung:** Kategorien, Standorte und Parameter (Stammdaten); nur für die Administration zusätzlich Nutzerverwaltung, Einstellungen, Website-Einbindung und Integrationen.
 
-Die Oberfläche richtet sich nach der Sprache deines Browsers. Einen Überblick gibt die Seite [Funktionen im Überblick](../features/index.md), eine Anleitung für die erste Ausleihe die Seite [Anleitungen](../tutorials/index.md).
+Die Oberfläche richtet sich nach der Sprache deines Browsers.
+Einen Überblick gibt die Seite [Funktionen im Überblick](../features/index.md).
 
 ## Sitzung
 
@@ -36,3 +38,9 @@ Nach acht Stunden ohne Aktivität oder spätestens nach sieben Tagen musst du di
 Läuft die Sitzung ab, während ein Formular offen ist, weist kramr darauf hin.
 Melde dich dann über den Link im Hinweis in einem neuen Tab an.
 Das Formular bleibt im ersten Tab offen, und du kannst dort erneut speichern.
+
+## Was du als Erstes tust
+
+- **Nur-Lesen:** Suche ein Material oder eine Buchung mit der [globalen Suche](../search/index.md) und sieh sie dir an.
+- **Sachbearbeitung:** Gehe die Anleitung [Eine Ausleihe von Anfang bis Ende](../tutorials/index.md#eine-ausleihe-von-anfang-bis-ende) durch.
+- **Administration:** Die Einrichtung beschreibt die Betreiberdokumentation, etwa [Anmeldung und Rollen](../../admin/configuration/anmeldung-und-rollen.md).

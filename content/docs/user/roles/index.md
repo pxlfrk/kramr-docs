@@ -2,7 +2,7 @@
 title: Rollen und Rechte
 description: Was Kein Zugriff, Nur-Lesen, Sachbearbeitung und Administration in kramr dürfen.
 audience: user
-order: 50
+order: 52
 ---
 
 # Rollen und Rechte
@@ -19,7 +19,7 @@ Erst die Administration vergibt eine Rolle.
 | Administration | Alles, was die Sachbearbeitung darf, und zusätzlich Nutzer, Rollen und Einstellungen verwalten sowie Buchungen archivieren. | `Admin` |
 
 Die Oberfläche zeigt die Namen der ersten Spalte.
-Die englischen Namen der dritten Spalte begegnen dir nur in der Betreiberdokumentation, etwa bei den OIDC-Gruppen.
+Die englischen Namen der dritten Spalte begegnen dir nur in der Betreiberdokumentation, etwa bei den Gruppen des Anmeldedienstes.
 
 - Die Bereiche **Nutzerverwaltung**, **Organisation** und **System** unter „Verwaltung“ sehen nur Administratoren.
   Die **Stammdaten** (Kategorien, Standorte, Parameter) pflegt die Sachbearbeitung, die Rolle Nur-Lesen sieht sie.

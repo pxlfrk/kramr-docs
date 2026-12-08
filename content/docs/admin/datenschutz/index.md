@@ -38,7 +38,7 @@ Wie lange die Organisation Nachweise aufbewahrt, legt sie selbst fest und lässt
 
 ## Rücksprache
 
-Die Zusammenfassung, die kramr einer Ansprechperson per Mail schickt, nennt den Ausleiher mit Name, Organisation, Telefon und E-Mail.
+Die Zusammenfassung, die kramr einer Ansprechperson per Mail schickt, nennt die ausleihende Person mit Name, Organisation, Telefon und E-Mail.
 Beim Anonymisieren ersetzt kramr diese Angaben in der Zusammenfassung jeder Anfrage, die für diese Person gesendet wurde, auch wenn die Buchung inzwischen jemand anderem gehört.
 Der Link der Antwortseite bleibt, zeigt dann aber nur den anonymisierten Namen.
 Anfragen, die für eine frühere Person gesendet wurden, bleiben unverändert, wenn die neue Person anonymisiert wird.

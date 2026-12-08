@@ -2,7 +2,7 @@
 title: Globale Suche
 description: Buchungen, Material und Kontakte mit einem Suchbegriff finden, ohne vorher die richtige Liste zu öffnen.
 audience: user
-order: 52
+order: 54
 ---
 
 # Globale Suche
@@ -41,8 +41,8 @@ Ein Treffer zeigt nur das, was zum Erkennen nötig ist, zum Beispiel keine Adres
 
 ## Archiviertes
 
-- Archiviertes Material erscheint hinter dem aktiven und trägt das Kennzeichen „Archiviert“.
-- Archivierte Buchungen findet nur die Administration, ebenfalls mit Kennzeichen und hinter den aktiven.
+- Archiviertes Material erscheint hinter dem aktiven und trägt „Archiviert“.
+- Archivierte Buchungen findet nur die Administration, ebenfalls mit „Archiviert“ und hinter den aktiven.
 - Anonymisierte Kontakte erscheinen nie.
   Eine Buchung eines anonymisierten Kontakts findest du weiterhin, mit dem gekürzten Namen wie in der Übersicht.
 

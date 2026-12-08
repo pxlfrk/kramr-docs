@@ -2,14 +2,14 @@
 title: Verleihbarkeit und Eigennutzung
 description: Festlegen, an wen ein Material verliehen wird, und Ausleihen der eigenen Organisation.
 audience: user
-order: 45
+order: 47
 ---
 
 # Verleihbarkeit und Eigennutzung
 
 ## Wer darf ausleihen
 
-Bei jedem Material legst du je **Tarif** fest, ob es an diesen Personenkreis verliehen wird, zum Beispiel an Jugendgruppen („Intern“) oder an Privatpersonen („Extern“).
+Bei jedem Material legst du je **Tarif** fest, ob es in diesem Tarif verliehen wird, zum Beispiel an Jugendgruppen („Intern“) oder an Privatpersonen („Extern“).
 Vorgabe ist: in jedem Tarif verleihbar.
 
 - Ein Tarif, in dem das Material nicht verleihbar ist, hat dafür keinen Preis.

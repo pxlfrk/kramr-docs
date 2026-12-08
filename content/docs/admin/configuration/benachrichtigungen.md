@@ -64,13 +64,13 @@ Der Text beginnt mit einem Symbol für das Ereignis, es folgen Betreff und Einze
 
 ```json
 {
-  "text": "🆕 Neue Buchung B27-42\n\nEine neue Buchung wurde angelegt.\n\nBuchung: B27-42\nZeitraum: 10.06.2027, 08:00 – 12.06.2027, 18:00\nAusleiher: Hanna Müller\nMaterial: Gaskocher (3)\nZuständig: Sam Weber\n\nhttps://kramr.example.org/bookings/3f2c…"
+  "text": "🆕 Neue Buchung B27-42\n\nEine neue Buchung wurde angelegt.\n\nBuchung: B27-42\nZeitraum: 10.06.2027, 08:00 – 12.06.2027, 18:00\nAusleihende: Hanna Müller\nMaterial: Gaskocher (3)\nZuständig: Sam Weber\n\nhttps://kramr.example.org/bookings/3f2c…"
 }
 ```
 
 Die Adresse baut kramr aus `KRAMR_SERVER_PUBLIC_URL`.
 Sie steht ohne Markdown-Auszeichnung da, damit sie in jedem Ziel lesbar bleibt.
-Namen von Ausleihern, Material und Zuständigen tragen ein unsichtbares Zeichen hinter `@` und `<` und zwischen `]` und `(`, damit ein Name keinen Kanal anpingt und keinen Link setzt.
+Namen von Ausleihenden, Material und zuständigen Personen tragen ein unsichtbares Zeichen hinter `@` und `<` und zwischen `]` und `(`, damit ein Name keinen Kanal anpingt und keinen Link setzt.
 
 | Symbol | Ereignis |
 | --- | --- |

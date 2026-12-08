@@ -29,6 +29,8 @@ Er ist ein Hinweis, keine Sperre.
 
 - [Buchung anlegen](../booking-create/index.md)
 - [Buchungsstatus und Übergänge](../booking-status/index.md)
+- [Leihschein und Bestätigung](../lending-slip/index.md): was die ausleihende Person bekommt und bestätigt
+- [Ansprechpersonen und Rücksprache](../consultation/index.md): wen du vor der Genehmigung fragst
 - [Konflikte und Sperren](../conflicts-and-blocks/index.md)
 - [Abholung und Rückgabe](../pickup-and-return/index.md), mit Rückgabezustand und Packliste
 - [Kalenderansicht](../calendar/index.md)
@@ -43,7 +45,7 @@ Siehe [Kontakte anonymisieren](../anonymisation/index.md).
 ## Suche und Benachrichtigungen
 
 - [Globale Suche](../search/index.md): findet Buchungen, Material und Kontakte zugleich (Strg + K).
-- [Posteingang und Benachrichtigungen](../notifications/index.md): Erinnerungen vor der Abholung und bei überfälligen Rückgaben, per Posteingang und E-Mail, für die Organisation optional an einen Webhook.
+- [Posteingang und Benachrichtigungen](../notifications/index.md): Erinnerungen vor der Abholung und bei überfälligen Rückgaben, per Posteingang und E-Mail, für die Organisation optional an einen Webhook (eine Meldung an ein anderes System, etwa einen Chat).
   Was verschickt wird, stellt die Administration ein.
 
 ## Anfragen von Websites

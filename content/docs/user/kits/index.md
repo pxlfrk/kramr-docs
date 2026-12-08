@@ -2,7 +2,7 @@
 title: Sets
 description: Mehrere Materialien zu einem Set bündeln und was das beim Buchen bedeutet.
 audience: user
-order: 44
+order: 46
 ---
 
 # Sets
@@ -10,23 +10,27 @@ order: 44
 Ein Set bündelt mehrere Materialien, zum Beispiel ein Zelt aus Gestänge, Zeltplane und Heringen.
 Es ist selbst ein Material und kann wie jedes Material Parameter tragen.
 
-## Pflicht-Set oder lose Gruppe
+## Pflicht-Set oder loses Set
 
-- **Pflicht-Set:** Es wird nur gemeinsam ausgeliehen. Buchst du das Set, bucht kramr jeden Bestandteil als eigene Position mit. Rückgabezustand, Teilabholung und Teilrückgabe gelten damit für jeden Bestandteil einzeln.
-- **Lose Gruppe:** Das Set reserviert nichts automatisch. Wer die Bestandteile will, bucht sie als eigene Positionen.
+- **Pflicht-Set:** Es wird nur gemeinsam ausgeliehen.
+  Buchst du das Set, bucht kramr jeden Bestandteil als eigene Position mit.
+  Rückgabezustand, Teilabholung und Teilrückgabe gelten damit für jeden Bestandteil einzeln.
+- **Loses Set:** Es reserviert nichts automatisch.
+  Wer die Bestandteile will, bucht sie als eigene Positionen.
 
 Was ein Pflicht-Set kostet, legst du am Set fest: Hat es einen Preis, gilt er für das ganze Set samt Bestandteilen.
 Mit dem Schalter „Bestandteile einzeln berechnen“ trägt das Set keinen Preis, und jeder Bestandteil zählt mit seinem eigenen, siehe [Preise und Tarife](../pricing/index.md#pflicht-sets).
 
 Bei jedem Bestandteil eines Pflicht-Sets legst du zusätzlich fest, ob er auch einzeln gebucht werden darf.
 Ist er „Nur im Set buchbar“, sperrt die Materialauswahl ihn mit diesem Grund, und das Material nennt es selbst im Kopf und in der Karte „Bestandteil von“.
-Bei einer losen Gruppe gibt es diese Einstellung nicht.
+Bei einem losen Set gibt es diese Einstellung nicht.
 Eine Sperre darf solches Material trotzdem enthalten, denn sie leiht nichts aus, sondern belegt es nur.
 
 ## Bestand und Verfügbarkeit
 
-- Der Bestand eines Pflicht-Sets ist sein eigener Bestand. Frei sind nur komplette Sets.
-- Ein Set ist nur dann für einen Personenkreis verleihbar, wenn alle Bestandteile es sind, siehe [Verleihbarkeit und Eigennutzung](../lending-restrictions/index.md).
+- Der Bestand eines Pflicht-Sets ist sein eigener Bestand.
+  Frei sind nur komplette Sets.
+- Ein Set ist in einem Tarif nur verleihbar, wenn alle Bestandteile es sind, siehe [Verleihbarkeit und Eigennutzung](../lending-restrictions/index.md).
 
 ## Änderungen am Set
 
@@ -57,10 +61,10 @@ Die Historie der Buchung nennt die geänderten Bestandteile mit ihrem Set.
 
 Ein Material zeigt dir, in welchen Sets es Bestandteil ist.
 
-- In der Bestandsübersicht steht unter dem Namen das Badge „In 2 Sets“.
-  Ein Klick darauf klappt die Sets darunter auf, mit Art, Menge je Set und dem Badge „Archiviert“ bei archivierten Sets.
+- In der Bestandsübersicht steht unter dem Namen „In 2 Sets“.
+  Ein Klick darauf klappt die Sets darunter auf, mit Art, Menge je Set und „Archiviert“ bei archivierten Sets.
   Der Pfeil vor dem Namen klappt wie bisher die Einheiten auf.
-- Im Raster trägt die Karte dasselbe Badge, ohne aufzuklappen.
+- Im Raster zeigt die Karte dasselbe, ohne aufzuklappen.
 - Im Materialdetail zeigt die Karte „Bestandteil von“ dieselben Sets, und der Kopf nennt die Zahl der aktiven.
 - Die Zahl in „In n Sets“ zählt nur aktive Sets, die aufgeklappte Liste und die Karte nennen auch archivierte.
 

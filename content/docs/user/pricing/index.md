@@ -2,7 +2,7 @@
 title: Preise und Tarife
 description: Wie der Preis eines Materials je Tarif geführt wird und welcher für eine Buchung gilt.
 audience: user
-order: 46
+order: 48
 ---
 
 # Preise und Tarife
@@ -27,7 +27,7 @@ Die Buchung wählt bei jeder Ausleihe einen Tarif oder die Eigennutzung, siehe [
 In der Bestandsübersicht zeigt das Menü „Ansicht“ je Tarif eine Preisspalte, die du auch sortieren kannst.
 Die Eigennutzung hat keinen Tarif und kostet nichts.
 
-In der Buchungsübersicht kannst du nach dem Tarif filtern, auch mit einem Klick auf seine Kennzeichnung in einer Zeile.
+In der Buchungsübersicht kannst du nach dem Tarif filtern, auch mit einem Klick auf seinen Namen in einer Zeile.
 Der Filter „kostenpflichtig“ oder „kostenlos“ bezieht sich auf den Betrag der Buchung, siehe [Betrag einer Buchung](#betrag-einer-buchung).
 
 ## Betrag einer Buchung
@@ -48,6 +48,8 @@ Die Buchungsübersicht zählt eine Buchung als „kostenpflichtig“, wenn ihre 
 
 ### Der Preis wird festgeschrieben
 
+„Festgeschrieben“ heißt: Die Buchung merkt sich den Preis, den sie beim Anlegen vorfand.
+
 Beim Anlegen einer Position übernimmt die Buchung den Preis des Materials im Tarif der Buchung und die Preiseinheit.
 Ändert sich der Preis des Materials später, bleibt die Buchung unverändert.
 Die Position zeigt dann „Preis geändert: jetzt …“ mit dem Knopf „Preis übernehmen“, die Karte zusätzlich „Alle Preise übernehmen“.
@@ -61,7 +63,7 @@ Die Historie nennt je Position den alten und den neuen Preis.
 ### Eine Position anpassen
 
 „Bearbeiten“ an einer Position überschreibt ihre Summe mit einem Betrag ab 0,00 €.
-Der Rechenweg bleibt sichtbar, ein Chip „angepasst“ kennzeichnet die Position, und „Zurücksetzen“ stellt die berechnete Summe wieder her.
+Der Rechenweg bleibt sichtbar, die Position trägt dann „angepasst“, und „Zurücksetzen“ stellt die berechnete Summe wieder her.
 Nur eine Position mit Preis lässt sich anpassen; eine kostenlose oder ein im Set enthaltener Bestandteil hat keinen Knopf.
 Ändern sich später Zeitraum oder Menge, bleibt die Anpassung stehen, und der Rechenweg zeigt die neue berechnete Summe.
 Bearbeiten, Zurücksetzen und Übernehmen speichern sofort und stehen in der Historie.
@@ -89,7 +91,7 @@ Du erfasst sie auf zwei Wegen:
 Eine Rückgabe „beschädigt“ oder „verloren“, auf die keine Zusatzkosten verweisen, nennt die Karte „Bezahlung“ als Hinweis.
 Das ist nur ein Hinweis; du musst nichts erfassen.
 
-Die Administration kann in den Einstellungen einen Parameter für die **Reinigungsgebühr** wählen, siehe [Einstellungen](../../admin/configuration/einstellungen.md).
+Ein Admin kann einen Parameter für die **Reinigungsgebühr** wählen, siehe [Einstellungen](../../admin/configuration/einstellungen.md).
 Hat das Material der Position diesen Parameter, belegt kramr bei der Art *verunreinigt* den Einzelpreis damit vor.
 Du kannst ihn im Dialog ändern.
 
@@ -98,6 +100,8 @@ Nicht möglich sind sie vor der Abholung, bei einer stornierten oder archivierte
 Solange Zusatzkosten bestehen, lässt sich die Abholung nicht zurücknehmen; entferne sie zuerst.
 Wird eine Rückgabe korrigiert, bleiben die Zusatzkosten bestehen.
 Anlegen, Ändern und Entfernen stehen in der Historie.
+
+Die ausleihende Person erfährt von Zusatzkosten per E-Mail, wenn du „Ausleihende informieren“ wählst, siehe [Leihschein und Bestätigung](../lending-slip/index.md#änderungen-nach-der-genehmigung).
 
 ### Buchungen von früher
 
@@ -116,5 +120,5 @@ Bei einer Buchung, deren Zahlung schon vor dieser Funktion erlassen war, bleibt 
 
 ## Artikel in amosWEB
 
-Ist das amosWEB-Modul eingeschaltet, zeigt das Material unter den Preisen den amosWEB-Artikel, mit dem es abgerechnet wird: einen eigenen Artikel oder „Standard (Fallback)“.
+Ist das amosWEB-Modul eingeschaltet, zeigt das Material unter den Preisen den amosWEB-Artikel, mit dem es abgerechnet wird: einen eigenen Artikel oder „Standard (Fallback)“, also den Ersatzartikel für Material ohne eigenen.
 Welchen Artikel ein Material bekommt, legt die Administration in den Einstellungen von amosWEB fest.

@@ -2,7 +2,7 @@
 title: Auswertung der Nutzung
 description: Sehen, wie oft und wie lange Material verliehen war, und welches nie rausgeht.
 audience: user
-order: 51
+order: 53
 ---
 
 # Auswertung der Nutzung

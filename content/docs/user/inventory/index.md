@@ -1,6 +1,6 @@
 ---
 title: Bestand verwalten
-description: Material anlegen und ordnen, Ansprechpersonen zuordnen, Standorte verschachteln, mehrere Materialien auf einmal ändern und den Bestand als Tabelle oder Raster ansehen.
+description: Material anlegen und ordnen, Standorte verschachteln, mehrere Materialien auf einmal ändern und den Bestand als Tabelle oder Raster ansehen.
 audience: user
 order: 22
 ---
@@ -25,32 +25,9 @@ Angeboten werden die Parameter, die beim Parameter mit dem Schalter „Spalte im
 Ist kein Parameter gekennzeichnet, fehlt dieser Abschnitt im Menü.
 Welche Spalte du siehst, schaltest du selbst ein.
 
-## Ansprechperson
+## Ansprechperson und Rücksprache
 
-Zu jedem Material lässt sich festhalten, wen man bei Fragen anspricht.
-Die Personen pflegt die Administration unter *Verwaltung › Organisation › Ansprechpersonen*.
-
-- Die Zeile zeigt den Wert und, woher er kommt: „Geerbt · Kategorie Zelte“ (gestrichelt) oder „Lokal gesetzt“. Geerbtes überschreibst du mit „Überschreiben“, einen lokalen Wert änderst du mit „Ändern“ oder setzt ihn mit „Auf geerbt zurücksetzen“ zurück.
-- An einer Kategorie stellst du das im Formular ein; Unterkategorien und ihr Material übernehmen den Wert.
-- Am Material wirkt die Wahl sofort, in der Karte „Ansprechperson“.
-- „Keine Person“ ist ein Wert wie jeder andere und lässt sich auch lokal setzen.
-- Es gilt der nächste ausdrückliche Wert vom Material aufwärts über die Kategorien, zuletzt die Standardperson der Organisation; „Keine Person“ beendet die Suche.
-- Bei einem lokalen Wert steht darunter, was die Ebene darüber liefern würde.
-- Der Standort spielt dabei keine Rolle.
-- Die Karte sehen Sachbearbeitung und Administration, Leserechte allein genügen nicht.
-
-### Rücksprache vor der Genehmigung
-
-Bei besonderem Material, etwa Technik oder Fahrzeugen, soll vor der Genehmigung jemand vom Fach gefragt werden.
-Dafür gibt es neben der Ansprechperson die Zeile „Rücksprache vor der Genehmigung“ mit „Erforderlich“ und „Nicht erforderlich“, die sich wie die Ansprechperson vererbt und unabhängig von ihr überschreiben lässt.
-
-- Du setzt sie an der Kategorie (mit „Speichern“) und am Material (sofort gespeichert); sie vererbt sich wie die Ansprechperson, und der nächste ausdrückliche Wert gewinnt.
-- Ohne ausdrücklichen Wert gilt „nicht erforderlich“.
-- Sie wirkt nur, wenn für das Material eine Ansprechperson gilt; sonst steht an der Auswahl ein Hinweis.
-- Die Bestandteile eines Pflicht-Sets zählen mit ihrer eigenen Kategorie.
-- Eine Sperre braucht nie eine Rücksprache, eine Ausleihe jede, auch die Eigennutzung.
-- In der Einbettung steht am Materialdetail der Hinweis, dass vor der Ausgabe eine Rücksprache nötig ist und das die Bearbeitung verlängern kann; bei einem Pflicht-Set, wenn einer seiner Bestandteile sie braucht. Eine Person nennt der Hinweis nicht.
-- Jede Änderung der Auswahl steht in der Historie des Materials.
+Zu jedem Material lässt sich festhalten, wen man fragt und ob vor der Genehmigung eine Rücksprache nötig ist, siehe [Ansprechpersonen und Rücksprache](../consultation/index.md).
 
 ## Standorte
 
@@ -73,15 +50,16 @@ Die Auswahl gilt für die angezeigte Seite, höchstens 100 Materialien.
 - Die Änderung gilt für alle angehakten Materialien oder für keines.
 - Gibt es in der neuen Kategorie schon ein Material mit demselben Namen, wird nichts gespeichert, und die Meldung nennt jedes betroffene Material.
 - Gehen Werte verloren, fragt kramr vorher nach und nennt die betroffenen Materialien.
-  Das betrifft Parameter, die in der neuen Kategorie nicht gelten, und den Preis eines Personenkreises, der nicht mehr ausleihen darf.
+  Das betrifft Parameter, die in der neuen Kategorie nicht gelten, und den Preis eines Tarifs, in dem das Material nicht mehr verleihbar ist.
   Der bisherige Wert steht danach in der Historie des Materials.
-- Machst du einen Personenkreis wieder verleihbar, bleibt der Preis leer, und leer heißt kostenlos.
+- Machst du das Material in einem Tarif wieder verleihbar, bleibt der Preis leer, und leer heißt kostenlos.
 
 ## Tabelle und Raster
 
 Neben **Ansicht** schaltest du die Bestandsübersicht von der Tabelle auf ein Raster aus Karten mit Titelbild um.
 Das Raster zeigt dieselben Treffer und behält Suche und Filter.
-Eine Karte nennt Kategorie, Standort, Bestand, beide Preise und, wenn ein Zeitraum gewählt ist, wie viele frei sind.
+Eine Karte nennt Kategorie, Standort, Bestand und die Preise je Tarif, dessen Preisspalte du unter **Ansicht** gewählt hast.
+Ist ein Zeitraum gewählt, nennt sie auch, wie viele frei sind.
 Im Raster wählst du im Menü **Ansicht** die Sortierung und die Kartengröße.
 Ankreuzen, Aufklappen und die Parameter-Spalten gibt es nur in der Tabelle.
 

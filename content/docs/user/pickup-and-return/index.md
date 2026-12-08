@@ -2,7 +2,7 @@
 title: Abholung und Rückgabe
 description: Material in Teilen abholen und zurückgeben und den Zustand bei der Rückgabe festhalten.
 audience: user
-order: 41
+order: 43
 ---
 
 # Abholung und Rückgabe
@@ -13,14 +13,20 @@ So kann ein Teil schon abgeholt werden und der Rest später folgen.
 ## Abholung
 
 - Die Buchung wechselt mit der **ersten** abgeholten Position von Genehmigt nach Abgeholt.
-- Solange Positionen noch fehlen, zeigt die Buchung den Hinweis „Abholung unvollständig“. Die übrigen Positionen holst du im Status Abgeholt einzeln oder gesammelt ab.
-- **Nicht mehr, als im Lager ist:** kramr lehnt die Abholung ab, wenn weniger Stück im Lager sind, als abgeholt werden sollen, etwa nach einer beschädigten oder verlorenen Rückgabe. Gleiches gilt für eine archivierte Einheit oder eine, die noch nicht zurück ist. Es wird nichts gespeichert. Verringere dann die Menge in der Buchung oder entferne die Position.
+- Solange Positionen noch fehlen, zeigt die Buchung den Hinweis „Abholung unvollständig“.
+  Die übrigen Positionen holst du im Status Abgeholt einzeln oder gesammelt ab.
+- **Nicht mehr, als im Lager ist:** kramr lehnt die Abholung ab, wenn weniger Stück im Lager sind, als abgeholt werden sollen.
+  Das passiert etwa nach einer beschädigten oder verlorenen Rückgabe.
+  Gleiches gilt für eine archivierte Einheit oder eine, die noch nicht zurück ist.
+  Es wird nichts gespeichert.
+  Verringere dann die Menge in der Buchung oder entferne die Position.
 - Die Erinnerung an die Abholung gilt nur für Buchungen im Status Genehmigt und endet mit der ersten Abholung.
 
 ## Rückgabe
 
 - Zurückgeben lässt sich ab der ersten Abholung, und nur Positionen, die abgeholt sind.
-- Bis alles zurück ist, zeigt die Buchung „teilweise zurückgegeben“. Die Buchung wird erst Zurückgegeben, wenn **alle** Positionen zurück sind.
+- Bis alles zurück ist, zeigt die Buchung „teilweise zurückgegeben“.
+  Die Buchung wird erst Zurückgegeben, wenn **alle** Positionen zurück sind.
 - Vorzeitig zurückgegebenes Material ist sofort wieder buchbar: Eine abgeholte Position belegt nur noch, was tatsächlich draußen ist.
 - Entfernst du beim Bearbeiten die letzten offenen Positionen und ist alles Abgeholte schon zurück, schließt kramr die Buchung ab.
 
@@ -28,11 +34,13 @@ So kann ein Teil schon abgeholt werden und der Rest später folgen.
 
 Bei jeder Rückgabe hältst du fest, in welchem Zustand das Material zurückkommt: **in Ordnung**, **beschädigt** oder **verloren**.
 
-- Bei Mengenmaterial kannst du eine Position aufteilen, zum Beispiel 10 Stück in Ordnung, 1 beschädigt und 1 verloren. Jede Zeile trägt ihre Menge, eine Notiz und den Zeitpunkt.
+- Bei Mengenmaterial kannst du eine Position aufteilen, zum Beispiel 10 Stück in Ordnung, 1 beschädigt und 1 verloren.
+  Jede Zeile trägt ihre Menge, eine Notiz und den Zeitpunkt.
 - Eine einzelne Einheit hat genau eine Zeile.
 - Eine Rückgabe darf auf mehrere Tage verteilt sein.
-- **Beschädigt und verloren** verringern beide den Bestand um ihre Menge oder archivieren die Einheit. Sie unterscheiden sich nur darin, was die Historie festhält.
-- Wurde mehr als „verloren“ oder „beschädigt“ gemeldet, als im Bestand ist, geht der Bestand auf 0; die Rückgabe wird trotzdem gespeichert, und die Historie des Materials nennt den Fehlbetrag.
+- **Beschädigt und verloren** verringern beide den Bestand um ihre Menge oder archivieren die Einheit.
+  Sie unterscheiden sich nur darin, was die Historie festhält.
+- Wurde mehr als „verloren“ oder „beschädigt“ gemeldet, als im Bestand ist, geht der Bestand auf 0; die Rückgabe wird trotzdem gespeichert, und die Historie des Materials nennt die Fehlmenge.
 - Sinkt der Bestand so, dass eine genehmigte Buchung mehr verlangt, als vorhanden ist, bekommt diese Buchung einen Konflikt-Hinweis, und die zuständige Person wird benachrichtigt.
 
 Nimmst du „Zurückgegeben“ zurück, entfernt kramr die erfassten Rückgaben und gibt dem Bestand zurück, was sie abgezogen haben.
@@ -42,7 +50,7 @@ Was dabei gilt, steht unter [Zusatzkosten](../pricing/index.md#zusatzkosten-bei-
 
 ## Eine erfasste Rückgabe korrigieren
 
-Die Rückgabe-Ansicht hat zwei Reiter.
+Die Rückgabe-Ansicht hat zwei Reiter, also zwei Ansichten zum Umschalten.
 Unter **Offen** gibst du die Rückgabe ein, unter **Erfasst** siehst du alle bisher erfassten Rückgaben je Position, auch von vollständig zurückgegebenen Positionen.
 Bei einer zurückgegebenen Buchung führt **Rückgabe ansehen** in der Aktionsbox direkt auf **Erfasst**.
 
@@ -69,8 +77,12 @@ Für einen Entwurf, eine zurückgegebene und eine stornierte Buchung gibt es kei
 Das Blatt ist für den Schwarz-Weiß-Druck gemacht und enthält:
 
 - Kopf mit Name und Logo der Organisation, Status und Buchungsnummer;
-- Abholung und Rückgabe, Kontakt mit Name und Handynummer, Zuständige, Art und Bemerkung, bei einem Konflikt einen Hinweis;
-- alle Positionen in einer Tabelle, nach Lagerort gruppiert (bei verschachtelten Lagerorten mit dem ganzen Pfad, etwa „Keller › Waschraum“), mit der Adresse unter dem Namen, wenn die Verwaltung eine eingetragen hat; ein Unterlagerort ohne eigene Adresse zeigt die Adresse des übergeordneten; ein langer Materialname bricht in seiner Zeile um; die Bestandteile eines Pflicht-Sets stehen eingerückt unter dem Set;
+- Abholung und Rückgabe, Kontakt mit Name und Handynummer, zuständige Person, Art und Bemerkung, bei einem Konflikt einen Hinweis;
+- alle Positionen in einer Tabelle, nach Standort gruppiert;
+  - bei verschachtelten Standorten steht der ganze Pfad da, etwa „Keller › Waschraum“;
+  - die Adresse steht unter dem Namen, wenn ein Admin eine eingetragen hat;
+  - ein Unterstandort ohne eigene Adresse zeigt die des übergeordneten;
+  - die Bestandteile eines Pflicht-Sets stehen eingerückt unter dem Set;
 - zwei Kästchen je Position für die Ausgabe: **Gepackt**, wenn das Material bereitliegt, und **Mitgenommen**, wenn es übergeben wurde;
 - drei schmale Spalten für die Rückgabe (in Ordnung, beschädigt, verloren) und eine Notiz; setze ein Kreuz, bei Teilmengen trägst du die Anzahl in die Notiz ein;
 - auf der letzten Seite einer Ausleihe die Felder für die Bestätigung von Ausgabe und Rückgabe mit Name, Datum und Unterschrift.
@@ -84,7 +96,8 @@ Scanne den QR-Code mit dem Telefon.
 Er öffnet die Buchung in kramr (nach der Anmeldung) und zeigt oben, ob der Ausdruck noch stimmt:
 
 - **Ausdruck aktuell:** Die Buchung ist seit dem Ausdruck unverändert.
-- **Seit dem Ausdruck geändert:** Termine, Kontakt, Zuständige, Bemerkung, Status, Positionen oder die Adresse eines Lagerorts weichen vom Blatt ab. Erzeuge die Packliste neu und drucke sie noch einmal.
+- **Seit dem Ausdruck geändert:** Termine, Kontakt, zuständige Person, Bemerkung, Status, Positionen oder die Adresse eines Standorts weichen vom Blatt ab.
+  Erzeuge die Packliste neu und drucke sie noch einmal.
 
 Eine erfasste Rückgabe oder Zahlung macht den Ausdruck nicht ungültig, ebenso wenig ein Konflikt.
 kramr speichert nichts über Ausdrucke und zeigt deshalb nicht, was sich geändert hat.
