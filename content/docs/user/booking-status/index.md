@@ -26,6 +26,8 @@ Ebenso heißt es „Rückgabe“ bis zur Rückgabe, „Genehmigung“ bis zur Ge
 Unter „Abrechnung“ steht dahinter die Bezahlung: Sie zeigt den Betrag und, ob er offen, bezahlt oder erlassen ist.
 Eine Buchung ohne Betrag zeigt „Kein Betrag“, eine stornierte Buchung „Entfällt“.
 
+![Eine genehmigte Buchung mit der Karte „Status“, den Materialpositionen und den Aktionen](./booking-detail-hell.webp)
+
 Hinweise wie „Konflikt“, „Überfällig“ oder „Abholung unvollständig“ stehen an dem Schritt, zu dem sie gehören.
 Ein Klick darauf springt zu der Karte, die die Einzelheiten nennt, zum Beispiel zu den Materialpositionen.
 

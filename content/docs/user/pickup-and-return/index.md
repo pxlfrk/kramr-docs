@@ -74,6 +74,8 @@ Für eine Buchung oder Sperre im Status Genehmigt oder Abgeholt erzeugt kramr ei
 Das können alle, die die Buchung sehen dürfen, auch mit der Rolle „Nur-Lesen“.
 Für einen Entwurf, eine zurückgegebene und eine stornierte Buchung gibt es keine Packliste.
 
+![Der obere Teil einer Packliste mit Terminen, Kontakt und den Kästchen für Ausgabe und Rückgabe](./packing-list-pdf.webp)
+
 Das Blatt ist für den Schwarz-Weiß-Druck gemacht und enthält:
 
 - Kopf mit Name und Logo der Organisation, Status und Buchungsnummer;

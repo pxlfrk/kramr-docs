@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addBase } from '../plugins/base-path.mjs';
 import dropDuplicateTitle from '../plugins/drop-duplicate-title.mjs';
+import themeImages from '../plugins/theme-images.mjs';
 import { resolveDocLink } from '../plugins/relative-doc-links.mjs';
 
 const BASE = '/kramr-docs';
@@ -90,4 +91,42 @@ test('NFR-21: a first heading that differs from the title, or is not an H1, stay
   assert.equal(dropTitle(other, 'Erster Administrator').length, 1);
   const section = [heading(2, 'Erster Administrator')];
   assert.equal(dropTitle(section, 'Erster Administrator').length, 1);
+});
+
+test('NFR-21: a light screenshot gets its dark one beside it, other images stay', () => {
+  const image = (url) => ({ type: 'image', url, alt: 'What it shows' });
+  const tree = {
+    type: 'root',
+    children: [
+      {
+        type: 'paragraph',
+        children: [image('./a-hell.webp'), image('./b-pdf.webp'), image('./logo.svg')],
+      },
+    ],
+  };
+  themeImages()(tree);
+
+  assert.deepEqual(
+    tree.children[0].children.map(({ url, alt, data }) => [url, alt, data?.hProperties.className]),
+    [
+      ['./a-hell.webp', 'What it shows', ['k-doc-img-light']],
+      ['./a-dunkel.webp', '', ['k-doc-img-dark']],
+      ['./b-pdf.webp', 'What it shows', undefined],
+      ['./logo.svg', 'What it shows', undefined],
+    ],
+  );
+});
+
+test('NFR-21: a screenshot stays a paragraph the theme does not turn into a gallery', () => {
+  const paragraph = (url) => ({ type: 'paragraph', children: [{ type: 'image', url, alt: 'x' }] });
+  const tree = { type: 'root', children: [paragraph('./b-pdf.webp'), paragraph('./logo.svg')] };
+  themeImages()(tree);
+
+  assert.deepEqual(
+    tree.children.map(({ type, data }) => [type, data?.hName]),
+    [
+      ['screenshot', 'p'],
+      ['paragraph', undefined],
+    ],
+  );
 });

@@ -20,6 +20,9 @@ Für diese Anleitungen brauchst du die Rolle Sachbearbeitung oder Administration
    Als zuständige Person trägt kramr dich ein; ändern kannst du das nach dem Speichern.
    Füge dann das Material mit „Material hinzufügen“ hinzu, siehe [Buchung anlegen](../booking-create/index.md).
    Wähle zum Schluss „Buchung speichern“.
+
+   ![Das ausgefüllte Formular „Buchung anlegen“ mit Ausleihender, Tarif, Terminen und einer Materialposition](./booking-create-hell.webp)
+
 3. **Konflikte ansehen:** Ein „Konflikt“ heißt, dass im Zeitraum zu wenig frei ist.
    Ändere Zeitraum oder Menge, siehe [Konflikte und Sperren](../conflicts-and-blocks/index.md).
 4. **Rücksprache klären:** Erscheint die Karte „Rücksprache“, sprichst du mit der genannten Person und wählst „Rücksprache gehalten“.

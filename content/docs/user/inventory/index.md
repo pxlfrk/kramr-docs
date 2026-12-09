@@ -10,6 +10,8 @@ order: 22
 Den Bestand findest du in der Hauptnavigation unter „Bestand“.
 Anlegen und Ändern darf die Sachbearbeitung und die Administration, ansehen darf jede Rolle.
 
+![Die Bestandsübersicht als Tabelle mit Suche, Filtern, Kategorie, Standort, Bestand und Preisen](./inventory-list-hell.webp)
+
 ## Mengen- und Einzelmaterial
 
 Ein Material wird entweder über eine Stückzahl geführt (zum Beispiel 20 Schlafsäcke) oder als einzelne Einheiten mit eigener Bezeichnung (zum Beispiel jedes Zelt für sich).

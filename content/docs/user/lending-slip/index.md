@@ -11,6 +11,8 @@ Der Leihschein ist das PDF, das festhält, was ausgeliehen wird: Zeitraum, Tarif
 Die Ausleihbedingungen sind die Regeln eurer Organisation für das Ausleihen.
 Die ausleihende Person bestätigt den Leihschein.
 
+![Der obere Teil eines Leihscheins mit Ausleihender, Zeitraum, Tarif, Positionen und Summe](./lending-slip-pdf.webp)
+
 ## So läuft es für die Sachbearbeitung
 
 1. Wähle in der Buchung „Genehmigen“.

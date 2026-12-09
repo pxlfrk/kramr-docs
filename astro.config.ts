@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import basePath from './plugins/base-path.mjs';
 import relativeDocLinks from './plugins/relative-doc-links.mjs';
 import dropDuplicateTitle from './plugins/drop-duplicate-title.mjs';
+import themeImages from './plugins/theme-images.mjs';
 
 const ICONIFY_DEFAULT = 'https://api.iconify.design';
 const iconifyApi = process.env['ICONIFY_API'] ?? ICONIFY_DEFAULT;
@@ -33,7 +34,7 @@ export default defineConfig({
   base,
   // The theme links to the docs root, which has no page of its own.
   redirects: { '/docs': '/docs/user/getting-started/' },
-  markdown: { remarkPlugins: [relativeDocLinks, dropDuplicateTitle] },
+  markdown: { remarkPlugins: [themeImages, relativeDocLinks, dropDuplicateTitle] },
   integrations: [
     lotus({
       iconify: { apiBase: iconifyApi },

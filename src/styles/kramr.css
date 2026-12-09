@@ -174,3 +174,36 @@ footer.lotus-border-subtle .k-legal-only {
   padding-top: 0;
   border-top: 0;
 }
+
+/*
+ * Screenshots in the documentation. The page names the light image; the
+ * theme-images plugin adds the dark one, and the theme decides which shows.
+ */
+.k-doc-img-light,
+.k-doc-img-dark {
+  max-width: 100%;
+  height: auto;
+}
+.k-doc-img-light,
+.k-doc-img-dark,
+img[src*='-pdf.'] {
+  border: 1px solid var(--lotus-border-muted);
+  border-radius: 0.5rem;
+}
+img.k-doc-img-dark {
+  display: none;
+}
+[data-theme='dark'] img.k-doc-img-light {
+  display: none;
+}
+[data-theme='dark'] img.k-doc-img-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] img.k-doc-img-light {
+    display: none;
+  }
+  [data-theme='system'] img.k-doc-img-dark {
+    display: block;
+  }
+}

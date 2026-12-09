@@ -31,6 +31,8 @@ Welche Rolle was darf, steht unter [Rollen und Rechte](../roles/index.md).
 Die Oberfläche richtet sich nach der Sprache deines Browsers.
 Einen Überblick gibt die Seite [Funktionen im Überblick](../features/index.md).
 
+![Die Startseite mit der Hauptnavigation, den eingereichten Anfragen und den aktuellen Buchungen](./start-hell.webp)
+
 ## Sitzung
 
 Du bleibst angemeldet, solange du arbeitest.

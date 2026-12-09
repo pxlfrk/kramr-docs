@@ -15,6 +15,9 @@ Das heißt „Rücksprache“.
 
 1. Öffne die Buchung.
    Die Karte „Rücksprache“ nennt je Person ihre Kontaktdaten, ihre Positionen und den Stand.
+
+   ![Die Karte „Rücksprache“ mit einer Person, dem Stand „Offen“ und den beiden Wegen](./consultation-card-hell.webp)
+
 2. Wähle einen der beiden Wege:
    - Du sprichst selbst mit der Person und wählst „Rücksprache gehalten“.
      Eine Notiz ist freiwillig.
