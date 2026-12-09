@@ -54,11 +54,10 @@ Beginnt ein Text mit „=“, „+“, „-“ oder „@“ – auch erst nach e
 So liest die Tabellenkalkulation ihn als Text und führt keine Formel aus.
 Excel und LibreOffice öffnen sie; ein deutsches Excel zeigt sie bei einem Doppelklick eventuell in einer einzigen Spalte, dann hilft „Daten → Aus Text/CSV“.
 
-Die **Buchungen** lädst du über eine Adresse im Browser:
+Die **Buchungen** exportierst du genauso, mit jeder Rolle:
 
-1. Melde dich in kramr an.
-2. Gib in die Adresszeile des Browsers `<öffentliche-url>/api/bookings/export` ein.
-   `<öffentliche-url>` ist die Adresse, unter der ihr kramr aufruft.
-3. Dein Browser lädt die Datei `kramr-buchungen.csv` herunter.
+1. Öffne die Buchungsübersicht und wähle im Menü „Weitere Aktionen“ die Aktion „Buchungen exportieren (CSV)“.
+2. Dein Browser lädt die Datei `kramr-buchungen.csv` herunter.
 
+Die Datei enthält alle Buchungen und Sperren, auch die stornierten und zurückgegebenen; die Filter der Übersicht gelten für sie nicht.
 Archivierte Buchungen enthält sie nur für die Administration.
