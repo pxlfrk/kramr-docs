@@ -52,8 +52,13 @@ Das Image selbst trägt weiterhin seine Tags `X.Y.Z`, `X.Y` und `latest`.
 2. **Änderungen lesen:** die [Neuigkeiten](../../user/release-notes/index.md) der Zielversion.
    Stammt deine Redirect-URI beim OIDC-Anbieter aus einer älteren Installation, vergleiche sie mit `<öffentliche-url>/api/auth/callback`, **bevor** du aktualisierst; sonst scheitert jede Anmeldung beim Anbieter.
 3. In der `.env` `KRAMR_IMAGE_TAG` auf die neue Version setzen.
-4. `docker compose pull && docker compose up -d`
-5. Warten, bis `docker compose ps` den Dienst `app` als `healthy` zeigt, und die Version prüfen, siehe [Monitoring](../monitoring/index.md).
+4. `docker compose pull`
+5. **Konfiguration prüfen** mit `docker compose run --rm --no-deps app node dist/main.js --check-config`.
+   Der Aufruf prüft die `.env` mit dem neuen Image, während der laufende Container weiterarbeitet.
+   Nennt er Fehler, korrigiere die genannten Variablen und wiederhole ihn; Warnungen halten das Update nicht an.
+   Er prüft nur die Werte, nicht ob Datenbank, OIDC-Anbieter und Mailserver erreichbar sind.
+6. `docker compose up -d`
+7. Warten, bis `docker compose ps` den Dienst `app` als `healthy` zeigt, und die Version prüfen, siehe [Monitoring](../monitoring/index.md).
 
 ## Migrationen
 

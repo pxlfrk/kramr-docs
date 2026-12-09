@@ -21,6 +21,8 @@ klaren Meldung ab, wenn eine Pflichtvariable fehlt oder ein Wert ungültig ist:
 - Eine Variable hat ein ungültiges Format (Zahl, `true`/`false`, Repository
   als `Eigentümer/Name`).
 
+Dieselbe Meldung zeigt der Prüfaufruf aus [Upgrades](../upgrades/index.md#ablauf-eines-updates) ohne Neustart.
+
 Eine Variable, die in der `.env` steht, aber nicht im Compose-Dienst `app`
 aufgeführt ist, kommt im Container nicht an. Nutze die mitgelieferte
 `compose.yaml` und ergänze eigene Variablen dort.
