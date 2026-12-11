@@ -12,6 +12,40 @@ Dieselbe Liste zeigt die Anwendung den Administratoren in den Einstellungen unte
 
 <!-- release-notes:start - generated from CHANGELOG.md, do not edit -->
 
+## Version 1.11.0 (11.12.2026)
+
+### Neue Funktionen
+
+- 📋 Die Buchungsübersicht lädt über „Weitere Aktionen“ → „Buchungen exportieren (CSV)“ alle Buchungen als Tabelle herunter, ohne dass man dafür eine Adresse eintippen muss.
+- ⚙️ Die Einstellungen zeigen unter „Version & Updates“ den Systemzustand: welche Hintergrundläufe wann zuletzt erfolgreich waren, ob einer verspätet ist und ob der Versand von Benachrichtigungen hängt; der Health-Endpunkt meldet verspätete Läufe jetzt auch einem externen Monitor.
+- ⚙️ Administratoren sehen unter „Version & Updates“ im Abschnitt „Sicherheitshinweise“, welche Einstellungen des Betriebs den Schutz absenken; dieselben Punkte stehen beim Start als Warnungen im Log.
+- ⚙️ Unter „Benachrichtigungen“ prüfen Administratoren den Mailversand und den Webhook mit „Testmail senden“ und „Test-Webhook senden“ und sehen sofort, ob es geklappt hat oder woran es liegt.
+- ⚙️ Betreiber: Vor dem Neustart bei einem Update prüft `--check-config` die geänderte Konfiguration und nennt alle ungültigen Werte, ohne den laufenden Container anzuhalten.
+
+### Verbesserungen
+
+- ⚙️ Betreiber: Das Beispiel für Docker-Secrets übergibt jetzt auch der Datenbank ihr Passwort als Datei, sodass es nicht mehr in der Konfigurationsdatei stehen muss (Anleitung in der Betreiberdoku).
+- ⚙️ Betreiber: kramr sendet die Zugangsdaten von amosWEB nur noch an Adressen, die die neue Variable `KRAMR_AMOSWEB_ALLOWED_HOSTS` erlaubt, ohne Wert an jede Adresse unter amosweb.de; wer amosWEB unter einer anderen Adresse betreibt, muss sie dort eintragen, sonst scheitert die Verbindung.
+- 📋 Nach der Antwort auf eine Rücksprache zeigt der Link nur noch Buchungsnummer, Zeitraum und die gegebene Antwort, nicht mehr die ausleihende Person und das Material, und er endet wie ein offener Link mit Stornierung, Abholung oder neuer Anfrage.
+- 🖥️ Betreiber: Der Reverse Proxy muss jetzt auch die Links zur Bestätigung des Leihscheins und zur Rücksprache vom Protokoll ausnehmen; die Vorlagen in der Anleitung sind angepasst und sollten übernommen werden.
+- 🖥️ Oberfläche, E-Mails und Ausdrucke verwenden für jedes Ding denselben Begriff, etwa „Ausleihende“ statt „Ausleiher“, „Standort“ statt „Lagerort“ und „Entfällt“ statt „Gesperrt“ bei der Bezahlung einer stornierten Buchung.
+- 🖥️ Die Anwenderdokumentation beginnt mit Schritt-für-Schritt-Wegen und hat eigene Seiten für „Leihschein und Bestätigung“ und „Ansprechpersonen und Rücksprache“.
+- 🖥️ Die Anleitungen auf der Produktseite zeigen jetzt Bildschirmfotos der wichtigsten Seiten, hell und dunkel.
+
+### Fehlerbehebungen
+
+- 📦 Ein Materialpreis über 21.474.836,47 € wird im Formular und beim Import abgelehnt, statt erst beim Speichern zu scheitern.
+- 📋 Eine Buchung, deren Betrag 21.474.836,47 € je Position, für die Zusatzkosten oder insgesamt übersteigen würde, wird mit einem Hinweis abgelehnt, statt danach nicht mehr zu öffnen zu sein.
+- 👤 Das Anonymisieren eines Kontakts entfernt seine Daten auch aus Rücksprachen und Leihschein-Links von Buchungen, die inzwischen jemand anderem gehören, und scheitert nicht mehr an einer sehr langen Bemerkung.
+- ⚙️ Namen in Webhook-Nachrichten können keinen Kanal mehr anpingen und keinen Link unterschieben.
+- ⚙️ Preise aus amosWEB werden auf den Cent genau übernommen (0,285 € wird 29 Cent statt 28), und ein einzelner Artikel, den kramr nicht übernehmen kann, hält den Abruf der übrigen nicht mehr auf.
+
+### Unter der Haube
+
+- 🖥️ Der Leihschein hinter einem Link wird je Fassung nur einmal erzeugt und ist je Link auf zehn Abrufe pro Minute begrenzt.
+- 🖥️ Dokumentation und Neuigkeiten liegen jetzt unter kramr.de; die bisherige Adresse leitet dorthin weiter.
+- 🖥️ Antworten von amosWEB und der Update-Prüfung werden höchstens bis 1 MB gelesen.
+
 ## Version 1.10.0 (27.11.2026)
 
 Schlagworte: Tarife · Leihschein · Rücksprache · Ansprechpersonen · amosWEB
