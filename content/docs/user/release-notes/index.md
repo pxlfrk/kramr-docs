@@ -36,6 +36,7 @@ Dieselbe Liste zeigt die Anwendung den Administratoren in den Einstellungen unte
 
 - 📦 Ein Materialpreis über 21.474.836,47 € wird im Formular und beim Import abgelehnt, statt erst beim Speichern zu scheitern.
 - 📋 Eine Buchung, deren Betrag 21.474.836,47 € je Position, für die Zusatzkosten oder insgesamt übersteigen würde, wird mit einem Hinweis abgelehnt, statt danach nicht mehr zu öffnen zu sein.
+- 📋 In der Filterleiste der Buchungsübersicht haben „Zeitraum“ und die Tarifauswahl jetzt dieselbe Form und Höhe wie die übrigen Filter.
 - 👤 Das Anonymisieren eines Kontakts entfernt seine Daten auch aus Rücksprachen und Leihschein-Links von Buchungen, die inzwischen jemand anderem gehören, und scheitert nicht mehr an einer sehr langen Bemerkung.
 - ⚙️ Namen in Webhook-Nachrichten können keinen Kanal mehr anpingen und keinen Link unterschieben.
 - ⚙️ Preise aus amosWEB werden auf den Cent genau übernommen (0,285 € wird 29 Cent statt 28), und ein einzelner Artikel, den kramr nicht übernehmen kann, hält den Abruf der übrigen nicht mehr auf.
