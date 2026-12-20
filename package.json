@@ -30,6 +30,7 @@
   },
   "overrides": {
     "@ai-sdk/provider-utils": "5.0.88",
+    "css-what": "8.1.0",
     "postcss-selector-parser": "7.2.1"
   }
 }
