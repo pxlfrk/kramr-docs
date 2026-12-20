@@ -66,6 +66,7 @@ export const home = {
     actions: [
       { label: 'Anwender-Handbuch', href: '/docs/user/getting-started/', primary: true },
       { label: 'Betreiber-Guide', href: '/docs/admin/installation/', primary: false },
+      { label: 'Demo ausprobieren', href: '/docs/user/demo/', primary: false },
     ],
     tags: [
       {
@@ -321,12 +322,12 @@ export const home = {
     title: 'Was kramr bewusst nicht ist.',
     items: [
       {
-        head: 'Kein Abo, kein Anbieter.',
-        text: 'kramr ist freie Software. Ihr betreibt sie selbst und entscheidet, wann ihr aktualisiert.',
+        head: 'Kein Abo nötig.',
+        text: 'kramr ist freie Software. Ihr betreibt sie selbst und entscheidet, wann ihr aktualisiert. Wer das nicht selbst machen will: Hosting ist im Moment für einige Vereine auf Anfrage möglich – kostenlos und ohne Support.',
       },
       {
         head: 'Keine Abhängigkeit.',
-        text: 'Eure Daten liegen auf eurem Server, in einer ganz normalen PostgreSQL-Datenbank.',
+        text: 'Eure Daten liegen in einer ganz normalen PostgreSQL-Datenbank, die ihr jederzeit mitnehmen könnt.',
       },
       {
         head: 'Keine Zahlungsabwicklung.',
@@ -371,6 +372,7 @@ export const home = {
       'Ein Server, Docker Compose, PostgreSQL. Der Betreiber-Guide führt durch jeden Schritt.',
     actions: [
       { label: 'Betreiber-Guide öffnen', href: '/docs/admin/installation/' },
+      { label: 'Demo ausprobieren', href: '/docs/user/demo/' },
       // The source code is not public yet, so the button is shown disabled.
       { label: 'Quellcode auf GitHub', note: '(soon)' },
     ] satisfies CtaAction[],

@@ -7,6 +7,11 @@ order: 60
 
 # Häufige Fragen
 
+## Kann ich kramr ausprobieren, ohne es zu installieren?
+
+Ja, in der Demo unter <https://demo.kramr.de>.
+Wie du dich anmeldest, steht unter [Demo ausprobieren](../demo/index.md).
+
 ## Ich kann mich anmelden, sehe aber nichts – woran liegt das?
 
 Neue Konten beginnen ohne Rechte.

@@ -11,6 +11,9 @@ kramr läuft als ein Anwendungs-Container zusammen mit PostgreSQL. Davor
 steht ein Reverse Proxy, der TLS beendet. Die Anwendung selbst ist nie
 direkt aus dem Internet erreichbar.
 
+Zum Ausprobieren ohne Installation gibt es die [Demo](../../user/demo/index.md).
+Wer kramr nicht selbst betreiben will, findet unter [Hosting über kramr.de](../hosting/index.md), was es dafür gibt.
+
 ## Voraussetzungen
 
 - Ein Server mit Docker und dem Compose-Plugin

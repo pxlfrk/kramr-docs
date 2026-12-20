@@ -20,6 +20,8 @@ Erst wenn die Administration dir eine Rolle vergibt, siehst du Inhalte.
 Wen du darum bittest, steht auf der Seite „Kein Zugriff“, sofern die Organisation eine Ansprechperson oder einen Hinweis hinterlegt hat.
 Welche Rolle was darf, steht unter [Rollen und Rechte](../roles/index.md).
 
+In der [Demo](../demo/index.md) gibt es für jede Rolle ein gemeinsames Konto, mit dem du dich gleich anmelden kannst.
+
 ## Die wichtigsten Bereiche
 
 - **Bestand:** das Material mit Kategorien, Parametern und Bildern.
