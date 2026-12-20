@@ -49,7 +49,12 @@ Mehr dazu unter [Rollen und Rechte](../roles/index.md).
 
 Jede Nacht um 4 Uhr, im Sommer um 5 Uhr (03:00 UTC), wird die Demo zurückgesetzt.
 Alles, was du angelegt, geändert oder hochgeladen hast, ist dann weg, und du musst dich neu anmelden.
-Mit jeder neuen Version werden die Beispieldaten neu angelegt.
+Mit jeder neuen Version und einmal in der Woche werden die Beispieldaten neu angelegt.
+
+## Was in der Demo steckt
+
+Die Demo zeigt den Bestand eines erfundenen Jugendwerks mit Zeltlagern, Freizeiten und Gruppenarbeit: rund 75 Materialien mit gezeichneten Bildern, Sets, Standorte mit Unterstandorten, drei Tarife, veröffentlichte Ausleihbedingungen und Öffnungszeiten.
+Die Buchungen ziehen sich über ein Jahr mit einer Spitze in den Sommerferien, dazu gehören Überschneidungen, Rückgaben mit „beschädigt“ und „verloren“ und ein Material, von dem mehr verloren ging, als da war.
 
 ## Weiter
 
