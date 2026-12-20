@@ -1059,6 +1059,33 @@ components:
                 type: string
                 format: uuid
                 pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            imageCredits:
+              type: array
+              items:
+                type: object
+                properties:
+                  imageId:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  author:
+                    type:
+                      - string
+                      - "null"
+                  sourceUrl:
+                    type:
+                      - string
+                      - "null"
+                  license:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - imageId
+                  - author
+                  - sourceUrl
+                  - license
+                additionalProperties: false
             parameters:
               type: array
               items:
@@ -1187,6 +1214,7 @@ components:
             - priceNote
             - isMandatorySet
             - imageIds
+            - imageCredits
             - parameters
             - components
             - units

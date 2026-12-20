@@ -27,6 +27,18 @@ Angeboten werden die Parameter, die beim Parameter mit dem Schalter „Spalte im
 Ist kein Parameter gekennzeichnet, fehlt dieser Abschnitt im Menü.
 Welche Spalte du siehst, schaltest du selbst ein.
 
+### Bildnachweis
+
+Nutzt du ein fremdes Foto, etwa aus einer freien Bilddatenbank oder vom Hersteller, nennst du Urheber, Quelle und Lizenz am Bild.
+Öffne dazu im Materialdetail an der Kachel des Bilds **Bildnachweis** und fülle aus, was die Lizenz verlangt; jedes Feld ist optional.
+Die Quelle muss mit `https://` beginnen, die Lizenz ist Freitext, etwa „CC BY 4.0“ oder „© alle Rechte vorbehalten“.
+„Speichern“ wirkt sofort, und wer alle Felder leert, entfernt den Nachweis wieder.
+
+Der Nachweis steht unter dem Bild, wenn du es mit **Ansehen** öffnest, und im öffentlichen Materialdetail auf der Website, nicht in Listen.
+Die Quelle öffnet sich über den Verweis **Quelle** in einem neuen Tab.
+Jede Änderung steht in der Historie des Materials.
+Aus den Metadaten der Datei liest kramr den Nachweis nicht; die ausgelieferten Bilder enthalten keine Metadaten.
+
 ## Ansprechperson und Rücksprache
 
 Zu jedem Material lässt sich festhalten, wen man fragt und ob vor der Genehmigung eine Rücksprache nötig ist, siehe [Ansprechpersonen und Rücksprache](../consultation/index.md).
