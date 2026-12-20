@@ -12,7 +12,28 @@ Dieselbe Liste zeigt die Anwendung den Administratoren in den Einstellungen unte
 
 <!-- release-notes:start - generated from CHANGELOG.md, do not edit -->
 
+## Version 1.11.1 (20.12.2026)
+
+Schlagworte: Demo · Cloud-Hosting · Dokumentation · Bildnachweise
+
+### Neue Funktionen
+
+- 📦 Jedes Materialbild kann einen Bildnachweis mit Urheber, Quelle und Lizenz tragen; er steht unter dem Bild in „Ansehen“ und im öffentlichen Materialdetail auf der Website, die Quelle öffnet sich über einen eigenen Verweis.
+
+### Verbesserungen
+
+- ⚙️ Die Demo zeigt einen Bestand wie ein Jugendwerk mit Zeltlagern: rund 75 Materialien mit gezeichneten Bildern, Sets, Standorten, Tarifen, Ausleihbedingungen, Öffnungszeiten und einem Buchungsjahr mit Überschneidungen und Verlusten, und sie wird jede Woche neu angelegt.
+
+### Fehlerbehebungen
+
+
+### Unter der Haube
+
+- 🖥️ Werkzeuge für Entwicklung, Tests und die Dokumentations-Website sind aktualisiert (Sicherheitslücken geschlossen; die ausgelieferte Anwendung war nicht betroffen).
+
 ## Version 1.11.0 (11.12.2026)
+
+Schlagworte: Buchungs-Export · Systemzustand · Sicherheitshinweie · Benachrichtigungen · Vereinheitlichung
 
 ### Neue Funktionen
 
