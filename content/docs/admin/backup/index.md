@@ -16,7 +16,7 @@ vierteljährlich.
 ## Was gesichert wird
 
 - **Die Datenbank** als `pg_dump` im Custom-Format.
-- **Das Bilder-Volume `uploads`**: Das Original eines Bildes liegt nur dort.
+- **Das Bilder-Volume `uploads`**: Das Original eines Bildes und jedes Dokument am Material liegen nur dort.
 
 Beide müssen vom **selben Zeitpunkt** stammen. Das mitgelieferte Skript
 `ops/backup.sh` sichert beide in einem Lauf mit gleichem Zeitstempel
@@ -37,6 +37,11 @@ Ist eine Bildzeile da, die Datei aber nicht (oder umgekehrt), zeigt die Karte da
 Entfernen und erneutes Hochladen behebt das.
 Ein täglicher Aufräum-Job löscht Dateien erst sieben Tage nach dem Entfernen eines Bildes.
 Ein Volume aus einem älteren Backup ist deshalb nie zu voll, nur womöglich um solche Bilder reicher.
+
+Dokumente am Material (PDF) liegen im selben Volume und sind ohne weitere Einstellung im Backup.
+Sie werden beim Entfernen sofort gelöscht, ohne die sieben Tage der Bilder.
+Rechne sie beim Speicherplatz ein: höchstens 20 Dokumente mit je 10 MB pro Material.
+Fehlt nach dem Einspielen die Datei zu einem Dokument, steht der Eintrag noch in der Liste, das Herunterladen scheitert aber; entfernen und neu hochladen behebt das.
 
 Beim Entpacken bleiben die Eigentümer der Dateien erhalten, sodass die Anwendung sie weiter lesen und schreiben kann.
 

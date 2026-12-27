@@ -39,6 +39,25 @@ Die Quelle öffnet sich über den Verweis **Quelle** in einem neuen Tab.
 Jede Änderung steht in der Historie des Materials.
 Aus den Metadaten der Datei liest kramr den Nachweis nicht; die ausgelieferten Bilder enthalten keine Metadaten.
 
+## Dokumente und Links
+
+Bedienungsanleitungen, Prüfprotokolle oder die Seite des Herstellers hängst du direkt an das Material.
+Die Karte **Dokumente und Links** steht im Materialdetail unter den Bildern.
+
+1. Wähle **Dokument hochladen** für ein PDF (höchstens 10 MB) oder **Link hinzufügen** für eine Adresse, die mit `https://` beginnt.
+2. Gib einen Anzeigenamen an. Bei einem Dokument gilt ohne Angabe der Dateiname.
+3. Schalte **Auch online anzeigen** ein, wenn der Eintrag auch auf der Website im öffentlichen Materialdetail stehen soll. Ohne den Schalter sehen ihn nur angemeldete Personen.
+
+Ein Material trägt höchstens 20 Dokumente und Links zusammen.
+Ein Eintrag erscheint nur dann auf der Website, wenn auch das Material online sichtbar ist.
+Dokumente werden immer heruntergeladen und nicht im Browser angezeigt.
+
+Hochladen, ändern und entfernen kann die Sachbearbeitung; mit Lesezugriff siehst du die Liste und lädst Dokumente herunter.
+**Entfernen** löscht einen Eintrag endgültig, deshalb fragt kramr nach.
+Eine neue Fassung eines Dokuments lädst du als neuen Eintrag hoch und entfernst die alte.
+Jede Änderung steht in der Historie des Materials.
+Bei einem Set stehen nur die Einträge des Sets selbst; die der Bestandteile findest du dort.
+
 ## Ansprechperson und Rücksprache
 
 Zu jedem Material lässt sich festhalten, wen man fragt und ob vor der Genehmigung eine Rücksprache nötig ist, siehe [Ansprechpersonen und Rücksprache](../consultation/index.md).

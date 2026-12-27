@@ -878,6 +878,56 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
+  /api/public/embeds/{embedId}/items/{itemId}/attachments/{id}/file:
+    get:
+      operationId: getPublicItemDocumentFile
+      summary: Downloads a released document of a visible material
+      description: Only a document marked "also online" of a material that is visible in the embed (FR-129), checked on every request; everything else is the same 404. Always a download, never cached. Counts against the read budget.
+      parameters:
+        - name: embedId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The document.
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: A path parameter is malformed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "404":
+          description: No such released document in a material visible in this embed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "429":
+          description: The read budget of the public API is used up.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
   /api/public/embeds/{embedId}/items/{itemId}/images/{imageId}/{variant}:
     get:
       operationId: getPublicItemImageFile
@@ -1229,6 +1279,39 @@ components:
                 - type: "null"
             consultationNotice:
               type: boolean
+            attachments:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  kind:
+                    type: string
+                    enum:
+                      - document
+                      - link
+                  label:
+                    type: string
+                  url:
+                    type:
+                      - string
+                      - "null"
+                  sizeBytes:
+                    anyOf:
+                      - type: integer
+                        minimum: -9007199254740991
+                        maximum: 9007199254740991
+                      - type: "null"
+                required:
+                  - id
+                  - kind
+                  - label
+                  - url
+                  - sizeBytes
+                additionalProperties: false
           required:
             - id
             - name
@@ -1252,6 +1335,7 @@ components:
             - units
             - custodian
             - consultationNotice
+            - attachments
           additionalProperties: false
       required:
         - item

@@ -30,7 +30,7 @@ festgelegte Liste unterstützter Produkte.
    `KRAMR_SERVER_TRUST_PROXY=true`. Sonst sehen Logs und das Rate-Limit alle
    Clients unter derselben Adresse.
 3. **`/healthz` ohne Rate-Limit**, damit ein externer Monitor sich nicht selbst aussperrt.
-4. **Body-Limit mindestens 11 MB.** Bild-Uploads sind bis 10 MB je Datei erlaubt; ein engeres Limit weist Fotos ab, bevor die Anwendung sie sieht.
+4. **Body-Limit mindestens 11 MB.** Bilder und Dokumente sind bis 10 MB je Datei erlaubt; ein engeres Limit weist sie ab, bevor die Anwendung sie sieht.
 5. **Geheime Links nicht protokollieren.** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache und die Adresse eines Kalender-Abos stehen im Pfad und sind der einzige Zugang. Die Präfixe sind `/embed/request/…`, `/api/public/requests/…`, `/embed/accept/…`, `/api/public/acceptances/…`, `/embed/consultation/…`, `/api/public/consultations/…` und `/api/public/calendar/…`. Schalte für sie sowohl das Access- als auch das Error-Log des Proxys ab.
 
 ## Einbettungen

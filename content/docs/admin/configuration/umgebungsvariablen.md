@@ -88,7 +88,7 @@ Mit dem Override erreichen beide Werte keinen Dienst mehr, ein Platzhalter in de
 | `KRAMR_PUBLISH_PORT` | nein | `3000` | Port auf der Loopback-Adresse des Hosts, nur nötig, wenn der Proxy auf dem Host läuft. |
 | `KRAMR_LOG_LEVEL` | nein | `info` | `fatal`, `error`, `warn`, `info`, `debug` oder `trace`. Wirkt nach einem Neustart des Containers. |
 | `KRAMR_ENVIRONMENT` | nein | `production` | `production`, `development` oder `demo`. Bei `development` und `demo` zeigt die Oberfläche dauerhaft eine Leiste über der Kopfzeile und ein Präfix im Tab-Titel, damit niemand eine Test- oder Demoinstanz für die echte hält. Ein anderer Wert verhindert den Start. Wirkt nach einem Neustart des Containers. |
-| `KRAMR_PATH_UPLOADS` | nein | im Image `/app/uploads` | Ort der Material-Bilder; im Compose-Stack das Volume `uploads`. Gehört ins Backup. |
+| `KRAMR_PATH_UPLOADS` | nein | im Image `/app/uploads` | Ort der Material-Bilder und Dokumente; im Compose-Stack das Volume `uploads`. Gehört ins Backup. |
 | `KRAMR_UPDATE_IMAGE` | nein | `ghcr.io/pxlfrk/kramr` | Image (`Registry/Eigentümer/Name`, ohne Tag), dessen höchster Versions-Tag die Versionsprüfung mit der laufenden Version vergleicht. Forks tragen ihr eigenes ein. |
 | `KRAMR_SEARCH_RATE_LIMIT` | nein | `120` | Anfragen je angemeldetem Nutzer und Zeitfenster an die globale Suche in der Kopfzeile. |
 | `KRAMR_SEARCH_RATE_WINDOW_SECONDS` | nein | `60` | Länge dieses Zeitfensters in Sekunden. |

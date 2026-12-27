@@ -100,8 +100,9 @@ Die Sachbearbeitung der Anfragen ist nicht öffentlich.
 ## Uploads
 
 - **Material-Bilder:** Höchstens 10 MB, genau eine Datei je Anfrage. Die Anwendung prüft das Dateiformat und kodiert jedes Bild neu. Ausgeliefert wird nie das Original, sondern verkleinerte Fassungen. Das Original bleibt im Volume `uploads` und gehört ins [Backup](../backup/index.md).
+- **Dokumente am Material:** Nur PDF, höchstens 10 MB, geprüft am Inhalt der Datei. kramr liefert sie immer als Download aus und zeigt sie nie im Browser an. **Auf Schadsoftware prüft kramr nicht**; hochladen dürfen nur angemeldete Personen ab Sachbearbeitung. Öffentlich ist ein Dokument nur, wenn es als „Auch online“ gekennzeichnet und das Material online sichtbar ist.
 - **Logo der Organisation:** Nur Admins laden es hoch, als SVG (höchstens 256 KiB) oder PNG (höchstens 2 MB). Ein PNG wird neu kodiert und verkleinert. Ein SVG darf keine Skripte, keine Verweise nach außen und keine eingebetteten Bilder enthalten; eine Verletzung lehnt kramr ab. Ausgeliefert wird das Logo immer als Bild in einer abgeschotteten Umgebung, nie als Teil der Seite.
-- **Proxy:** Das Body-Limit des Proxys muss mindestens 11 MB zulassen, sonst scheitern Bild-Uploads schon dort.
+- **Proxy:** Das Body-Limit des Proxys muss mindestens 11 MB zulassen, sonst scheitern Uploads von Bildern und Dokumenten schon dort.
 
 ## Webhooks und ausgehende Verbindungen
 
