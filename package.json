@@ -18,18 +18,18 @@
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/mdx": "8.1.6",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/sitemap": "3.7.8",
     "@prosefly/astro-components": "0.8.4",
     "@prosefly/astro-theme-lotus": "0.9.1",
-    "@scalar/api-reference": "1.87.0",
+    "@scalar/api-reference": "1.89.0",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.4.14",
+    "astro": "7.5.3",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   },
   "overrides": {
-    "@ai-sdk/provider-utils": "5.0.88",
+    "@ai-sdk/provider-utils": "5.0.99",
     "css-select": "7.0.0",
     "css-what": "8.1.0",
     "domutils": "4.1.2",
