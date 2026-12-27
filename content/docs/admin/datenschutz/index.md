@@ -61,6 +61,7 @@ Geht ein Begehren darüber hinaus, bedienst du es über deinen Zugriff auf die D
 
 Der Text einer Benachrichtigung nennt die ausleihende Person.
 Beim Anonymisieren eines Kontakts löscht kramr deshalb in derselben Transaktion alle Benachrichtigungen zu seinen Buchungen, auch ausstehende.
+Bekommt eine Buchung einen anderen Kontakt, löscht kramr die [Erinnerungen](../configuration/benachrichtigungen.md#erinnerungen-an-ausleihende), die an den bisherigen gingen.
 Ein täglicher Job (gegen 03:45 Uhr Europe/Berlin) löscht versendete und endgültig fehlgeschlagene Benachrichtigungen nach **180 Tagen**.
 Der Wert ist fest.
 

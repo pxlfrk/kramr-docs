@@ -24,6 +24,12 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `notification.always_notify_recipients` | Mailadressen, durch Komma getrennt | leer | Adressen, die jede Benachrichtigung erhalten, unabhängig von den beiden Schaltern darüber. |
 | `update_check.enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | Ob die Einstellungsseite *Version & Updates* bei der Image-Registry nach einer neueren Version fragen darf. Ausgeschaltet findet kein ausgehender Aufruf statt. |
 | `calendar.subscriptions_enabled` | Ja oder Nein | `true` | Ob Nutzer im eigenen Profil ein Kalender-Abo einrichten können und die Adressen antworten. Ausgeschaltet antwortet jede Adresse mit `404`; wieder eingeschaltet gelten die bestehenden weiter. Geändert wird sie unter: Verwaltung › System › Externe Kalender. |
+| `borrower_reminder.pickup_enabled` | Ja oder Nein | `false` | Ob die ausleihende Person vor der Abholung einer genehmigten Ausleihe eine Erinnerung per E-Mail bekommt. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
+| `borrower_reminder.pickup_lead_days` | Tage (ganze Zahl) | `2` Tage | Wie viele Tage vor der Abholung diese Erinnerung hinausgeht, 0 bis 30. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
+| `borrower_reminder.return_enabled` | Ja oder Nein | `false` | Ob die ausleihende Person vor der Rückgabe eine Erinnerung per E-Mail bekommt. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
+| `borrower_reminder.return_lead_days` | Tage (ganze Zahl) | `1` Tag | Wie viele Tage vor der Rückgabe diese Erinnerung hinausgeht, 0 bis 30. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
+| `borrower_reminder.overdue_enabled` | Ja oder Nein | `false` | Ob die ausleihende Person bei überfälliger Rückgabe eine E-Mail bekommt, höchstens zweimal. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
+| `borrower_reminder.overdue_repeat_days` | Tage (ganze Zahl) | `3` Tage | Wie viele Tage nach der ersten Überfällig-Mail die zweite und letzte hinausgeht, 1 bis 30. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
 | `embed.allowed_origins` | Webadressen, eine je Eintrag | leer (keine fremde Einbettung) | Die Webseiten, die eine Einbettung in einem Rahmen anzeigen dürfen. Geändert wird sie unter: Verwaltung › System › Website-Einbindung. |
 | `organisation.name` | Text | leer (kramr zeigt seinen eigenen Namen) | Name der Organisation in der Kopfzeile, auf der Anmelde- und den Anfrageseiten und in E-Mails. Höchstens 80 Zeichen. |
 | `access.contact_note` | Text | leer | Hinweis der Organisation auf der Seite „Kein Zugriff“, die eine angemeldete Person ohne Rolle sieht, zum Beispiel an wen sie sich wendet oder welche Gruppe beim Anmeldedienst fehlt. Reiner Text, höchstens 500 Zeichen, Zeilenumbrüche bleiben erhalten. Er steht unter den Admins, die in der Nutzerverwaltung als Ansprechperson markiert sind. |
@@ -39,6 +45,9 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `request_mail.extra_charges` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die die ausleihende Person bei erfassten Zusatzkosten erhält, je in einer Du- und einer Sie-Fassung; der aktualisierte Leihschein hängt an, eine Bestätigung wird nicht verlangt; erlaubte Platzhalter sind die Buchungsnummer und der Name der Organisation. |
 | `request_mail.booking_cancelled` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, die die ausleihende Person bei der Stornierung einer Buchung mit Leihschein erhält, je in einer Du- und einer Sie-Fassung; der Stornogrund wird nie genannt; erlaubte Platzhalter sind die Buchungsnummer und der Name der Organisation. |
 | `request_mail.consultation_summary` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail an die Ansprechperson mit der Zusammenfassung zur Rücksprache und dem Link zur Antwortseite, je in einer Du- und einer Sie-Fassung; Zusammenfassung, Angaben zur ausleihenden Person und Schaltfläche bleiben fest; erlaubte Platzhalter sind die Buchungsnummer, der Name der Organisation, der Name der Ansprechperson und das Gültigkeitsende des Links. |
+| `request_mail.pickup_reminder_contact` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der E-Mail zur Erinnerung an die Abholung, je in einer Du- und einer Sie-Fassung; Material, Öffnungszeiten und Ansprechperson sind fest; erlaubte Platzhalter sind der Termin, die Buchungsnummer und der Name der Organisation. |
+| `request_mail.return_reminder_contact` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der E-Mail zur Erinnerung an die Rückgabe, je in einer Du- und einer Sie-Fassung; Material, Öffnungszeiten und Ansprechperson sind fest; erlaubte Platzhalter sind der Termin, die Buchungsnummer und der Name der Organisation. |
+| `request_mail.return_overdue_contact` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der E-Mail bei überfälliger Rückgabe, je in einer Du- und einer Sie-Fassung; Material, Öffnungszeiten und Ansprechperson sind fest; erlaubte Platzhalter sind der Termin, die Buchungsnummer und der Name der Organisation. |
 | `booking.select_all_confirm_threshold` | Zahl | `50`, ohne Umgebungsvariable | Ab wie vielen hinzugefügten Positionen „Alle auswählen“ in der Materialauswahl vorher fragt. Eine ganze Zahl von 1 bis 10000. |
 | `extra_charge.cleaning_fee_parameter_type` | parameter-type | leer (keine Reinigungsgebühr vorbelegt) | Der Parameter-Typ, dessen Wert (eine Zahl in €) den Einzelpreis einer Zusatzkosten-Position „verunreinigt“ vorbelegt. Zur Auswahl stehen Zahl-Parameter mit der Einheit „€“; ohne Auswahl wird nichts vorbelegt. |
 | `office.opening_hours` | opening-hours | leer (alle Tage geschlossen, kein Hinweis) | Die Öffnungszeiten der Geschäftsstelle, je Wochentag null bis vier Zeiträume in Ortszeit. Ein Zeitraum reicht bis zum Ende ausschließlich. Solange kein Wochentag einen Zeitraum hat, zeigt kramr keinen Hinweis. |
@@ -71,7 +80,7 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 | Organisation | Öffnungszeiten | `office.opening_hours`, `office.federal_state`, `office.church_holidays` und `office.opening_hours_deviations`, siehe [Öffnungszeiten](#öffnungszeiten-der-geschäftsstelle) |
 | Organisation | Ausleihbedingungen | der Bedingungstext in Fassungen, siehe [Ausleihbedingungen](#ausleihbedingungen) |
 | Organisation | Recht & Datenschutz | `legal.privacy_policy_url`, `legal.links` und `contacts.inactivity_period_days` |
-| Organisation | E-Mail-Texte | die acht `request_mail.*`-Texte, siehe [E-Mail-Texte](#e-mail-texte-an-anfragende) |
+| Organisation | E-Mail-Texte | die `request_mail.*`-Texte und die sechs Schlüssel `borrower_reminder.*`, siehe [E-Mail-Texte](#e-mail-texte-an-anfragende) |
 | System | Benachrichtigungen | `reminder.lead_time_days`, die Empfänger (`notification.notify_creator`, `notification.notify_admins_on_new_booking`, `notification.always_notify_recipients`) und `notification.webhook_url`; darunter die fehlgeschlagenen Benachrichtigungen der letzten 7 Tage |
 | System | Externe Kalender | `calendar.subscriptions_enabled` und die eingebundenen Kalender, siehe [Externe Kalender](externe-kalender.md) |
 | System | Website-Einbindung | `embed.allowed_origins` und die Einbettungen |
@@ -155,7 +164,8 @@ Umgibt die einbettende Website den Code mit einem eigenen `sandbox`-Attribut, br
 
 ## E-Mail-Texte an Anfragende
 
-Auf der Seite *E-Mail-Texte* änderst du Betreff und Text der acht E-Mails an Anfragende und Ausleihende: den Link zur Anfrage (selbst angefordert oder von der Geschäftsstelle ausgestellt), die Übernahme, die Ablehnung, die Mail mit dem Leihschein zur Bestätigung und die drei Mails nach einer Änderung (Buchung geändert, Zusatzkosten erfasst, Buchung storniert).
+Auf der Seite *E-Mail-Texte* änderst du Betreff und Text der E-Mails an Anfragende und Ausleihende: den Link zur Anfrage (selbst angefordert oder von der Geschäftsstelle ausgestellt), die Übernahme, die Ablehnung, die Mail mit dem Leihschein zur Bestätigung, die drei Mails nach einer Änderung (Buchung geändert, Zusatzkosten erfasst, Buchung storniert) und die drei Erinnerungen.
+Ob und wann die Erinnerungen hinausgehen, stellst du oben auf derselben Seite ein, siehe [Erinnerungen an Ausleihende](benachrichtigungen.md#erinnerungen-an-ausleihende).
 Die Schaltfläche „Leihschein bestätigen“, der PDF-Anhang und der Fuß mit dem Grund der Mail sind fest.
 Jede E-Mail gibt es in einer Du- und einer Sie-Fassung; welche verschickt wird, bestimmt die eingestellte Anrede.
 Eine Fassung ist entweder ganz die Vorgabe oder ganz angepasst, teilweise leere Felder nimmt kramr nicht an.
@@ -171,10 +181,11 @@ Im Text stehen Platzhalter in doppelten geschweiften Klammern; welche eine E-Mai
 
 | Platzhalter | Wert | Verfügbar in |
 | --- | --- | --- |
-| `{{gueltig_bis}}` | Bis wann der Link der Anfrage gilt, als Datum | allen vier |
-| `{{buchungsnummer}}` | Die Buchungsnummer, zum Beispiel B26-1 | Anfrage übernommen |
+| `{{gueltig_bis}}` | Bis wann der Link in der E-Mail gilt, als Datum | den E-Mails mit einem Link |
+| `{{buchungsnummer}}` | Die Buchungsnummer, zum Beispiel B26-1 | den E-Mails zu einer Buchung |
 | `{{begruendung}}` | Die Begründung der Ablehnung; Pflicht im Text, nicht im Betreff | Anfrage abgelehnt |
-| `{{organisation}}` | Der Name der Organisation, sonst „kramr“ | allen vier |
+| `{{termin}}` | Der Abhol- oder Rückgabetermin mit Uhrzeit | den drei Erinnerungen |
+| `{{organisation}}` | Der Name der Organisation, sonst „kramr“ | allen E-Mails |
 
 Ein unbekannter oder in dieser E-Mail nicht erlaubter Platzhalter wird beim Speichern abgewiesen.
 Die Vorschau zeigt die E-Mail mit Beispieldaten als HTML und darunter als Klartext; sie speichert nichts.

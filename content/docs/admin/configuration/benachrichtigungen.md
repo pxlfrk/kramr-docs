@@ -93,10 +93,25 @@ Eine Buchung, die dabei in Konflikt geraten ist, erscheint nur in dieser Nachric
 Microsoft Teams ist nicht unterstützt.
 Teams erwartet eine Adaptive Card statt eines einfachen `text`-Feldes.
 
+## Erinnerungen an Ausleihende
+
+Unter *Verwaltung → Organisation → E-Mail-Texte* schaltest du ein, dass kramr Ausleihende selbst per E-Mail erinnert: vor der Abholung, vor der Rückgabe und bei überfälliger Rückgabe.
+Jeder Anlass hat seinen eigenen Schalter und seine eigene Zahl an Tagen, auf derselben Seite stehen die Texte.
+Alle drei sind zuerst aus.
+
+- Überfällige Rückgaben erinnert kramr höchstens zweimal, danach nicht mehr.
+  Schaltest du den Anlass ein, bekommen Ausleihen, die schon lange überfällig sind, keine E-Mail.
+- Über den Webhook gehen diese Erinnerungen nicht.
+- Die Ansprechperson steht nur mit den Angaben in der E-Mail, die für Außenstehende freigegeben sind, siehe [Ansprechpersonen](einstellungen.md#ansprechpersonen).
+- Die Sachbearbeitung kann die Erinnerungen an einer einzelnen Buchung abschalten, siehe [Erinnerungen an Ausleihende](../../user/notifications/index.md#erinnerungen-an-ausleihende).
+
+Nenne die Erinnerungen in der Datenschutzerklärung deiner Organisation, bevor du sie einschaltest.
+
 ## Zeitplan
 
 Erinnerungen vor der Abholung und Meldungen zu überfälligen Rückgaben werden
 einmal täglich gegen 7 Uhr (Europe/Berlin) geprüft. Pro Buchung, Ereignis und
 Kalendertag wird höchstens einmal gesendet; ein Neustart sendet nichts doppelt.
+Zur selben Zeit gehen die Erinnerungen an Ausleihende hinaus.
 Die Zustellung der Warteschlange und die Bereinigung alter Einträge laufen
 nachts.

@@ -40,7 +40,7 @@ Erinnerungen und Prüfungen auf überfällige Rückgaben laufen einmal täglich 
 ## Welche E-Mails Anfragende und Ausleihende bekommen
 
 Diese E-Mails gehen nach außen, nicht an dich.
-Jede geht sofort mit der Aktion in die Warteschlange.
+Jede geht sofort mit der Aktion in die Warteschlange, nur die Erinnerungen verschickt kramr am Morgen von selbst.
 
 | E-Mail | Auslöser |
 | --- | --- |
@@ -52,5 +52,21 @@ Jede geht sofort mit der Aktion in die Warteschlange.
 | Buchung geändert (neuer Leihschein) | Die Sachbearbeitung wählt „Ausleihende informieren“ nach einer Änderung |
 | Zusatzkosten erfasst | Die Sachbearbeitung wählt „Ausleihende informieren“ nach einer Änderung |
 | Buchung storniert | Die Sachbearbeitung storniert eine Ausleihe, für die ein Leihschein festgelegt wurde |
+| Erinnerung an die Abholung | Die eingestellte Zahl an Tagen vor der Abholung einer genehmigten Ausleihe |
+| Erinnerung an die Rückgabe | Die eingestellte Zahl an Tagen vor der Rückgabe |
+| Rückgabe überfällig | Der Tag nach dem Rückgabetermin und noch einmal nach der eingestellten Zahl an Tagen |
+
+### Erinnerungen an Ausleihende
+
+Die drei Erinnerungen sind ausgeschaltet, bis ein Admin sie einschaltet.
+Sie gehen nur bei Ausleihen in einem Tarif hinaus und nur, wenn am Kontakt eine E-Mail-Adresse steht.
+Die E-Mail nennt Zeitraum, Material, Öffnungszeiten und Ansprechperson; vor der Rückgabe steht nur darin, was noch nicht zurück ist.
+
+Trage Rückgaben deshalb zeitnah ein: Eine nicht erfasste Rückgabe gilt als überfällig, und die ausleihende Person bekommt eine Erinnerung, obwohl alles zurück ist.
+
+Ist etwas anders abgesprochen, schaltest du die Erinnerungen für eine einzelne Buchung ab: in der Buchung unter „Mitteilungen“ mit dem Schalter „Erinnerungen senden“.
+Das gilt sofort, steht in der Historie und ändert am Leihschein nichts.
+Deine eigenen Benachrichtigungen zur Buchung laufen weiter.
+Unter „Mitteilungen“ siehst du auch, welche Erinnerung wann hinausging.
 
 Die E-Mail an eine Ansprechperson beschreibt [Ansprechpersonen und Rücksprache](../consultation/index.md#was-die-ansprechperson-bekommt).
