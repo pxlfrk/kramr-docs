@@ -41,7 +41,7 @@ Anmelden allein gibt keine Rechte.
 - Jede Route der Anwendung legt ausdrücklich fest, wer sie aufrufen darf. Was nicht festgelegt ist, lehnt kramr ab.
 - Die Rechte prüft der Server. Die Oberfläche blendet nur aus, was ohnehin abgelehnt würde.
 - Die Rolle liest kramr bei jeder Anfrage frisch aus der Nutzerverwaltung (kurz im Cache, etwa eine Minute). Ein Rechteentzug wirkt also binnen etwa einer Minute.
-- Im Gruppenmodus kommt die Rolle aus dem Anbieter und aktualisiert sich nur bei der Anmeldung. Ein Rechteentzug wirkt dort nach `KRAMR_OIDC_ROLES_REFRESH_MINUTES`, standardmäßig nach 60 Minuten. Wähle die Frist so kurz, wie dein Anbieter eine stille Neuanmeldung zulässt.
+- Im Gruppenmodus kommt die Rolle aus dem Anbieter und aktualisiert sich nur bei der Anmeldung. Ein Rechteentzug wirkt dort nach `KRAMR_OIDC_ROLES_REFRESH_MINUTES`, standardmäßig nach 60 Minuten. Wähle die Frist so kurz, wie dein Anbieter eine stille Neuanmeldung zulässt. Für ein Kalender-Abo gelten stattdessen 30 Tage, siehe [Externe Kalender](../configuration/externe-kalender.md#abos-des-buchungskalenders).
 
 ## Reverse Proxy und TLS
 
@@ -93,6 +93,7 @@ Die Sachbearbeitung der Anfragen ist nicht öffentlich.
 - **Allow-List:** Die Einstellung für die Website-Einbindung bestimmt, welche Websites eine Einbettung einrahmen dürfen. Sie schützt vor Clickjacking und ist keine Zugriffskontrolle. Leer heißt: keine fremde Website darf einbetten. Trage nur Websites ein, die du kontrollierst, jeweils mit Schema, Host und optional Port, ohne Pfad und ohne Platzhalter.
 - **Begrenzung:** Die öffentlichen Routen haben getrennte Limits für Lesen und Schreiben je Client-Adresse, siehe [Umgebungsvariablen](../configuration/umgebungsvariablen.md). Ein verstecktes Feld und die Obergrenzen schützen vor Missbrauch. Einen externen Captcha-Dienst nutzt kramr nicht.
 - **Links in Mails:** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache ist jeweils der einzige Zugang. Er ist lang und zufällig, befristet und lässt sich widerrufen. Ein unbekannter, abgelaufener oder widerrufener Link antwortet immer gleich, sodass niemand erfährt, ob es ihn gibt. Antworten dazu werden nie gecacht, und die Anwendung schreibt keine Pfade ins Log.
+- **Kalender-Abo:** Die Adresse, unter der eine Kalender-App Termine abruft, ist ebenfalls ein geheimer Link. Sie läuft nicht ab, endet aber mit einer neuen Adresse oder mit dem Abo, ruht ohne Rolle der Person und zeigt keine Kontaktdaten. Siehe [Externe Kalender](../configuration/externe-kalender.md#abos-des-buchungskalenders).
 - **Was du beisteuern musst:** Dein Proxy darf diese Links nicht protokollieren, weder im Access- noch im Error-Log. Siehe [Reverse Proxy](../installation/reverse-proxy.md), Anforderung 5.
 - **E-Mails:** Die Anfrage beginnt mit einer Mail an die angegebene Adresse. Damit wird die Adresse bestätigt, und die Antwort verrät nie, ob eine Adresse schon bekannt war. Das erfordert funktionierenden Mailversand, siehe [Benachrichtigungen](../configuration/benachrichtigungen.md).
 
@@ -151,7 +152,7 @@ Beim Start schreibt es für dieselbe Liste je Punkt eine Warnung ins Log.
 - [ ] Datenbank ohne veröffentlichten Port; die Anwendung nur über den Proxy erreichbar.
 - [ ] Proxy überschreibt keine Sicherheits-Header, vor allem nicht für `/embed/*`, und reicht `Origin` und `Sec-Fetch-Site` unverändert durch.
 - [ ] `KRAMR_SERVER_PUBLIC_URL` ist die Adresse, unter der die Leute kramr öffnen.
-- [ ] Proxy protokolliert keine Links aus Mails (Anfrage, Leihschein, Rücksprache).
+- [ ] Proxy protokolliert keine Links aus Mails (Anfrage, Leihschein, Rücksprache) und keine Adressen von Kalender-Abos.
 - [ ] Body-Limit des Proxys mindestens 11 MB.
 - [ ] Allow-List der Einbettung enthält nur eigene Websites.
 - [ ] Nur Material, das jeder sehen darf, ist online sichtbar.

@@ -57,6 +57,7 @@ Wer in keiner zugeordneten Gruppe ist, hat keinen Zugriff. Da sich die Rolle
 nur beim Anmelden aktualisiert, endet eine Sitzung im Gruppenmodus spätestens
 nach `KRAMR_OIDC_ROLES_REFRESH_MINUTES` (Standard 60, mindestens 5) nach dem
 Anmelden. Das ist die Frist, binnen der ein Rechteentzug beim Anbieter wirkt.
+Ausgenommen ist ein [Kalender-Abo](externe-kalender.md#abos-des-buchungskalenders): Eine Kalender-App meldet sich nie an, deshalb endet es erst 30 Tage nach der letzten Anmeldung der Person oder wenn du es löschst.
 
 **Ein Wechsel der Quelle** läuft beim Start in einer Transaktion, bevor die Anwendung Anfragen annimmt, stellt alle Rollen zurück und beendet alle Sitzungen. Für den Wechsel zurück auf `local` wird `KRAMR_AUTH_BOOTSTRAP_ADMIN_SUBJECT` benötigt, damit danach jemand Admin ist.
 Der Admin-Bootstrap gilt nur für das Konto dieses Subjects beim konfigurierten Anbieter (`KRAMR_OIDC_ISSUER_URL`); ein gleichnamiges Konto eines früheren Anbieters wird nicht befördert.
@@ -132,10 +133,11 @@ Das ist reine Aufräumarbeit: Eine abgelaufene Zeile kann niemanden anmelden.
 
 ### Alle Sitzungen einer Person beenden
 
-Bei einem verlorenen Gerät löschst du die Zeilen der Person in der Tabelle `sessions`:
+Bei einem verlorenen Gerät löschst du die Zeilen der Person in den Tabellen `sessions` und `calendar_subscriptions`; die zweite beendet ihr Kalender-Abo:
 
 ```sql
 DELETE FROM sessions WHERE user_id = '<uuid>';
+DELETE FROM calendar_subscriptions WHERE user_id = '<uuid>';
 ```
 
 Die Abmeldung wirkt sofort, ohne Neustart.

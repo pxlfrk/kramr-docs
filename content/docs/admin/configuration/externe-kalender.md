@@ -57,3 +57,15 @@ Eine Antwort darf höchstens 2 MiB groß sein und höchstens zehn Sekunden dauer
 - Einzeltermine, ganztägige und wiederkehrende Termine, auch mit Ausnahmen, geänderten oder abgesagten Einzelterminen.
 - Der gespeicherte Zeitraum reicht etwa zwei Monate zurück und ein Jahr voraus, höchstens 2000 Termine je Kalender.
 - Zeitzonen liest kramr aus dem Kalender. Fehlt die Angabe, gilt Europe/Berlin. Angezeigt wird immer in Europe/Berlin.
+
+## Abos des Buchungskalenders
+
+Umgekehrt können Nutzer die Abholungen und Rückgaben aus kramr in ihrer eigenen Kalender-App abonnieren, siehe [Kalenderansicht](../../user/calendar/index.md#den-kalender-abonnieren).
+Der Schalter *Kalender-Abos erlauben* auf derselben Seite gilt für alle; Vorgabe ist an.
+
+- **Geheime Adresse:** Jede Adresse gehört einer Person und ist der einzige Zugang. kramr speichert nur ihren Hash, auch ein Admin kann sie nicht nachsehen.
+- **Inhalt:** Buchungsnummer, Material oder Titel der Sperre, Zeitpunkt und ein Link auf die Buchung. Name, E-Mail und Telefon der ausleihenden Person stehen nie darin.
+- **Ohne Rolle ruht die Adresse:** Verliert eine Person ihre Rolle, antwortet ihre Adresse nach spätestens einer Minute nicht mehr. Bekommt sie wieder eine Rolle, gilt dieselbe Adresse weiter; ist sie in falsche Hände geraten, muss die Person eine neue erzeugen.
+- **Wer den Verein verlässt:** Das Konto beim Anmeldedienst zu sperren beendet das Abo nicht. Setze auch die Rolle in kramr auf „Kein Zugriff“. Kommen die Rollen aus Gruppen, lösche stattdessen das Abo in der Datenbank, siehe [Anmeldung und Rollen](anmeldung-und-rollen.md).
+- **Rollen aus Gruppen des Anmeldedienstes:** kramr erfährt von einer entzogenen Gruppe erst bei der nächsten Anmeldung. Die Adresse ruht deshalb, wenn sich die Person 30 Tage nicht in kramr angemeldet hat, und gilt nach der nächsten Anmeldung weiter.
+- **Proxy:** Die Adressen dürfen nicht ins Log, siehe [Reverse Proxy](../installation/reverse-proxy.md), Anforderung 5.

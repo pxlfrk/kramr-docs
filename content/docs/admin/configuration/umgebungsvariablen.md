@@ -103,7 +103,7 @@ Mit dem Override erreichen beide Werte keinen Dienst mehr, ein Platzhalter in de
 | `KRAMR_OIDC_ROLES_GROUP_ADMIN` | im Gruppenmodus | - | Name der Gruppe, die auf die Rolle Admin abgebildet wird. Groß- und Kleinschreibung zählen. |
 | `KRAMR_OIDC_ROLES_GROUP_STAFF` | nein | - | Gruppe für die Rolle Staff. |
 | `KRAMR_OIDC_ROLES_GROUP_READ_ONLY` | nein | - | Gruppe für die Rolle ReadOnly. Zwei Rollen auf dieselbe Gruppe brechen den Start ab; wer keine gemappte Gruppe hat, bekommt keine Rechte. |
-| `KRAMR_OIDC_ROLES_REFRESH_MINUTES` | nein | `60` | Nur im Gruppenmodus. Höchstalter einer Sitzung ab Anmeldung; danach ist eine neue Anmeldung nötig. Das ist die Frist, binnen der ein Rechteentzug beim Anbieter wirkt. Ganze Zahl ab `5`. |
+| `KRAMR_OIDC_ROLES_REFRESH_MINUTES` | nein | `60` | Nur im Gruppenmodus. Höchstalter einer Sitzung ab Anmeldung; danach ist eine neue Anmeldung nötig. Das ist die Frist, binnen der ein Rechteentzug beim Anbieter wirkt; ein Kalender-Abo endet erst nach 30 Tagen ohne Anmeldung. Ganze Zahl ab `5`. |
 | `KRAMR_OIDC_TRUST_UNVERIFIED_EMAIL` | nein | `false` | Bei `true` übernimmt die Anmeldung die E-Mail-Adresse aus dem ID-Token auch dann, wenn der Anbieter sie nicht als bestätigt meldet (`email_verified` fehlt oder ist `false`). Nur setzen, wenn ausschließlich der Betreiber Konten und Adressen beim Anbieter anlegt und ändert, also weder Selbstregistrierung noch das Ändern der eigenen Adresse möglich ist. |
 | `KRAMR_AUTH_BOOTSTRAP_ADMIN_SUBJECT` | nein | leer | `sub` des ersten Administrators, nur für die Ersteinrichtung. Im Gruppenmodus wirkungslos, für den Wechsel zurück auf `local` aber Pflicht. |
 | `KRAMR_AUTH_RATE_LIMIT` | nein | `20` | Anfragen je Client und Zeitfenster auf den Anmelde-Routen. |

@@ -43,6 +43,11 @@ Er steht nie in Abfrageparametern oder Kopfzeilen.
 - Wer eine Anfrage beginnt, bekommt immer dieselbe Antwort, unabhängig davon, ob die Adresse schon bekannt ist. Der Link kommt per E-Mail.
 - Protokolliere diese Pfade in deinem eigenen Proxy nicht.
 
+## Kalender-Abo
+
+Unter `/api/public/calendar/<Geheimnis>` liest eine Kalender-App Abholungen und Rückgaben als iCalendar-Datei (`text/calendar`).
+Die Adresse erzeugt eine angemeldete Person in ihrem Profil; sie ist der einzige Zugang, und für sie gelten dieselben Regeln: immer dieselbe `404`, nie im Cache, nie im Proxy-Log.
+
 ## Einbettung auf einer Website
 
 Die Einbettung ist eine fertige Seite unter `/embed/<Einbettung>/…`, die du in einen Rahmen (`iframe`) setzt.

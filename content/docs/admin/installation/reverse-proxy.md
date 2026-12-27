@@ -31,7 +31,7 @@ festgelegte Liste unterstützter Produkte.
    Clients unter derselben Adresse.
 3. **`/healthz` ohne Rate-Limit**, damit ein externer Monitor sich nicht selbst aussperrt.
 4. **Body-Limit mindestens 11 MB.** Bild-Uploads sind bis 10 MB je Datei erlaubt; ein engeres Limit weist Fotos ab, bevor die Anwendung sie sieht.
-5. **Links in Mails nicht protokollieren.** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache steht im Pfad und ist der einzige Zugang. Die Präfixe sind `/embed/request/…`, `/api/public/requests/…`, `/embed/accept/…`, `/api/public/acceptances/…`, `/embed/consultation/…` und `/api/public/consultations/…`. Schalte für sie sowohl das Access- als auch das Error-Log des Proxys ab.
+5. **Geheime Links nicht protokollieren.** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache und die Adresse eines Kalender-Abos stehen im Pfad und sind der einzige Zugang. Die Präfixe sind `/embed/request/…`, `/api/public/requests/…`, `/embed/accept/…`, `/api/public/acceptances/…`, `/embed/consultation/…`, `/api/public/consultations/…` und `/api/public/calendar/…`. Schalte für sie sowohl das Access- als auch das Error-Log des Proxys ab.
 
 ## Einbettungen
 
@@ -85,8 +85,8 @@ location /api/auth/ {
     proxy_pass http://app:3000;
 }
 
-# Links in Mails: der Pfad ist ein Zugangsnachweis, nicht protokollieren
-location ~* ^/(embed/(request|accept|consultation)|api/public/(requests|acceptances|consultations))/ {
+# Geheime Links: der Pfad ist ein Zugangsnachweis, nicht protokollieren
+location ~* ^/(embed/(request|accept|consultation)|api/public/(requests|acceptances|consultations|calendar))/ {
     access_log off;
     error_log  /dev/null;
     limit_req zone=kramr_all burst=40 nodelay;
@@ -135,15 +135,15 @@ kramr.example.org {
 Ohne das Modul lässt du den `@auth`-Block weg; das Limit der Anwendung bleibt.
 
 Caddy schreibt ein Access-Log nur mit der Direktive `log`; das Beispiel hat keine.
-Wer `log` ergänzt, nimmt die Links in Mails aus (ab Caddy 2.8 `log_skip`, davor `skip_log`):
+Wer `log` ergänzt, nimmt die geheimen Links aus (ab Caddy 2.8 `log_skip`, davor `skip_log`):
 
 ```caddy
-    @capabilityLinks path_regexp (?i)^/(embed/(request|accept|consultation)|api/public/(requests|acceptances|consultations))/
+    @capabilityLinks path_regexp (?i)^/(embed/(request|accept|consultation)|api/public/(requests|acceptances|consultations|calendar))/
     log_skip @capabilityLinks
 ```
 
 Einen Handler-Fehler, etwa ein `502` bei nicht erreichbarer Anwendung, schreibt Caddy auch ohne `log` samt Adresse in sein Standard-Log.
-Einen Ausschluss nur für die Links in Mails gibt es dafür nicht.
+Einen Ausschluss nur für die geheimen Links gibt es dafür nicht.
 Du erfüllst Anforderung 5, indem du diesen Logger in den globalen Optionen ausschließt (dann fehlen alle Handler-Fehler) oder das Standard-Log nur kurz aufbewahrst:
 
 ```caddy

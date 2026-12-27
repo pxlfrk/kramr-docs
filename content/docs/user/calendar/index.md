@@ -36,3 +36,22 @@ Sie tragen ein Kalender-Symbol, den Namen des Termins in dezenter Schrift und ei
 
 Auf sehr breiten Bildschirmen nutzt der Kalender die volle Breite.
 Einen Kalender je Material gibt es nicht.
+
+## Den Kalender abonnieren
+
+Abholungen und Rückgaben kannst du auch in deinem eigenen Kalender sehen, zum Beispiel in Nextcloud, Outlook oder auf dem Smartphone.
+
+1. Öffne dein Profil über deinen Namen in der Kopfzeile.
+2. Wähle in der Karte *Kalender abonnieren*, ob du alle Buchungen und Sperren sehen willst oder nur die, für die du zuständig bist.
+3. Klicke auf *Adresse erzeugen* und kopiere die Adresse.
+   Sie ist nur jetzt sichtbar.
+4. Trage sie in deiner Kalender-App dort ein, wo du einen Kalender abonnierst, oft „Kalender per URL“ oder „Kalenderabonnement“ genannt.
+
+- **Was erscheint:** Jede genehmigte oder abgeholte Buchung hat einen Termin für die Abholung und einen für die Rückgabe, Sperren haben Beginn und Ende.
+  Der Zeitraum reicht von drei Monaten zurück bis zwölf Monate voraus.
+- **Was nicht erscheint:** Entwürfe, zurückgegebene und stornierte Buchungen, und nie Name, E-Mail oder Telefon der ausleihenden Person.
+- **Änderungen brauchen Zeit:** Deine Kalender-App entscheidet, wie oft sie nachsieht; manche tun das nur alle paar Stunden.
+- **Gib die Adresse nicht weiter:** Wer sie kennt, sieht die Termine.
+  Ist sie in falsche Hände geraten, erzeuge eine neue; die alte gilt dann nicht mehr.
+- **Bleiben neue Termine aus?** Je nach Einrichtung ruht das Abo, wenn du dich 30 Tage nicht in kramr angemeldet hast; melde dich dann einmal an.
+- **Nur in eine Richtung:** Was du in deiner Kalender-App änderst, kommt nicht in kramr an.

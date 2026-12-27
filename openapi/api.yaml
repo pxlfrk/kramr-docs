@@ -9,6 +9,38 @@ info:
     name: MIT
     identifier: MIT
 paths:
+  /api/public/calendar/{token}:
+    get:
+      operationId: getSubscribedCalendar
+      summary: The calendar behind a personal address
+      description: "Anonymous (FR-64): the address is the only credential. An iCalendar file (RFC 5545) with pickup and return of approved and picked-up bookings, three months back to twelve ahead, without any contact data. **An unknown, replaced or switched-off address is one and the same 404.** `Cache-Control: no-store`; the path is never logged."
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: The secret of a personal calendar address (43 characters, base64url). The only credential.
+          schema:
+            type: string
+            pattern: ^[A-Za-z0-9_-]{43}$
+      responses:
+        "200":
+          description: The calendar.
+          content:
+            text/calendar:
+              schema:
+                type: string
+        "404":
+          description: No usable address.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "429":
+          description: The read budget of the public API is used up.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
   /api/public/amosweb:
     get:
       operationId: getAmoswebReceiver
