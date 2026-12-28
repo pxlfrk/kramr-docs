@@ -49,6 +49,9 @@ Zusatzkosten und Änderungen nach der Rückgabe verlangen keine neue Bestätigun
 
 - Der Leihschein zeigt immer den festgehaltenen Stand, auch wenn die Buchung später geändert wird.
 - Jede Rolle mit Lesezugriff kann ihn öffnen.
+  **Leihschein** in der Buchung öffnet ihn in kramr, mit Suche, Zoom, Seitenvorschau, Drucken und **Herunterladen**; frühere Revisionen öffnest du in der Karte „Status“ genauso.
+- Auch die ausleihende Person sieht den Leihschein auf der Bestätigungsseite so und kann ihn dort herunterladen.
+- Die Packliste öffnet sich weiter im Browser, weil ihr Ausdruck dort am schärfsten wird.
 - Eigennutzung und Sperren haben keinen Leihschein.
 - Ausleihen, die vor Einführung des Leihscheins genehmigt wurden, haben auch keinen.
 - Mit „Zurück zu Entwurf“ bleibt der Leihschein abrufbar und trägt den Vermerk „Nicht mehr gültig“.

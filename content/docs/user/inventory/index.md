@@ -50,9 +50,12 @@ Die Karte **Dokumente und Links** steht im Materialdetail unter den Bildern.
 
 Ein Material trägt höchstens 20 Dokumente und Links zusammen.
 Ein Eintrag erscheint nur dann auf der Website, wenn auch das Material online sichtbar ist.
-Dokumente werden immer heruntergeladen und nicht im Browser angezeigt.
+Ein Tipp auf ein Dokument öffnet es in kramr: Du blätterst, zoomst, suchst im Text, springst über die Seitenvorschau und druckst es.
+**Herunterladen** oben in der Anzeige speichert die Datei.
+Links im Dokument öffnen sich in einem neuen Tab, und nur Adressen mit `https://` und E-Mail-Adressen sind klickbar.
+Auf der Website öffnet sich ein Dokument in derselben Anzeige in einem neuen Tab.
 
-Hochladen, ändern und entfernen kann die Sachbearbeitung; mit Lesezugriff siehst du die Liste und lädst Dokumente herunter.
+Hochladen, ändern und entfernen kann die Sachbearbeitung; mit Lesezugriff siehst du die Liste, öffnest die Dokumente und lädst sie herunter.
 **Entfernen** löscht einen Eintrag endgültig, deshalb fragt kramr nach.
 Eine neue Fassung eines Dokuments lädst du als neuen Eintrag hoch und entfernst die alte.
 Jede Änderung steht in der Historie des Materials.
