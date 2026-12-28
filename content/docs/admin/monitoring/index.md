@@ -56,9 +56,10 @@ Die Karte lädt beim Öffnen der Seite und aktualisiert sich nicht von selbst; z
 
 ## Versionsinformation
 
-`GET /api/system/info` liefert hinter der Anmeldung Version, Commit und
-Bauzeitpunkt des Images. Alle Werte stammen aus dem Image, nie aus der
-Datenbank.
+`GET /api/system/info` liefert hinter der Anmeldung Version, Commit und Bauzeitpunkt des Images sowie `reportAvailable`.
+Die ersten drei Werte stammen aus dem Image.
+`reportAvailable` sagt, ob die Installation Meldungen annimmt, und kommt aus der [Konfiguration](../configuration/umgebungsvariablen.md).
+Keiner der Werte stammt aus der Datenbank.
 
 ## Logs
 

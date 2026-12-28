@@ -120,8 +120,11 @@ So lässt sich nachvollziehen, wann die Webhook-Adresse umgestellt wurde.
 `KRAMR_NOTIFICATION_WEBHOOK_ALLOWED_HOSTS` ist die bewusste Ausnahme für ein legitimes internes Ziel, zum Beispiel einen Chat-Server im selben Docker-Netz.
 Trage dort nur Hosts ein, die du wirklich meinst.
 
-Die Versionsprüfung auf der Einstellungsseite *Version & Updates* ist der einzige weitere ausgehende Aufruf der Anwendung an einen fremden Dienst, nämlich an die Image-Registry (`ghcr.io`), die sie nach den Tags des Images fragt.
+Die Versionsprüfung auf der Einstellungsseite *Version & Updates* ruft einen fremden Dienst auf, nämlich die Image-Registry (`ghcr.io`), die sie nach den Tags des Images fragt.
 Du kannst sie abschalten, siehe [Einstellungen](../configuration/einstellungen.md).
+
+Ist `KRAMR_REPORT_INTAKE_URL` gesetzt, sendet kramr außerdem jede Meldung aus „Fehler oder Feedback melden“ an diese Annahmestelle.
+Was dabei übertragen wird, steht unter [Datenschutzbegehren](../datenschutz/index.md#fehler-und-feedback-aus-kramr).
 
 ## Daten und Löschung
 

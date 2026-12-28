@@ -18,6 +18,7 @@ Zum Ausprobieren gibt es die [Demo](../../user/demo/index.md).
 - Updates werden eingespielt, nur fertige Versionen, keine Vorabversionen.
 - Jede Nacht eine Sicherung der Datenbank und der Bilder, die 14 Tage aufbewahrt wird.
 - Anmeldung über einen Anmeldedienst, der gemeinsam festgelegt wird, zum Beispiel den eures Verbands.
+- Den Menüpunkt „Fehler oder Feedback melden“: Er ist in gehosteten Instanzen eingeschaltet. Was dabei gesendet wird und an wen, steht unter [Datenschutzbegehren](../datenschutz/index.md#fehler-und-feedback-aus-kramr).
 
 ## Startphase
 

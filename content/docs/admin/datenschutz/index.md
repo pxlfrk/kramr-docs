@@ -65,6 +65,27 @@ Bekommt eine Buchung einen anderen Kontakt, löscht kramr die [Erinnerungen](../
 Ein täglicher Job (gegen 03:45 Uhr Europe/Berlin) löscht versendete und endgültig fehlgeschlagene Benachrichtigungen nach **180 Tagen**.
 Der Wert ist fest.
 
+## Fehler und Feedback aus kramr
+
+Ist `KRAMR_REPORT_INTAKE_URL` gesetzt, können angemeldete Personen ab der Rolle Nur-Lesen [Fehler oder Feedback melden](../../user/reporting/index.md).
+Ohne die Variable gibt es weder den Menüpunkt noch den Versand.
+Bei `KRAMR_ENVIRONMENT=demo` oder `development` bleibt die Funktion aus.
+
+Gesendet werden nur die Art der Meldung, der Freitext, die Version von kramr, das Muster der Seite ohne Kennungen, Browser und Betriebssystem in Kurzform, der Zeitpunkt und bei einem Fehler die Kennung der Anfrage.
+Das Formular zeigt jedes dieser Felder vor dem Absenden.
+Name, E-Mail-Adresse, Organisation und Adresse eurer Installation sind nicht dabei.
+Der Freitext kann trotzdem Angaben zu Personen enthalten, auch wenn das Formular darum bittet, keine hineinzuschreiben.
+
+Empfänger ist die Annahmestelle unter der eingetragenen Adresse.
+Sie legt aus jeder Meldung einen Eintrag (Issue) im Repository der Entwicklung von kramr an.
+Wie bei jeder Verbindung sieht sie dabei die IP-Adresse eures Servers, nicht die der meldenden Person.
+Bei Instanzen im [Hosting über kramr.de](../hosting/index.md) ist die Funktion eingeschaltet.
+Wenn ihr sie einschaltet, nennt Inhalt und Empfänger in der Datenschutzerklärung eurer Organisation.
+
+kramr speichert dazu keine Angabe, wer gemeldet hat.
+Der Text liegt nur so lange in der Warteschlange, bis die Meldung gesendet ist; scheitert der Versand endgültig, löscht kramr ihn ebenfalls.
+Ins Log schreibt kramr ihn nicht.
+
 ## Buchungsanfragen von der Website
 
 Eine Anfrage von der Website trägt Name, E-Mail-Adresse, Handynummer und Gruppe der anfragenden Person, bevor es einen Kontakt gibt.
