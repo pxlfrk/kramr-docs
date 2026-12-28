@@ -80,7 +80,10 @@ Empfänger ist die Annahmestelle unter der eingetragenen Adresse.
 Die Annahmestelle von kramr.de ist unter `https://intake.kramr.de` erreichbar.
 Sie legt aus jeder Meldung einen Eintrag (Issue) im Repository der Entwicklung von kramr an, das bei GitHub liegt; gleiche Fehler sammelt sie als Kommentare an einem Eintrag, höchstens zehn am Tag; weitere verwirft sie.
 Sie speichert selbst keine Meldung und protokolliert weder den Text noch eine IP-Adresse.
-Für die Grenze je Absender hält sie einen nicht umkehrbaren Fingerabdruck der IP-Adresse (bei IPv6 ihres Netzes /64) höchstens 65 Minuten im Arbeitsspeicher.
+Damit sie niemand mit Anfragen überlastet, zählt sie, wie viele Anfragen je Absender in einer Stunde kommen.
+Als Merkmal dafür dient nicht die IP-Adresse selbst, sondern ein daraus berechneter Hash (HMAC-SHA-256; bei IPv6 aus dem /64-Netz).
+Der Schlüssel dazu ist zufällig, liegt nur im Arbeitsspeicher und entsteht bei jedem Start des Dienstes neu.
+Hash und Zähler liegen ebenfalls nur im Arbeitsspeicher und werden nach spätestens 65 Minuten gelöscht.
 Die Einträge bleiben in der Fehlerverwaltung, bis der Betreiber von kramr.de sie löscht.
 Wie bei jeder Verbindung sieht sie dabei die IP-Adresse eures Servers, nicht die der meldenden Person.
 Bei Instanzen im [Hosting über kramr.de](../hosting/index.md) ist die Funktion eingeschaltet.
@@ -123,7 +126,7 @@ Bei `KRAMR_ENVIRONMENT` `demo` oder `development` wird nie gesendet.
 **Inhalt:**
 
 - die Version von kramr und eine Schema-Version des Berichts,
-- eine zufällige Kennung aus 12 Zeichen,
+- eine zufällige Instanz-ID aus 12 Zeichen,
 - ob die Rollen lokal oder aus OIDC-Gruppen kommen,
 - als Stufe (0, 1–5, 6–20, 21–50, 51–100, 101–200, 201–1000, über 1000): alle Nutzerkonten, die in den letzten 30 Tagen angemeldeten, die nicht archivierten Materialien und Einzelstücke, die Ausleihen ohne stornierte (ohne Sperren) und die davon in den letzten 30 Tagen angelegten,
 - die Namen der eingeschalteten Funktionen ohne deren Werte: `amosweb`, `borrower_reminders` (Erinnerungen an Ausleihende), `calendar_subscriptions` (Kalender-Abos, ab Werk erlaubt), `embeds` (Website-Einbindung), `external_calendars`, `lending_terms` (veröffentlichte Ausleihbedingungen), `mail` (SMTP eingerichtet), `webhook`.
@@ -131,14 +134,14 @@ Bei `KRAMR_ENVIRONMENT` `demo` oder `development` wird nie gesendet.
 Nie dabei sind Domain oder Hostname, Namen, E-Mail-Adressen, Texte, Inhalte von Buchungen oder Kontakten und genaue Zahlen.
 
 **Empfänger** ist der Betreiber von kramr.de, ab Werk unter `https://intake.kramr.de`; mit `KRAMR_TELEMETRY_URL` lässt sich das Ziel ändern.
-Die Annahmestelle hält je Kennung nur den letzten Bericht mit dem Tag seines Eingangs und löscht ihn nach 60 Tagen ohne neuen.
-Der Betreiber sieht **Summen über alle Installationen und je Kennung den einzelnen anonymen Bericht**; die Seite dafür ist nur über sein privates Netz erreichbar.
-Die täglichen Summen enthalten keine Kennung und bleiben gespeichert.
+Die Annahmestelle hält je Instanz-ID nur den letzten Bericht mit dem Tag seines Eingangs und löscht ihn nach 60 Tagen ohne neuen.
+Der Betreiber sieht **Summen über alle Installationen und je Instanz-ID den einzelnen anonymen Bericht**.
+Die täglichen Summen enthalten keine Instanz-ID und bleiben gespeichert.
 Die Annahmestelle protokolliert keine IP-Adresse.
-Für die Grenzen je Absender hält sie einen nicht umkehrbaren Fingerabdruck der IP-Adresse (bei IPv6 ihres Netzes /64) höchstens 65 Minuten im Arbeitsspeicher.
+Wie sie zu viele Anfragen eines Absenders abwehrt, steht unter [Fehler und Feedback aus kramr](#fehler-und-feedback-aus-kramr).
 Wie bei jedem Aufruf sieht der Empfänger beim Verbindungsaufbau die IP-Adresse deines Servers.
 
-**Abschalten:** den Schalter auf der Seite ausschalten; dabei wird auch die Kennung verworfen.
+**Abschalten:** den Schalter auf der Seite ausschalten; dabei wird auch die Instanz-ID verworfen.
 Den Startwert vor der ersten Änderung setzt `KRAMR_DEFAULT_TELEMETRY_ENABLED`, siehe [Umgebungsvariablen](../configuration/umgebungsvariablen.md).
 Enthält eine neue Version mehr Angaben, sendet eine Installation, auf der ein Admin die Statistik eingeschaltet hat, erst nach dessen Bestätigung wieder.
 Kommt der Startwert aus der Umgebungsvariable und hat kein Admin den Schalter berührt, gilt der neue Umfang ohne Bestätigung.
