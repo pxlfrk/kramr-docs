@@ -19,6 +19,8 @@ Erst die Administration vergibt eine Rolle.
 | Administration | Alles, was die Sachbearbeitung darf, und zusätzlich Nutzer, Rollen und Einstellungen verwalten sowie Buchungen archivieren. | `Admin` |
 
 Die Oberfläche zeigt die Namen der ersten Spalte.
+Deine eigene Rolle zeigt das Symbol vor deinem Namen oben rechts: ein Schild für Administration, eine Person mit Stift für Sachbearbeitung, ein Auge für Nur-Lesen.
+Fährst du mit der Maus über deinen Namen, steht sie ausgeschrieben.
 Die englischen Namen der dritten Spalte begegnen dir nur in der Betreiberdokumentation, etwa bei den Gruppen des Anmeldedienstes.
 
 - Die Bereiche **Nutzerverwaltung**, **Organisation** und **System** unter „Verwaltung“ sehen nur Administratoren.
