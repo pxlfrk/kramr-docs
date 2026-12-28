@@ -43,7 +43,7 @@ Soll der Zugang widerrufen werden, erzeugt man im Kalenderdienst einen neuen Lin
 
 ## Abruf und Ausfälle
 
-kramr holt jeden Kalender alle 30 Minuten und auf Knopfdruck (*Jetzt abrufen*).
+kramr holt jeden Kalender alle 30 Minuten und auf Knopfdruck (*Abrufen* in der Zeile des Kalenders).
 Der Kalender in der Oberfläche liest nur das Gespeicherte und wartet nie auf einen fremden Server.
 Fällt ein Kalender aus, zeigt die Karte den Grund (zum Beispiel „Zeitüberschreitung“ oder „Datei nicht lesbar“), und der Buchungskalender zeigt weiter die zuletzt abgerufenen Termine mit dem Hinweis, wann sie zuletzt aktualisiert wurden.
 Die Buchungen und die anderen Kalender sind davon nie betroffen.

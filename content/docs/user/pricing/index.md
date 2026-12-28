@@ -19,7 +19,7 @@ Im Materialformular steht im Block „Verleihbar an“ je aktivem Tarif eine Zei
 - Die **Preiseinheit** gilt für alle Tarife eines Materials und sagt, ob der Betrag pauschal gilt oder pro Tag.
 - Der **Preishinweis** nennt Bedingungen, die ein Betrag nicht ausdrückt, zum Beispiel eine Kaution.
   Er gilt für alle Tarife.
-- Gilt eine Bedingung nur in einem Tarif, legst du über das Symbol am Ende seiner Zeile einen **Preishinweis nur für diesen Tarif** an; das Kreuz daneben entfernt ihn.
+- Gilt eine Bedingung nur in einem Tarif, legst du über „Hinweis“ am Ende seiner Zeile einen **Preishinweis nur für diesen Tarif** an; der Papierkorb daneben entfernt ihn.
   Beide Hinweise können nebeneinander stehen.
   Die Einbettung zeigt den Tarifhinweis unter dem Preis des Tarifs.
 
