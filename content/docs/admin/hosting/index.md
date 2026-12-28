@@ -44,6 +44,8 @@ Vor dem Start werden deshalb zwei Verträge geschlossen:
 - eine Nutzungsvereinbarung: kostenlos, ohne Support, kündbar; am Ende bekommt ihr eure Daten, danach werden sie gelöscht;
 - ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
 
+Bei gehosteten Installationen ist die [anonyme Nutzungsstatistik](../datenschutz/index.md#anonyme-nutzungsstatistik) ab Werk eingeschaltet; ein Admin kann sie jederzeit abschalten.
+
 ## Anfragen
 
 Schreibt an [post@kramr.de](mailto:post@kramr.de) und nennt bitte:

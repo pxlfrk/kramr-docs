@@ -77,7 +77,11 @@ Name, E-Mail-Adresse, Organisation und Adresse eurer Installation sind nicht dab
 Der Freitext kann trotzdem Angaben zu Personen enthalten, auch wenn das Formular darum bittet, keine hineinzuschreiben.
 
 Empfänger ist die Annahmestelle unter der eingetragenen Adresse.
-Sie legt aus jeder Meldung einen Eintrag (Issue) im Repository der Entwicklung von kramr an.
+Die Annahmestelle von kramr.de ist unter `https://intake.kramr.de` erreichbar.
+Sie legt aus jeder Meldung einen Eintrag (Issue) im Repository der Entwicklung von kramr an, das bei GitHub liegt; gleiche Fehler sammelt sie als Kommentare an einem Eintrag, höchstens zehn am Tag; weitere verwirft sie.
+Sie speichert selbst keine Meldung und protokolliert weder den Text noch eine IP-Adresse.
+Für die Grenze je Absender hält sie einen nicht umkehrbaren Fingerabdruck der IP-Adresse (bei IPv6 ihres Netzes /64) höchstens 65 Minuten im Arbeitsspeicher.
+Die Einträge bleiben in der Fehlerverwaltung, bis der Betreiber von kramr.de sie löscht.
 Wie bei jeder Verbindung sieht sie dabei die IP-Adresse eures Servers, nicht die der meldenden Person.
 Bei Instanzen im [Hosting über kramr.de](../hosting/index.md) ist die Funktion eingeschaltet.
 Wenn ihr sie einschaltet, nennt Inhalt und Empfänger in der Datenschutzerklärung eurer Organisation.
@@ -108,6 +112,36 @@ Die Adresse steht in der gedruckten Packliste jeder Buchung, die Material von di
 Auf der Website, in der Einbindung und in den E-Mails zu Anfragen erscheint sie nie.
 Trage bei einer Privatadresse nur ein, was die Person dafür freigegeben hat; ein ausgedrucktes Blatt lässt sich nicht zurückholen.
 Die Bemerkung zu einem Standort bleibt intern und steht nicht in der Packliste.
+
+## Anonyme Nutzungsstatistik
+
+kramr kann einmal täglich einen anonymen Bericht über Version und grobe Größe der Installation an die Annahmestelle von kramr.de senden.
+Selbst betrieben ist das **ab Werk aus**; bei Installationen, die über kramr.de gehostet werden, ist es ab Werk an.
+Ein Admin schaltet es unter *Verwaltung → System → Version & Updates* jederzeit ab und ein; dort steht auch der Bericht genau so, wie er gesendet wird, und wann er zuletzt ging.
+Bei `KRAMR_ENVIRONMENT` `demo` oder `development` wird nie gesendet.
+
+**Inhalt:**
+
+- die Version von kramr und eine Schema-Version des Berichts,
+- eine zufällige Kennung aus 12 Zeichen,
+- ob die Rollen lokal oder aus OIDC-Gruppen kommen,
+- als Stufe (0, 1–5, 6–20, 21–50, 51–100, 101–200, 201–1000, über 1000): alle Nutzerkonten, die in den letzten 30 Tagen angemeldeten, die nicht archivierten Materialien und Einzelstücke, die Ausleihen ohne stornierte (ohne Sperren) und die davon in den letzten 30 Tagen angelegten,
+- die Namen der eingeschalteten Funktionen ohne deren Werte: `amosweb`, `borrower_reminders` (Erinnerungen an Ausleihende), `calendar_subscriptions` (Kalender-Abos, ab Werk erlaubt), `embeds` (Website-Einbindung), `external_calendars`, `lending_terms` (veröffentlichte Ausleihbedingungen), `mail` (SMTP eingerichtet), `webhook`.
+
+Nie dabei sind Domain oder Hostname, Namen, E-Mail-Adressen, Texte, Inhalte von Buchungen oder Kontakten und genaue Zahlen.
+
+**Empfänger** ist der Betreiber von kramr.de, ab Werk unter `https://intake.kramr.de`; mit `KRAMR_TELEMETRY_URL` lässt sich das Ziel ändern.
+Die Annahmestelle hält je Kennung nur den letzten Bericht mit dem Tag seines Eingangs und löscht ihn nach 60 Tagen ohne neuen.
+Der Betreiber sieht **Summen über alle Installationen und je Kennung den einzelnen anonymen Bericht**; die Seite dafür ist nur über sein privates Netz erreichbar.
+Die täglichen Summen enthalten keine Kennung und bleiben gespeichert.
+Die Annahmestelle protokolliert keine IP-Adresse.
+Für die Grenzen je Absender hält sie einen nicht umkehrbaren Fingerabdruck der IP-Adresse (bei IPv6 ihres Netzes /64) höchstens 65 Minuten im Arbeitsspeicher.
+Wie bei jedem Aufruf sieht der Empfänger beim Verbindungsaufbau die IP-Adresse deines Servers.
+
+**Abschalten:** den Schalter auf der Seite ausschalten; dabei wird auch die Kennung verworfen.
+Den Startwert vor der ersten Änderung setzt `KRAMR_DEFAULT_TELEMETRY_ENABLED`, siehe [Umgebungsvariablen](../configuration/umgebungsvariablen.md).
+Enthält eine neue Version mehr Angaben, sendet eine Installation, auf der ein Admin die Statistik eingeschaltet hat, erst nach dessen Bestätigung wieder.
+Kommt der Startwert aus der Umgebungsvariable und hat kein Admin den Schalter berührt, gilt der neue Umfang ohne Bestätigung.
 
 ## Was außerhalb von kramr bleibt
 
