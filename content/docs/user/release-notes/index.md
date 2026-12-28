@@ -12,6 +12,37 @@ Dieselbe Liste zeigt die Anwendung den Administratoren in den Einstellungen unte
 
 <!-- release-notes:start - generated from CHANGELOG.md, do not edit -->
 
+## Version 1.12.0 (28.12.2026)
+
+Schlagworte: Dokumente · Kalender · Erinnerungen · Preishinweise · Feedback
+
+### Neue Funktionen
+
+- 📦 An jedes Material lassen sich PDF-Dokumente und Links hängen, etwa die Bedienungsanleitung oder die Seite des Herstellers; je Eintrag legst du fest, ob er auch auf der Website erscheint.
+- 📦 PDF-Dokumente am Material öffnen sich mit einem Tipp direkt in kramr, auch auf der Website und am Handy: mit Suche im Text, Zoom, Seitenübersicht, Drucken und einem Knopf „Herunterladen“.
+- 📦 Neben dem allgemeinen Preishinweis kann jeder Tarif eines Materials einen eigenen Preishinweis tragen, etwa „zzgl. 50 € Kaution“ nur für Externe; du legst ihn über das Symbol am Ende der Tarifzeile an, und die Website zeigt ihn unter dem Preis des Tarifs.
+- 📋 Der Leihschein öffnet sich in der Buchung und auf der Bestätigungsseite für Ausleihende in kramrs eigener PDF-Anzeige statt im Browser, mit einem Knopf „Herunterladen“; die Packliste öffnet sich weiter im Browser, weil sie dort am schärfsten druckt.
+- 📋 Abholungen und Rückgaben lassen sich in der eigenen Kalender-App abonnieren: Im Profil erzeugst du dafür eine persönliche Adresse, wahlweise für alle Buchungen oder nur für deine eigenen; Kontaktdaten stehen nicht darin, und ein Admin kann die Abos abschalten.
+- 📋 kramr erinnert Ausleihende auf Wunsch per E-Mail an Abholung, Rückgabe und überfälliges Material: Ein Admin schaltet das je Anlass bei den E-Mail-Texten ein, legt die Tage fest und passt die Texte an; an einer einzelnen Buchung lässt es sich unter „Mitteilungen“ abschalten. Ohne Einschalten ändert sich nichts.
+- ⚙️ Unter „Version & Updates“ lässt sich eine anonyme Nutzungsstatistik einschalten, die einmal täglich Version und grobe Größe an kramr.de meldet und genau zeigt, was gesendet wird; selbst betrieben ist sie ab Werk aus.
+- 🖥️ Betreiber: Der Reverse Proxy muss auch die Adressen der Kalender-Abos vom Protokoll ausnehmen; die Vorlagen in der Anleitung sind angepasst und sollten übernommen werden.
+- 🖥️ Fehler und Feedback lassen sich direkt aus kramr melden, mit sichtbarer Liste dessen, was gesendet wird; der Menüpunkt erscheint nur, wenn der Betreiber eine Annahmestelle eingetragen hat.
+
+### Verbesserungen
+
+- 📦 Wer die Ansprechperson eines Materials ändert, steht jetzt mit der Person vorher und nachher in der Historie des Materials.
+- 📋 In der Bezahlung einer Buchung zeigt ein Info-Symbol neben dem Material dessen Preishinweise, den allgemeinen und den des Tarifs der Buchung, damit sie beim Schreiben der Rechnung zur Hand sind.
+- 🖥️ In den Neuigkeiten bleibt die Liste der Versionen am Rand beim Scrollen stehen, sodass man jederzeit zu einer anderen Version springen kann.
+
+### Fehlerbehebungen
+
+- 📦 Im Raster der Bestandsübersicht lässt sich im Menü „Ansicht“ wählen, welche Tarife die Karten nennen; bisher waren es bei mehr als zwei Tarifen immer nur die ersten beiden.
+
+### Unter der Haube
+
+- 🖥️ Für kramr.de gibt es jetzt die Annahmestelle, die gemeldete Fehler, Feedback und die Nutzungsstatistik entgegennimmt; an eurer Installation ändert sich dadurch nichts.
+- 🖥️ Die eingebundenen Bibliotheken, die Basis-Images und die Werkzeuge für Entwicklung und Tests sind aktualisiert.
+
 ## Version 1.11.1 (20.12.2026)
 
 Schlagworte: Demo · Cloud-Hosting · Dokumentation · Bildnachweise
