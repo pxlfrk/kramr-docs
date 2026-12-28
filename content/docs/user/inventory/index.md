@@ -17,6 +17,17 @@ Anlegen und Ändern darf die Sachbearbeitung und die Administration, ansehen dar
 Ein Material wird entweder über eine Stückzahl geführt (zum Beispiel 20 Schlafsäcke) oder als einzelne Einheiten mit eigener Bezeichnung (zum Beispiel jedes Zelt für sich).
 Die Art legst du beim Anlegen fest.
 
+## Das Materialdetail
+
+Ein Klick auf den Namen eines Materials öffnet sein Detail mit den Karten Kernfelder, Ansprechperson, Bilder, Dokumente und Links, Verfügbarkeit und Preis, Bestandsart und Parameter.
+Ein Klick auf die Überschrift einer Karte klappt sie zu oder wieder auf, über den Karten stehen **Alle aufklappen** und **Alle zuklappen**.
+Zugeklappt nennt eine Karte in ihrer Kopfzeile das Wichtigste, etwa die Preise je Tarif oder ob die Ansprechperson geerbt oder am Material gesetzt ist.
+
+Die Kernfelder stehen immer offen.
+Bilder, Dokumente und Links und Parameter stehen zu, solange nichts darin ist.
+Klappst du eine andere Karte zu, bleibt sie auf diesem Gerät auch bei den nächsten Materialien zu, bis du sie wieder aufklappst.
+Hast du in einer zugeklappten Karte etwas geändert und noch nicht gespeichert, steht dort „geändert“.
+
 ## Kategorien, Parameter und Bilder
 
 Material wird nach Kategorien geordnet, mit eigenen Eigenschaften (Parametern) beschrieben und mit Fotos versehen.
@@ -42,7 +53,7 @@ Aus den Metadaten der Datei liest kramr den Nachweis nicht; die ausgelieferten B
 ## Dokumente und Links
 
 Bedienungsanleitungen, Prüfprotokolle oder die Seite des Herstellers hängst du direkt an das Material.
-Die Karte **Dokumente und Links** steht im Materialdetail unter den Bildern.
+Die Karte **Dokumente und Links** steht im Materialdetail unter den Bildern; solange sie leer ist, klappst du sie zuerst auf.
 
 1. Wähle **Dokument hochladen** für ein PDF (höchstens 10 MB) oder **Link hinzufügen** für eine Adresse, die mit `https://` beginnt.
 2. Gib einen Anzeigenamen an. Bei einem Dokument gilt ohne Angabe der Dateiname.
