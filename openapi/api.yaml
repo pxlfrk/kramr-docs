@@ -1095,11 +1095,16 @@ components:
                       - type: "null"
                   lendable:
                     type: boolean
+                  priceNote:
+                    type:
+                      - string
+                      - "null"
                 required:
                   - tariffId
                   - name
                   - priceCents
                   - lendable
+                  - priceNote
                 additionalProperties: false
             priceUnit:
               type: string
@@ -1405,11 +1410,16 @@ components:
                         - type: "null"
                     lendable:
                       type: boolean
+                    priceNote:
+                      type:
+                        - string
+                        - "null"
                   required:
                     - tariffId
                     - name
                     - priceCents
                     - lendable
+                    - priceNote
                   additionalProperties: false
               priceUnit:
                 type: string
@@ -1604,11 +1614,16 @@ components:
                         - type: "null"
                     lendable:
                       type: boolean
+                    priceNote:
+                      type:
+                        - string
+                        - "null"
                   required:
                     - tariffId
                     - name
                     - priceCents
                     - lendable
+                    - priceNote
                   additionalProperties: false
               priceUnit:
                 type: string
@@ -2020,11 +2035,16 @@ components:
                                     - type: "null"
                                 lendable:
                                   type: boolean
+                                priceNote:
+                                  type:
+                                    - string
+                                    - "null"
                               required:
                                 - tariffId
                                 - name
                                 - priceCents
                                 - lendable
+                                - priceNote
                               additionalProperties: false
                           priceUnit:
                             type: string

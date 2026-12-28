@@ -77,6 +77,7 @@ An einer Kategorie stellst du sie im Formular ein.
 - Ohne ausdrücklichen Wert gilt am Ende die Standardperson der Organisation.
 - Der Standort spielt keine Rolle.
 - Die Karte sehen nur Sachbearbeitung und Admins.
+- Jede Änderung am Material steht in seiner Historie, mit dem Namen der Person vorher und nachher.
 
 ## Rücksprache verlangen
 

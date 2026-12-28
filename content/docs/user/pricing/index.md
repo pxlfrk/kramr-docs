@@ -18,17 +18,24 @@ Im Materialformular steht im Block „Verleihbar an“ je aktivem Tarif eine Zei
 - **Befüllt** heißt kostenpflichtig mit dem angegebenen Betrag in Euro, zum Beispiel 12,50.
 - Die **Preiseinheit** gilt für alle Tarife eines Materials und sagt, ob der Betrag pauschal gilt oder pro Tag.
 - Der **Preishinweis** nennt Bedingungen, die ein Betrag nicht ausdrückt, zum Beispiel eine Kaution.
+  Er gilt für alle Tarife.
+- Gilt eine Bedingung nur in einem Tarif, legst du über das Symbol am Ende seiner Zeile einen **Preishinweis nur für diesen Tarif** an; das Kreuz daneben entfernt ihn.
+  Beide Hinweise können nebeneinander stehen.
+  Die Einbettung zeigt den Tarifhinweis unter dem Preis des Tarifs.
 
 Ein Tarif, für den das Material nicht verleihbar ist, trägt keinen Preis, siehe [Verleihbarkeit und Eigennutzung](../lending-restrictions/index.md).
 
 ## Welcher Tarif gilt
 
 Die Buchung wählt bei jeder Ausleihe einen Tarif oder die Eigennutzung, siehe [Verleihbarkeit und Eigennutzung](../lending-restrictions/index.md).
-In der Bestandsübersicht zeigt das Menü „Ansicht“ je Tarif eine Preisspalte, die du auch sortieren kannst.
+In der Bestandsübersicht zeigt das Menü „Ansicht“ je Tarif eine Preisspalte, die du auch sortieren kannst; im Raster wählst du dort, welche Tarife die Karten nennen.
 Die Eigennutzung hat keinen Tarif und kostet nichts.
 
 In der Buchungsübersicht kannst du nach dem Tarif filtern, auch mit einem Klick auf seinen Namen in einer Zeile.
 Der Filter „kostenpflichtig“ oder „kostenlos“ bezieht sich auf den Betrag der Buchung, siehe [Betrag einer Buchung](#betrag-einer-buchung).
+
+In der Karte „Bezahlung“ einer Buchung steht neben dem Namen einer Position ein Info-Symbol, wenn das Material Preishinweise trägt.
+Fährst du darüber, siehst du den allgemeinen Hinweis und den des Tarifs der Buchung, etwa um die Rechnung zu schreiben.
 
 ## Betrag einer Buchung
 
