@@ -28,7 +28,7 @@ order: 70
 | Einbettung | Material und Anfrage auf der Website eures Vereins. |
 | Einheit | Ein einzelnes, eigens bezeichnetes Stück, zum Beispiel ein bestimmtes Zelt. |
 | Entwurf | Status einer noch nicht bestätigten Buchung. |
-| Geschäftsstelle | Die Stelle eurer Organisation, die Anfragen und Buchungen bearbeitet. Siehe [Buchungsanfragen von Websites](../requests/index.md). |
+| Geschäftsstelle | Die Stelle eurer Organisation, die Anfragen und Buchungen bearbeitet; je nach Einstellung heißt sie auch Büro, Verleih, Materialausgabe oder Team. Siehe [Buchungsanfragen von Websites](../requests/index.md). |
 | Historie | Die Liste aller Änderungen an einer Buchung oder einem Material, mit Zeitpunkt und Person. |
 | Kein Zugriff | Rolle ohne Rechte. Jedes neue Konto beginnt hier. |
 | Konflikt | Hinweis, dass im Zeitraum mehr gebucht ist, als vorhanden ist. Siehe [Konflikte und Sperren](../conflicts-and-blocks/index.md). |

@@ -55,6 +55,7 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `office.opening_hours_deviations` | opening-hours-deviations | leer (keine Ausnahmen) | Ausnahmen von den Wochenzeiten, etwa Betriebsferien, je mit Datum oder Zeitraum, Bezeichnung und entweder geschlossen oder abweichenden Zeiten. Eine Ausnahme gilt vor Feiertag und Wochentag. |
 | `office.federal_state` | Auswahl | `BE` (Berlin), ohne Umgebungsvariable | Das Bundesland, dessen gesetzliche Feiertage kramr berechnet. An einem Feiertag gilt die Geschäftsstelle als geschlossen. |
 | `office.church_holidays` | holiday-list | leer (keine kirchlichen Feiertage) | Die angekreuzten kirchlichen Feiertage, die zusätzlich als geschlossen gelten. Zur Auswahl stehen Heilige Drei Könige, Gründonnerstag, Fronleichnam, Mariä Himmelfahrt, Reformationstag, Allerheiligen, Buß- und Bettag und Heiligabend. |
+| `office.term` | Auswahl | `head_office` (Geschäftsstelle), ohne Umgebungsvariable | Wie die Stelle heißt, die Anfragen und Buchungen bearbeitet, in der ganzen Oberfläche und in den E-Mails, auf Deutsch und Englisch mit passenden Artikeln und Fällen. Zur Auswahl stehen `head_office` (Geschäftsstelle), `office` (Büro), `lending_service` (Verleih), `equipment_desk` (Materialausgabe) und `team` (Team). Gespeicherte eigene E-Mail-Texte bleiben unverändert; die öffentlichen Seiten lesen die Einstellung ohne Anmeldung. Geändert wird sie unter: Verwaltung › Organisation › Auftritt. |
 | `amosweb.enabled` | Ja oder Nein | `false`, ohne Umgebungsvariable | Ob das amosWEB-Modul eingeschaltet ist. Einschalten lässt es sich nur, wenn `KRAMR_AMOSWEB_APP_TOKEN`, `KRAMR_AMOSWEB_APP_KEY` und `KRAMR_SECRETS_KEY` gesetzt sind. Ausgeschaltet bleibt eine bestehende Verbindung erhalten, alle anderen amosWEB-Einstellungen sind gesperrt. Geändert wird sie unter: Verwaltung › System › Integrationen. |
 | `amosweb.base_url` | Text | leer | Die Adresse der amosWEB-Instanz, nur `https://` und ohne Pfad, und nur ein Host, den `KRAMR_AMOSWEB_ALLOWED_HOSTS` zulässt. Offensichtlich interne Ziele lehnt kramr ab. Eine bestehende Verbindung behält die Adresse, mit der sie hergestellt wurde. Geändert wird sie unter: Verwaltung › System › Integrationen › amosWEB › Einrichtung. |
 | `amosweb.debtor_contact_id` | Text | leer | Die ID des Platzhalter-Kontakts in amosWEB, auf den Rechnungen vorerst lauten. Eine ganze Zahl; die ID steht in amosWEB beim Kontakt. Geändert wird sie unter: Verwaltung › System › Integrationen › amosWEB › Rechnungsangaben. |
@@ -75,7 +76,7 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 
 | Gruppe | Seite | Inhalt |
 | --- | --- | --- |
-| Organisation | Auftritt | `organisation.name`, `access.contact_note`, `ui.address_form`, `booking.select_all_confirm_threshold`, `extra_charge.cleaning_fee_parameter_type` und die Logos für Oberfläche und E-Mails |
+| Organisation | Auftritt | `organisation.name`, `office.term`, `access.contact_note`, `ui.address_form`, `booking.select_all_confirm_threshold`, `extra_charge.cleaning_fee_parameter_type` und die Logos für Oberfläche und E-Mails |
 | Organisation | Tarife | die Liste der Tarife, siehe [Tarife](#tarife) |
 | Organisation | Ansprechpersonen | `custodian.default` und das Verzeichnis der Ansprechpersonen, siehe [Ansprechpersonen](#ansprechpersonen) |
 | Organisation | Öffnungszeiten | `office.opening_hours`, `office.federal_state`, `office.church_holidays` und `office.opening_hours_deviations`, siehe [Öffnungszeiten](#öffnungszeiten-der-geschäftsstelle) |
@@ -88,6 +89,12 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 | System | Version & Updates | die laufende Version und `update_check.enabled` |
 
 Die frühere Adresse `/settings` führt auf die Seite *Auftritt*.
+
+## Wie die Geschäftsstelle heißt
+
+Auf der Seite *Auftritt* wählst du unter „Wer Anfragen bearbeitet“, wie die Stelle heißt, die Anfragen und Buchungen bearbeitet: Geschäftsstelle (Vorgabe), Büro, Verleih, Materialausgabe oder Team.
+Das Wort gilt in der ganzen Oberfläche, auf der Website, auf den Anfrageseiten und in den E-Mails, mit passendem Artikel („beim Büro“, „des Verleihs“) und auf Englisch mit eigenem Wort.
+Hast du einen E-Mail-Text angepasst, bleibt deine Fassung, wie sie ist; nur die Vorgaben folgen dem gewählten Wort.
 
 ## Tarife
 

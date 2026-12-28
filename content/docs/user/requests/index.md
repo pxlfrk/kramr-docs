@@ -20,7 +20,7 @@ Das richtet ein Admin ein, siehe [Reverse Proxy](../../admin/installation/revers
    Die anfragende Person erfährt es per E-Mail.
 
 Eine Anfrage ist noch keine Buchung; erst ihre Übernahme erzeugt einen Entwurf.
-Die „Geschäftsstelle“ ist die Stelle eurer Organisation, die Anfragen bearbeitet.
+Die „Geschäftsstelle“ ist die Stelle eurer Organisation, die Anfragen bearbeitet; ein Admin kann sie auch Büro, Verleih, Materialausgabe oder Team nennen, dann steht dieses Wort in kramr und in den E-Mails.
 
 ## Was die anfragende Person tut
 
