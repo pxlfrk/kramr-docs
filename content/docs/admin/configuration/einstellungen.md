@@ -82,8 +82,8 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 | Organisation | Öffnungszeiten | `office.opening_hours`, `office.federal_state`, `office.church_holidays` und `office.opening_hours_deviations`, siehe [Öffnungszeiten](#öffnungszeiten-der-geschäftsstelle) |
 | Organisation | Ausleihbedingungen | der Bedingungstext in Fassungen, siehe [Ausleihbedingungen](#ausleihbedingungen) |
 | Organisation | Recht & Datenschutz | `legal.privacy_policy_url`, `legal.links` und `contacts.inactivity_period_days` |
-| Organisation | E-Mail-Texte | die `request_mail.*`-Texte und die sechs Schlüssel `borrower_reminder.*`, siehe [E-Mail-Texte](#e-mail-texte-an-anfragende) |
-| System | Benachrichtigungen | `reminder.lead_time_days`, die Empfänger (`notification.notify_creator`, `notification.notify_admins_on_new_booking`, `notification.always_notify_recipients`) und `notification.webhook_url`; darunter die fehlgeschlagenen Benachrichtigungen der letzten 7 Tage |
+| Organisation | E-Mail-Texte | die `request_mail.*`-Texte, siehe [E-Mail-Texte](#e-mail-texte-an-anfragende) |
+| System | Benachrichtigungen | `reminder.lead_time_days` (Erinnerungen an das Team), die sechs Schlüssel `borrower_reminder.*` (Erinnerungen an Ausleihende), die Empfänger (`notification.notify_creator`, `notification.notify_admins_on_new_booking`, `notification.always_notify_recipients`) und `notification.webhook_url`; darunter die fehlgeschlagenen Benachrichtigungen der letzten 7 Tage |
 | System | Externe Kalender | `calendar.subscriptions_enabled` und die eingebundenen Kalender, siehe [Externe Kalender](externe-kalender.md) |
 | System | Website-Einbindung | `embed.allowed_origins` und die Einbettungen |
 | System | Version & Updates | die laufende Version und `update_check.enabled` |
@@ -173,7 +173,7 @@ Umgibt die einbettende Website den Code mit einem eigenen `sandbox`-Attribut, br
 ## E-Mail-Texte an Anfragende
 
 Auf der Seite *E-Mail-Texte* änderst du Betreff und Text der E-Mails an Anfragende und Ausleihende: den Link zur Anfrage (selbst angefordert oder von der Geschäftsstelle ausgestellt), die Übernahme, die Ablehnung, die Mail mit dem Leihschein zur Bestätigung, die drei Mails nach einer Änderung (Buchung geändert, Zusatzkosten erfasst, Buchung storniert) und die drei Erinnerungen.
-Ob und wann die Erinnerungen hinausgehen, stellst du oben auf derselben Seite ein, siehe [Erinnerungen an Ausleihende](benachrichtigungen.md#erinnerungen-an-ausleihende).
+Ob und wann die Erinnerungen hinausgehen, stellst du unter *Verwaltung → System → Benachrichtigungen* ein, siehe [Erinnerungen an Ausleihende](benachrichtigungen.md#erinnerungen-an-ausleihende).
 Die Schaltfläche „Leihschein bestätigen“, der PDF-Anhang und der Fuß mit dem Grund der Mail sind fest.
 Jede E-Mail gibt es in einer Du- und einer Sie-Fassung; welche verschickt wird, bestimmt die eingestellte Anrede.
 Eine Fassung ist entweder ganz die Vorgabe oder ganz angepasst, teilweise leere Felder nimmt kramr nicht an.

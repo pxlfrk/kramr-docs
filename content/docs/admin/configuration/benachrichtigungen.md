@@ -95,8 +95,8 @@ Teams erwartet eine Adaptive Card statt eines einfachen `text`-Feldes.
 
 ## Erinnerungen an Ausleihende
 
-Unter *Verwaltung → Organisation → E-Mail-Texte* schaltest du ein, dass kramr Ausleihende selbst per E-Mail erinnert: vor der Abholung, vor der Rückgabe und bei überfälliger Rückgabe.
-Jeder Anlass hat seinen eigenen Schalter und seine eigene Zahl an Tagen, auf derselben Seite stehen die Texte.
+Unter *Verwaltung → System → Benachrichtigungen* schaltest du ein, dass kramr Ausleihende selbst per E-Mail erinnert: vor der Abholung, vor der Rückgabe und bei überfälliger Rückgabe.
+Jeder Anlass hat seinen eigenen Schalter und seine eigene Zahl an Tagen; die Texte stehen unter *Verwaltung → Organisation → E-Mail-Texte*.
 Alle drei sind zuerst aus.
 
 - Überfällige Rückgaben erinnert kramr höchstens zweimal, danach nicht mehr.
@@ -106,6 +106,13 @@ Alle drei sind zuerst aus.
 - Die Sachbearbeitung kann die Erinnerungen an einer einzelnen Buchung abschalten, siehe [Erinnerungen an Ausleihende](../../user/notifications/index.md#erinnerungen-an-ausleihende).
 
 Nenne die Erinnerungen in der Datenschutzerklärung deiner Organisation, bevor du sie einschaltest.
+
+## Erinnerungen an das Team
+
+Unabhängig davon erinnert kramr das Team an eine Abholung: die zuständige Sachbearbeitung und alle, die zur Buchung benachrichtigt werden, per Mail, im Posteingang und über den Webhook.
+Wie viele Tage vorher, stellst du auf derselben Seite unter „Erinnerungen an das Team“ ein.
+Eine überfällige Rückgabe meldet kramr dem Team immer, einmal, beim ersten täglichen Lauf nach dem Rückgabetermin.
+Die Erinnerungen an Ausleihende ändern daran nichts.
 
 ## Zeitplan
 
