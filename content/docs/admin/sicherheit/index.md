@@ -120,7 +120,7 @@ So lässt sich nachvollziehen, wann die Webhook-Adresse umgestellt wurde.
 `KRAMR_NOTIFICATION_WEBHOOK_ALLOWED_HOSTS` ist die bewusste Ausnahme für ein legitimes internes Ziel, zum Beispiel einen Chat-Server im selben Docker-Netz.
 Trage dort nur Hosts ein, die du wirklich meinst.
 
-Die Versionsprüfung auf der Einstellungsseite *Version & Updates* fragt die Image-Registry (`ghcr.io`) nach den Tags des Images.
+Die Versionsprüfung auf der Einstellungsseite *Version und Updates* fragt die Image-Registry (`ghcr.io`) nach den Tags des Images.
 Du kannst sie abschalten, siehe [Einstellungen](../configuration/einstellungen.md).
 Die [anonyme Nutzungsstatistik](../datenschutz/index.md#anonyme-nutzungsstatistik) ruft die Annahmestelle auf, aber nur, wenn sie eingeschaltet ist.
 
@@ -145,7 +145,7 @@ Datensicherungen enthalten Daten bis zu ihrer eigenen Löschung weiter; wäge da
 
 ## Sicherheitshinweise in der Anwendung
 
-Welche deiner Einstellungen den Schutz absenken, zeigt kramr Admins auf der Einstellungsseite *Version & Updates* im Abschnitt „Sicherheitshinweise“.
+Welche deiner Einstellungen den Schutz absenken, zeigt kramr Admins auf der Einstellungsseite *Version und Updates* im Abschnitt „Sicherheitshinweise“.
 Beim Start schreibt es für dieselbe Liste je Punkt eine Warnung ins Log.
 Ändern lässt sich dort nichts: Die Werte sind Umgebungsvariablen.
 

@@ -22,8 +22,8 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `notification.notify_creator` | Ja oder Nein | `false` | Ob auch die Person, die eine Buchung angelegt hat, die Benachrichtigungen zu dieser Buchung erhält, zusätzlich zur zuständigen Person. |
 | `notification.notify_admins_on_new_booking` | Ja oder Nein | `false` | Ob alle Administratoren beim Anlegen einer Buchung benachrichtigt werden. |
 | `notification.always_notify_recipients` | Mailadressen, durch Komma getrennt | leer | Adressen, die jede Benachrichtigung erhalten, unabhängig von den beiden Schaltern darüber. |
-| `update_check.enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | Ob die Einstellungsseite *Version & Updates* bei der Image-Registry nach einer neueren Version fragen darf. Ausgeschaltet findet kein ausgehender Aufruf statt. |
-| `telemetry.enabled` | Ja oder Nein | `false`, Startwert aus `KRAMR_DEFAULT_TELEMETRY_ENABLED` | Ob einmal täglich die anonyme Nutzungsstatistik an die Annahmestelle geht. Bei `demo` und `development` immer aus. Geändert wird sie unter: Verwaltung › System › Version & Updates. |
+| `update_check.enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | Ob die Einstellungsseite *Version und Updates* bei der Image-Registry nach einer neueren Version fragen darf. Ausgeschaltet findet kein ausgehender Aufruf statt. |
+| `telemetry.enabled` | Ja oder Nein | `false`, Startwert aus `KRAMR_DEFAULT_TELEMETRY_ENABLED` | Ob einmal täglich die anonyme Nutzungsstatistik an die Annahmestelle geht. Bei `demo` und `development` immer aus. Geändert wird sie unter: Verwaltung › System › Version und Updates. |
 | `calendar.subscriptions_enabled` | Ja oder Nein | `true` | Ob Nutzer im eigenen Profil ein Kalender-Abo einrichten können und die Adressen antworten. Ausgeschaltet antwortet jede Adresse mit `404`; wieder eingeschaltet gelten die bestehenden weiter. Geändert wird sie unter: Verwaltung › System › Externe Kalender. |
 | `borrower_reminder.pickup_enabled` | Ja oder Nein | `false` | Ob die ausleihende Person vor der Abholung einer genehmigten Ausleihe eine Erinnerung per E-Mail bekommt. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
 | `borrower_reminder.pickup_lead_days` | Tage (ganze Zahl) | `2` Tage | Wie viele Tage vor der Abholung diese Erinnerung hinausgeht, 0 bis 30. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
@@ -81,12 +81,12 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 | Organisation | Ansprechpersonen | `custodian.default` und das Verzeichnis der Ansprechpersonen, siehe [Ansprechpersonen](#ansprechpersonen) |
 | Organisation | Öffnungszeiten | `office.opening_hours`, `office.federal_state`, `office.church_holidays` und `office.opening_hours_deviations`, siehe [Öffnungszeiten](#öffnungszeiten-der-geschäftsstelle) |
 | Organisation | Ausleihbedingungen | der Bedingungstext in Fassungen, siehe [Ausleihbedingungen](#ausleihbedingungen) |
-| Organisation | Recht & Datenschutz | `legal.privacy_policy_url`, `legal.links` und `contacts.inactivity_period_days` |
+| Organisation | Recht und Datenschutz | `legal.privacy_policy_url`, `legal.links` und `contacts.inactivity_period_days` |
 | Organisation | E-Mail-Texte | die `request_mail.*`-Texte, siehe [E-Mail-Texte](#e-mail-texte-an-anfragende) |
 | System | Benachrichtigungen | `reminder.lead_time_days` (Erinnerungen an das Team), die sechs Schlüssel `borrower_reminder.*` (Erinnerungen an Ausleihende), die Empfänger (`notification.notify_creator`, `notification.notify_admins_on_new_booking`, `notification.always_notify_recipients`) und `notification.webhook_url`; darunter die fehlgeschlagenen Benachrichtigungen der letzten 7 Tage |
 | System | Externe Kalender | `calendar.subscriptions_enabled` und die eingebundenen Kalender, siehe [Externe Kalender](externe-kalender.md) |
 | System | Website-Einbindung | `embed.allowed_origins` und die Einbettungen |
-| System | Version & Updates | die laufende Version und `update_check.enabled` |
+| System | Version und Updates | die laufende Version und `update_check.enabled` |
 
 Die frühere Adresse `/settings` führt auf die Seite *Auftritt*.
 
@@ -157,7 +157,7 @@ Eine öffentliche Seite zeigt die gültige und jede frühere Fassung unter `/emb
 
 ## Rechtliche Links
 
-Auf der Seite *Recht & Datenschutz* pflegst du die Datenschutzerklärung und bis zu vier weitere Links, zum Beispiel Impressum, Kontakt oder die Website des Vereins.
+Auf der Seite *Recht und Datenschutz* pflegst du die Datenschutzerklärung und bis zu vier weitere Links, zum Beispiel Impressum, Kontakt oder die Website des Vereins.
 Jeder Link besteht aus einer Beschriftung (höchstens 40 Zeichen, eine Zeile) und einer Adresse, die mit `https://` beginnt und keine Zugangsdaten enthält.
 Die weiteren Links lassen sich hinzufügen, verschieben und entfernen; die Reihenfolge ist die der Anzeige, die Datenschutzerklärung steht immer zuerst.
 

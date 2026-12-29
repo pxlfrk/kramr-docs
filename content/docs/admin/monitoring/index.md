@@ -49,7 +49,7 @@ Die Karte zeigt sie dann als „Erfolgreich“; den Zustand des Abgleichs zeigt 
 
 ### Karte „Systemzustand“
 
-Unter *Einstellungen › Version & Updates* zeigt die Karte „Systemzustand“ je geplantem Lauf den Rhythmus, den letzten Lauf mit Zeitpunkt und Ergebnis und das Badge „Verspätet“.
+Unter *Einstellungen › Version und Updates* zeigt die Karte „Systemzustand“ je geplantem Lauf den Rhythmus, den letzten Lauf mit Zeitpunkt und Ergebnis und das Badge „Verspätet“.
 Darunter stehen die offenen und die aufgegebenen Zeilen im Versand mit dem Alter der ältesten offenen Zeile; „Versand hängt“ erscheint unter derselben Bedingung wie oben.
 Aufgegebene Zeilen führen zu den Zustellfehlern unter *Benachrichtigungen*.
 Die Karte lädt beim Öffnen der Seite und aktualisiert sich nicht von selbst; zum Aktualisieren lädst du die Seite neu.

@@ -120,7 +120,7 @@ Die Bemerkung zu einem Standort bleibt intern und steht nicht in der Packliste.
 
 kramr kann einmal täglich einen anonymen Bericht über Version und grobe Größe der Installation an die Annahmestelle von kramr.de senden.
 Selbst betrieben ist das **ab Werk aus**; bei Installationen, die über kramr.de gehostet werden, ist es ab Werk an.
-Ein Admin schaltet es unter *Verwaltung → System → Version & Updates* jederzeit ab und ein; dort steht auch der Bericht genau so, wie er gesendet wird, und wann er zuletzt ging.
+Ein Admin schaltet es unter *Verwaltung → System → Version und Updates* jederzeit ab und ein; dort steht auch der Bericht genau so, wie er gesendet wird, und wann er zuletzt ging.
 Bei `KRAMR_ENVIRONMENT` `demo` oder `development` wird nie gesendet.
 
 **Inhalt:**
