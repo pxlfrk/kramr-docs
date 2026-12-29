@@ -17,8 +17,11 @@ kramr hat keine eigenen Passwörter.
 Die Anmeldung läuft über OIDC bei einem Anbieter deiner Wahl, siehe [Anmeldung und Rollen](../configuration/anmeldung-und-rollen.md).
 Damit gelten die Regeln deines Anbieters für Passwörter, zweiten Faktor und Sperren.
 
-- **Zugriff beim Anbieter beschränken.** Sonst kann sich jedes Konto des Anbieters anmelden, nicht nur Mitglieder deiner Organisation. Es erhält zwar keine Rechte, legt aber ein Konto an.
-- **Verschlüsselte Verbindung.** Die Adresse des Anbieters muss `https://` sein. Klartext erlaubt kramr nur für einen Anbieter auf demselben Rechner, gedacht für Tests. Jede andere `http://`-Adresse als Issuer oder als öffentliche Adresse (`KRAMR_SERVER_PUBLIC_URL`) lehnt kramr beim Start ab.
+- **Zugriff beim Anbieter beschränken.** Sonst kann sich jedes Konto des Anbieters anmelden, nicht nur Mitglieder deiner Organisation.
+  Es erhält zwar keine Rechte, legt aber ein Konto an.
+- **Verschlüsselte Verbindung.** Die Adresse des Anbieters muss `https://` sein.
+  Klartext erlaubt kramr nur für einen Anbieter auf demselben Rechner, gedacht für Tests.
+  Jede andere `http://`-Adresse als Issuer oder als öffentliche Adresse (`KRAMR_SERVER_PUBLIC_URL`) lehnt kramr beim Start ab.
 - **Begrenzung der Anmeldeversuche.** Die Anmelde-Routen haben ein eigenes Limit je Client-Adresse (`KRAMR_AUTH_RATE_LIMIT`), zusätzlich zum groben Limit deines Proxys.
 
 ## Sitzungen
@@ -38,10 +41,16 @@ Es gibt vier Rollen: Kein Zugriff, ReadOnly, Staff und Admin.
 Ein neues Konto beginnt immer ohne Zugriff.
 Anmelden allein gibt keine Rechte.
 
-- Jede Route der Anwendung legt ausdrücklich fest, wer sie aufrufen darf. Was nicht festgelegt ist, lehnt kramr ab.
-- Die Rechte prüft der Server. Die Oberfläche blendet nur aus, was ohnehin abgelehnt würde.
-- Die Rolle liest kramr bei jeder Anfrage frisch aus der Nutzerverwaltung (kurz im Cache, etwa eine Minute). Ein Rechteentzug wirkt also binnen etwa einer Minute.
-- Im Gruppenmodus kommt die Rolle aus dem Anbieter und aktualisiert sich nur bei der Anmeldung. Ein Rechteentzug wirkt dort nach `KRAMR_OIDC_ROLES_REFRESH_MINUTES`, standardmäßig nach 60 Minuten. Wähle die Frist so kurz, wie dein Anbieter eine stille Neuanmeldung zulässt. Für ein Kalender-Abo gelten stattdessen 30 Tage, siehe [Externe Kalender](../configuration/externe-kalender.md#abos-des-buchungskalenders).
+- Jede Route der Anwendung legt ausdrücklich fest, wer sie aufrufen darf.
+  Was nicht festgelegt ist, lehnt kramr ab.
+- Die Rechte prüft der Server.
+  Die Oberfläche blendet nur aus, was ohnehin abgelehnt würde.
+- Die Rolle liest kramr bei jeder Anfrage frisch aus der Nutzerverwaltung (kurz im Cache, etwa eine Minute).
+  Ein Rechteentzug wirkt also binnen etwa einer Minute.
+- Im Gruppenmodus kommt die Rolle aus dem Anbieter und aktualisiert sich nur bei der Anmeldung.
+  Ein Rechteentzug wirkt dort nach `KRAMR_OIDC_ROLES_REFRESH_MINUTES`, standardmäßig nach 60 Minuten.
+  Wähle die Frist so kurz, wie dein Anbieter eine stille Neuanmeldung zulässt.
+  Für ein Kalender-Abo gelten stattdessen 30 Tage, siehe [Externe Kalender](../configuration/externe-kalender.md#abos-des-buchungskalenders).
 
 ## Reverse Proxy und TLS
 
@@ -51,12 +60,13 @@ Dort liegt auch das grobe Rate-Limit.
 
 `KRAMR_SERVER_TRUST_PROXY` entscheidet, ob kramr den Headern `X-Forwarded-*` vertraut:
 
-- **Hinter einem Proxy `true`.** Sonst sieht kramr für alle Besucher die Adresse des Proxys. Das Rate-Limit und die Logs behandeln dann alle als einen Client.
+- **Hinter einem Proxy `true`.** Sonst sieht kramr für alle Besucher die Adresse des Proxys.
+  Das Rate-Limit und die Logs behandeln dann alle als einen Client.
 - **Ohne Proxy `false`.** Sonst kann jeder Client seine Adresse und das Protokoll selbst bestimmen und damit das Rate-Limit umgehen.
 - Der Proxy muss `X-Forwarded-For`, `X-Forwarded-Proto` und `X-Forwarded-Host` korrekt setzen und fremde Werte überschreiben.
 - Eine IPv6-Adresse zählt kramr als ihr ganzes /64-Netz, weil ein Client darin beliebig die Adresse wechseln kann.
   Hinter einem Proxy gilt das für die weitergegebene Client-Adresse.
-- Eine Abweisung durch das Limit steht je Client und Zeitfenster nur einmal im Protokoll.
+- Eine Abweisung durch das Limit steht je Client und Zeitfenster nur einmal im Log.
 
 Die Datenbank hat keinen veröffentlichten Port.
 Das soll so bleiben.
@@ -89,19 +99,46 @@ Für `/embed/*` darf er insbesondere weder `X-Frame-Options` noch eine eigene `C
 Ohne Anmeldung erreichbar sind nur die Seiten unter `/embed/*`, die öffentlichen API-Routen unter `/api/public/*`, die Anmelde-Routen und `/healthz`.
 Die Sachbearbeitung der Anfragen ist nicht öffentlich.
 
-- **Katalog:** Eine Einbettung zeigt nur Material, das als online sichtbar markiert ist, und nur Parameter, die als öffentlich gelten. Standorte, interne Parameter, Buchungen und Kontakte erscheinen nie. Einzeleinheiten erscheinen mit ihrer Bezeichnung und ihrem Zustand im Materialdetail und in einer Anfrage; wähle deshalb Bezeichnungen ohne Personenbezug, etwa „Nr. 3“ statt „Zelt der Familie Müller“. Der Katalog einer Einbettung ist für jeden lesbar, der ihre Kennung kennt. Markiere deshalb nur Material als online sichtbar, das jeder sehen darf.
-- **Allow-List:** Die Einstellung für die Website-Einbindung bestimmt, welche Websites eine Einbettung einrahmen dürfen. Sie schützt vor Clickjacking und ist keine Zugriffskontrolle. Leer heißt: keine fremde Website darf einbetten. Trage nur Websites ein, die du kontrollierst, jeweils mit Schema, Host und optional Port, ohne Pfad und ohne Platzhalter.
-- **Begrenzung:** Die öffentlichen Routen haben getrennte Limits für Lesen und Schreiben je Client-Adresse, siehe [Umgebungsvariablen](../configuration/umgebungsvariablen.md). Ein verstecktes Feld und die Obergrenzen schützen vor Missbrauch. Einen externen Captcha-Dienst nutzt kramr nicht.
-- **Links in Mails:** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache ist jeweils der einzige Zugang. Er ist lang und zufällig, befristet und lässt sich widerrufen. Ein unbekannter, abgelaufener oder widerrufener Link antwortet immer gleich, sodass niemand erfährt, ob es ihn gibt. Antworten dazu werden nie gecacht, und die Anwendung schreibt keine Pfade ins Log.
-- **Kalender-Abo:** Die Adresse, unter der eine Kalender-App Termine abruft, ist ebenfalls ein geheimer Link. Sie läuft nicht ab, endet aber mit einer neuen Adresse oder mit dem Abo, ruht ohne Rolle der Person und zeigt keine Kontaktdaten. Siehe [Externe Kalender](../configuration/externe-kalender.md#abos-des-buchungskalenders).
-- **Was du beisteuern musst:** Dein Proxy darf diese Links nicht protokollieren, weder im Access- noch im Error-Log. Siehe [Reverse Proxy](../installation/reverse-proxy.md), Anforderung 5.
-- **E-Mails:** Die Anfrage beginnt mit einer Mail an die angegebene Adresse. Damit wird die Adresse bestätigt, und die Antwort verrät nie, ob eine Adresse schon bekannt war. Das erfordert funktionierenden Mailversand, siehe [Benachrichtigungen](../configuration/benachrichtigungen.md).
+- **Katalog:** Eine Einbettung zeigt nur Material, das als online sichtbar markiert ist, und nur Parameter, die als öffentlich gelten.
+  Standorte, interne Parameter, Buchungen und Kontakte erscheinen nie.
+  Einzeleinheiten erscheinen mit ihrer Bezeichnung und ihrem Zustand im Materialdetail und in einer Anfrage; wähle deshalb Bezeichnungen ohne Personenbezug, etwa „Nr. 3“ statt „Zelt der Familie Müller“.
+  Der Katalog einer Einbettung ist für jeden lesbar, der ihre Kennung kennt.
+  Markiere deshalb nur Material als online sichtbar, das jeder sehen darf.
+- **Allow-List:** Die Einstellung für die Website-Einbindung bestimmt, welche Websites eine Einbettung einrahmen dürfen.
+  Sie schützt vor Clickjacking und ist keine Zugriffskontrolle.
+  Leer heißt: keine fremde Website darf einbetten.
+  Trage nur Websites ein, die du kontrollierst, jeweils mit Schema, Host und optional Port, ohne Pfad und ohne Platzhalter.
+- **Begrenzung:** Die öffentlichen Routen haben getrennte Limits für Lesen und Schreiben je Client-Adresse, siehe [Umgebungsvariablen](../configuration/umgebungsvariablen.md).
+  Ein verstecktes Feld und die Obergrenzen schützen vor Missbrauch.
+  Einen externen Captcha-Dienst nutzt kramr nicht.
+- **Links in Mails:** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache ist jeweils der einzige Zugang.
+  Er ist lang und zufällig, befristet und lässt sich widerrufen.
+  Ein unbekannter, abgelaufener oder widerrufener Link antwortet immer gleich, sodass niemand erfährt, ob es ihn gibt.
+  Antworten dazu werden nie gecacht, und die Anwendung schreibt keine Pfade ins Log.
+- **Kalender-Abo:** Die Adresse, unter der eine Kalender-App Termine abruft, ist ebenfalls ein geheimer Link.
+  Sie läuft nicht ab, endet aber mit einer neuen Adresse oder mit dem Abo, ruht ohne Rolle der Person und zeigt keine Kontaktdaten.
+  Siehe [Externe Kalender](../configuration/externe-kalender.md#abos-des-buchungskalenders).
+- **Was du beisteuern musst:** Dein Proxy darf diese Links nicht protokollieren, weder im Access- noch im Error-Log.
+  Siehe [Reverse Proxy](../installation/reverse-proxy.md), Anforderung 5.
+- **E-Mails:** Die Anfrage beginnt mit einer Mail an die angegebene Adresse.
+  Damit wird die Adresse bestätigt, und die Antwort verrät nie, ob eine Adresse schon bekannt war.
+  Das erfordert funktionierenden Mailversand, siehe [Benachrichtigungen](../configuration/benachrichtigungen.md).
 
 ## Uploads
 
-- **Material-Bilder:** Höchstens 10 MB, genau eine Datei je Anfrage. Die Anwendung prüft das Dateiformat und kodiert jedes Bild neu. Ausgeliefert wird nie das Original, sondern verkleinerte Fassungen. Das Original bleibt im Volume `uploads` und gehört ins [Backup](../backup/index.md).
-- **Dokumente am Material:** Nur PDF, höchstens 10 MB, geprüft am Inhalt der Datei. kramr liefert sie immer als Download aus und zeigt sie nie im Browser an. **Auf Schadsoftware prüft kramr nicht**; hochladen dürfen nur angemeldete Personen ab Sachbearbeitung. Öffentlich ist ein Dokument nur, wenn es als „Auch online“ gekennzeichnet und das Material online sichtbar ist.
-- **Logo der Organisation:** Nur Admins laden es hoch, als SVG (höchstens 256 KiB) oder PNG (höchstens 2 MB). Ein PNG wird neu kodiert und verkleinert. Ein SVG darf keine Skripte, keine Verweise nach außen und keine eingebetteten Bilder enthalten; eine Verletzung lehnt kramr ab. Ausgeliefert wird das Logo immer als Bild in einer abgeschotteten Umgebung, nie als Teil der Seite.
+- **Material-Bilder:** Höchstens 10 MB, genau eine Datei je Anfrage.
+  Die Anwendung prüft das Dateiformat und kodiert jedes Bild neu.
+  Ausgeliefert wird nie das Original, sondern verkleinerte Fassungen.
+  Das Original bleibt im Volume `uploads` und gehört ins [Backup](../backup/index.md).
+- **Dokumente am Material:** Nur PDF, höchstens 10 MB, geprüft am Inhalt der Datei.
+  kramr liefert die Datei immer als Download aus (`Content-Disposition: attachment`), nie zur Anzeige im PDF-Programm des Browsers.
+  Angezeigt wird sie nur in kramrs eigener PDF-Anzeige, die das Dokument selbst zeichnet.
+  **Auf Schadsoftware prüft kramr nicht**; hochladen dürfen nur angemeldete Personen ab Sachbearbeitung.
+  Öffentlich ist ein Dokument nur, wenn es als „Auch online“ gekennzeichnet und das Material online sichtbar ist.
+- **Logo der Organisation:** Nur Admins laden es hoch, als SVG (höchstens 256 KiB) oder PNG (höchstens 2 MB).
+  Ein PNG wird neu kodiert und verkleinert.
+  Ein SVG darf keine Skripte, keine Verweise nach außen und keine eingebetteten Bilder enthalten; eine Verletzung lehnt kramr ab.
+  Ausgeliefert wird das Logo immer als Bild in einer abgeschotteten Umgebung, nie als Teil der Seite.
 - **Proxy:** Das Body-Limit des Proxys muss mindestens 11 MB zulassen, sonst scheitern Uploads von Bildern und Dokumenten schon dort.
 
 ## Webhooks und ausgehende Verbindungen
@@ -120,7 +157,7 @@ So lässt sich nachvollziehen, wann die Webhook-Adresse umgestellt wurde.
 `KRAMR_NOTIFICATION_WEBHOOK_ALLOWED_HOSTS` ist die bewusste Ausnahme für ein legitimes internes Ziel, zum Beispiel einen Chat-Server im selben Docker-Netz.
 Trage dort nur Hosts ein, die du wirklich meinst.
 
-Die Versionsprüfung auf der Einstellungsseite *Version und Updates* fragt die Image-Registry (`ghcr.io`) nach den Tags des Images.
+Die Versionsprüfung auf der Einstellungsseite „Version und Updates“ fragt die Image-Registry (`ghcr.io`) nach den Tags des Images.
 Du kannst sie abschalten, siehe [Einstellungen](../configuration/einstellungen.md).
 Die [anonyme Nutzungsstatistik](../datenschutz/index.md#anonyme-nutzungsstatistik) ruft die Annahmestelle auf, aber nur, wenn sie eingeschaltet ist.
 
@@ -136,16 +173,18 @@ Anonymisiert wird nie automatisch, nur auf Vorschlag durch die Sachbearbeitung.
 Die festen Aufbewahrungsfristen und der Ablauf eines Begehrens stehen unter [Datenschutzbegehren](../datenschutz/index.md).
 Datensicherungen enthalten Daten bis zu ihrer eigenen Löschung weiter; wäge das gegen die Aufbewahrungsdauer deiner Backups ab.
 
-## Geheimnisse und Container
+## Secrets und Container
 
 - Zugangsdaten (Datenbank, OIDC-Secret, Mail, Schlüssel für Anfrage-Links) stehen nur in der Umgebung, nie in der Datenbank und nie im Image.
-- Das Image läuft als Nicht-Root-Benutzer und enthält nur das Nötige. Es enthält weder Shell noch Compiler.
-- Veröffentlichte Images werden vor der Freigabe auf bekannte Schwachstellen geprüft. Aktualisiere regelmäßig, siehe [Updates und Migrationen](../upgrades/index.md).
+- Das Image läuft als Nicht-Root-Benutzer und enthält nur das Nötige.
+  Es enthält weder Shell noch Compiler.
+- Veröffentlichte Images werden vor der Freigabe auf bekannte Schwachstellen geprüft.
+  Aktualisiere regelmäßig, siehe [Updates und Migrationen](../upgrades/index.md).
 - Setze keine Variable mit Zugangsdaten in einer Datei, die in ein Repository gelangt.
 
 ## Sicherheitshinweise in der Anwendung
 
-Welche deiner Einstellungen den Schutz absenken, zeigt kramr Admins auf der Einstellungsseite *Version und Updates* im Abschnitt „Sicherheitshinweise“.
+Welche deiner Einstellungen den Schutz absenken, zeigt kramr Admins auf der Einstellungsseite „Version und Updates“ im Abschnitt „Sicherheitshinweise“.
 Beim Start schreibt es für dieselbe Liste je Punkt eine Warnung ins Log.
 Ändern lässt sich dort nichts: Die Werte sind Umgebungsvariablen.
 
@@ -163,5 +202,5 @@ Beim Start schreibt es für dieselbe Liste je Punkt eine Warnung ins Log.
 - [ ] Nur Material, das jeder sehen darf, ist online sichtbar.
 - [ ] Erster Administrator festgelegt und `KRAMR_AUTH_BOOTSTRAP_ADMIN_SUBJECT` wieder entfernt.
 - [ ] Admin-Rolle sparsam vergeben.
-- [ ] Backup mit Datenbank und Bildern läuft, Wiederherstellung geprobt.
+- [ ] Backup mit Datenbank und Bildern läuft, Restore geprobt.
 - [ ] Aktuelle Version im Einsatz.

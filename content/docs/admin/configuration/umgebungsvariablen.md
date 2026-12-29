@@ -7,24 +7,29 @@ order: 21
 
 # Umgebungsvariablen
 
-Die [Produktivvorlage](https://kramr.de/downloads/production.env.example) enthält die
-Variablen, die du für den Betrieb setzt. Diese Seite führt alle auf. Echte Werte gehören nur in die `.env` auf dem Server. Ungültige
-Werte führen zu einem Startabbruch mit einer klaren Meldung.
+Die [Produktivvorlage](https://kramr.de/downloads/production.env.example) enthält die Variablen, die du für den Betrieb setzt.
+Diese Seite führt alle auf.
+Echte Werte gehören nur in die `.env` auf dem Server.
+Ungültige Werte führen zu einem Startabbruch mit einer klaren Meldung.
 
-## Geheimnisse als Docker-Secrets
+## Secrets als Dateien
 
-Statt eines Werts in der `.env` kannst du ein Geheimnis als Datei übergeben, etwa als [Docker-Secret](https://docs.docker.com/compose/how-tos/use-secrets/).
+Statt eines Werts in der `.env` kannst du ein Secret als Datei übergeben, etwa als [Docker-Secret](https://docs.docker.com/compose/how-tos/use-secrets/).
 Dafür setzt du die Variable mit dem Zusatz `_FILE` auf den Pfad der Datei, zum Beispiel `KRAMR_OIDC_CLIENT_SECRET_FILE=/run/secrets/oidc_client_secret`.
 Der Inhalt der Datei ist dann der Wert, ein abschließender Zeilenumbruch entfällt.
 
-Das gilt für diese Variablen:
-`KRAMR_DB_URL`, `KRAMR_OIDC_CLIENT_SECRET`, `KRAMR_NOTIFICATION_SMTP_PASSWORD`, `KRAMR_SECRETS_KEY`, `KRAMR_REQUEST_LINK_KEY`, `KRAMR_AMOSWEB_APP_TOKEN` und `KRAMR_AMOSWEB_APP_KEY`.
+Das gilt für diese Variablen: `KRAMR_DB_URL`, `KRAMR_OIDC_CLIENT_SECRET`, `KRAMR_NOTIFICATION_SMTP_PASSWORD`, `KRAMR_SECRETS_KEY`, `KRAMR_REQUEST_LINK_KEY`, `KRAMR_AMOSWEB_APP_TOKEN` und `KRAMR_AMOSWEB_APP_KEY`.
 
-- Setze je Geheimnis nur eines von beiden. Sind Variable und Datei gesetzt, bricht der Start mit einer Meldung ab.
-- Eine fehlende, nicht lesbare oder leere Datei bricht den Start ebenfalls ab. Die Meldung nennt die Variable und den Pfad, nie den Inhalt.
-- Die Datei wird einmal beim Start gelesen. Nach einem Wechsel des Geheimnisses startest du den Container neu.
-- `KRAMR_DB_URL_FILE` enthält die fertige Verbindungs-URL. Anders als bei Compose baust du sie selbst aus Benutzer, Passwort und Datenbankname.
-- Compose reicht `_FILE`-Variablen nur durch, wenn sie im `environment`-Block des Dienstes stehen. Ein Beispiel in einer eigenen Override-Datei:
+- Setze je Secret nur eines von beiden.
+  Sind Variable und Datei gesetzt, bricht der Start mit einer Meldung ab.
+- Eine fehlende, nicht lesbare oder leere Datei bricht den Start ebenfalls ab.
+  Die Meldung nennt die Variable und den Pfad, nie den Inhalt.
+- Die Datei wird einmal beim Start gelesen.
+  Nach einem Wechsel des Secrets startest du den Container neu.
+- `KRAMR_DB_URL_FILE` enthält die fertige Verbindungs-URL.
+  Anders als bei Compose baust du sie selbst aus Benutzer, Passwort und Datenbankname.
+- Compose reicht `_FILE`-Variablen nur durch, wenn sie im `environment`-Block des Dienstes stehen.
+  Ein Beispiel in einer eigenen Override-Datei:
 
 ```yaml
 services:
@@ -138,12 +143,12 @@ Ohne `KRAMR_SERVER_TRUST_PROXY=true` teilen sich alle Besucher die Adresse des P
 
 Einrichtung und Fehlersuche stehen unter [Benachrichtigungen](benachrichtigungen.md).
 
-## Weitere Geheimnisse
+## Weitere Secrets
 
 | Variable | Pflicht | Standard | Bedeutung |
 | --- | --- | --- | --- |
 | `KRAMR_REQUEST_LINK_KEY` | nein | - | 32 Zufallsbytes, Base64 (`openssl rand -base64 32`). Mit diesem Schlüssel legt die Anwendung ausgestellte Anfrage-Links verschlüsselt ab, damit die Kontakt-Detailansicht sie erneut kopieren kann. Ohne Schlüssel startet die Anwendung wie bisher, Links sind nur einmalig sichtbar und „Link kopieren“ erscheint nicht. Ein Wert, der keine 32 Bytes ergibt, bricht den Start ab. Bei einem Wechsel lassen sich bereits abgelegte Links nicht mehr kopieren; ausgegebene Links bleiben gültig. |
-| `KRAMR_SECRETS_KEY` | nein | - | 32 Zufallsbytes, Base64 (`openssl rand -base64 32`). Mit diesem Schlüssel legt die Anwendung Geheimnisse, die sie später wieder lesen muss, verschlüsselt in der Datenbank ab; heute den Mandantenschlüssel der amosWEB-Verbindung. Ohne Schlüssel startet die Anwendung, das amosWEB-Modul lässt sich aber nicht einschalten. Ein Wert, der keine 32 Bytes ergibt, bricht den Start ab. Den Schlüssel zusammen mit der Umgebung sichern, bevor das Modul eingeschaltet wird; bei einem Wechsel oder Verlust lässt sich die Verbindung nur in kramr trennen und muss neu hergestellt werden. |
+| `KRAMR_SECRETS_KEY` | nein | - | 32 Zufallsbytes, Base64 (`openssl rand -base64 32`). Mit diesem Schlüssel legt die Anwendung Secrets, die sie später wieder lesen muss, verschlüsselt in der Datenbank ab; heute den Mandantenschlüssel der amosWEB-Verbindung. Ohne Schlüssel startet die Anwendung, das amosWEB-Modul lässt sich aber nicht einschalten. Ein Wert, der keine 32 Bytes ergibt, bricht den Start ab. Den Schlüssel zusammen mit der Umgebung sichern, bevor das Modul eingeschaltet wird; bei einem Wechsel oder Verlust lässt sich die Verbindung nur in kramr trennen und muss neu hergestellt werden. |
 | `KRAMR_AMOSWEB_APP_TOKEN` | nein | - | Das App-Token, das amosWEB für kramr ausstellt. Zusammen mit `KRAMR_AMOSWEB_APP_KEY` und `KRAMR_SECRETS_KEY` Voraussetzung dafür, das amosWEB-Modul einzuschalten. Wird nur eines der beiden amosWEB-Geheimnisse gesetzt, bricht der Start ab. |
 | `KRAMR_AMOSWEB_APP_KEY` | nein | - | Ein selbst gewählter Schlüssel von mindestens 32 Zeichen (`openssl rand -base64 32`), mit dem sich amosWEB gegenüber kramr ausweist (Prüfaufruf beim Verbinden) und den kramr beim Trennen mitschickt. Muss zum Eintrag der App in amosWEB passen. |
 | `KRAMR_AMOSWEB_ALLOWED_HOSTS` | nein | `*.amosweb.de` | Kommagetrennte Hosts, an die kramr App-Token, `KRAMR_AMOSWEB_APP_KEY` und Mandantenschlüssel senden darf; ein genauer Hostname oder `*.<Domain>` für jede Subdomain dieser Domain (nicht die Domain selbst). Eine Adresse der amosWEB-Instanz außerhalb der Liste wird nicht gespeichert, und kein Aufruf geht an sie hinaus. Die Liste engt nur ein; offensichtlich interne Ziele lehnt kramr auch dann ab, wenn sie hier stehen. Wer amosWEB selbst betreibt, trägt dessen Host ein, zum Beispiel `amos.example.org`. `*` allein, ein `*` an anderer Stelle als am Anfang und `*.de` brechen den Start ab. |
@@ -154,20 +159,22 @@ Einrichtung und Fehlersuche stehen unter [Benachrichtigungen](benachrichtigungen
 | --- | --- | --- | --- |
 | `KRAMR_DEFAULT_REMINDER_LEAD_TIME_DAYS` | nein | `2` | Startwert der Einstellung `reminder.lead_time_days`. Vorlauf der Abhol-Erinnerung in Tagen. Ganze Zahl ab `0`. |
 | `KRAMR_DEFAULT_CONTACT_INACTIVITY_PERIOD_DAYS` | nein | `1095` | Startwert der Einstellung `contacts.inactivity_period_days`. Nach so vielen Tagen ohne Buchung wird ein Kontakt zum Anonymisieren vorgeschlagen. Ganze Zahl ab `0`. |
-| `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | nein | `true` | Startwert der Einstellung `update_check.enabled`. Ob die Einstellungsseite *Version und Updates* bei der Image-Registry nach einer neueren Version fragen darf. `false` für Server ohne ausgehende Verbindung. |
+| `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | nein | `true` | Startwert der Einstellung `update_check.enabled`. Ob die Einstellungsseite „Version und Updates“ bei der Image-Registry nach einer neueren Version fragen darf. `false` für Server ohne ausgehende Verbindung. |
 | `KRAMR_DEFAULT_TELEMETRY_ENABLED` | nein | `false` | Startwert der Einstellung `telemetry.enabled`. Ob die anonyme Nutzungsstatistik von Anfang an gesendet wird. Bei `KRAMR_ENVIRONMENT` `demo` oder `development` immer aus. |
 | `KRAMR_DEFAULT_ADDRESS_FORM` | nein | `informal` | Startwert der Einstellung `ui.address_form`. Ob die deutschen Texte „Du“ (`informal`) oder „Sie“ (`formal`) sagen, in E-Mails, Einbettung und Anfrageseiten. |
 
-Diese Variablen gelten nur, solange die Einstellung in der Oberfläche noch nicht gespeichert wurde. Die Einstellungen stehen unter [Einstellungen](einstellungen.md).
+Diese Variablen gelten nur, solange die Einstellung in der Oberfläche noch nicht gespeichert wurde.
+Die Einstellungen stehen unter [Einstellungen](einstellungen.md).
 
 ## Backup-Skript
 
 | Variable | Pflicht | Standard | Bedeutung |
 | --- | --- | --- | --- |
-| `KRAMR_BACKUP_DIR` | nein | `backups` im Projektverzeichnis | Verzeichnis, in das das Skript die Sicherungen schreibt. |
-| `KRAMR_BACKUP_RETENTION_DAYS` | nein | `14` | Lokale Sicherungen, die älter sind, löscht das Skript. |
-| `KRAMR_BACKUP_SYNC_CMD` | nein | - | Befehl, der die Sicherungen nach dem Anlegen an einen zweiten Ort kopiert, zum Beispiel mit `rclone`. |
+| `KRAMR_BACKUP_DIR` | nein | `backups` im Projektverzeichnis | Verzeichnis, in das das Skript die Backups schreibt. |
+| `KRAMR_BACKUP_RETENTION_DAYS` | nein | `14` | Lokale Backups, die älter sind, löscht das Skript. |
+| `KRAMR_BACKUP_SYNC_CMD` | nein | - | Befehl, der die Backups nach dem Anlegen an einen zweiten Ort kopiert, zum Beispiel mit `rclone`. |
 
-Diese Variablen liest nur das Skript `ops/backup.sh`, nicht die Anwendung. Siehe [Backup](../backup/index.md).
+Diese Variablen liest nur das Skript `ops/backup.sh`, nicht die Anwendung.
+Siehe [Backup](../backup/index.md).
 
 <!-- env-registry:end -->

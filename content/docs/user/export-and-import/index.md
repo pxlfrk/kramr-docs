@@ -49,7 +49,7 @@ Den **Bestand** exportierst du direkt in der Oberfläche, mit jeder Rolle:
 2. Dein Browser lädt die Datei `kramr-bestand.csv` herunter.
 
 Die Datei enthält alle Materialien, auch archivierte, eine Zeile je Material.
-Sie ist in UTF-8 gespeichert (einer Schreibweise, die Umlaute richtig erhält) und mit Komma getrennt, damit sie dieselbe Form wie die Import-Vorlage hat.
+Sie ist UTF-8-kodiert (eine Zeichenkodierung, die Umlaute richtig erhält) und mit Komma getrennt, damit sie dieselbe Form wie die Import-Vorlage hat.
 Beginnt ein Text mit „=“, „+“, „-“ oder „@“ – auch erst nach einem Semikolon, etwa in der Liste der Positionen einer Buchung –, setzt der Export ein Hochkomma („'“) davor.
 So liest die Tabellenkalkulation ihn als Text und führt keine Formel aus.
 Excel und LibreOffice öffnen sie; ein deutsches Excel zeigt sie bei einem Doppelklick eventuell in einer einzigen Spalte, dann hilft „Daten → Aus Text/CSV“.

@@ -20,7 +20,7 @@ Die Art legst du beim Anlegen fest.
 ## Das Materialdetail
 
 Ein Klick auf den Namen eines Materials öffnet sein Detail mit den Karten Kernfelder, Ansprechperson, Bilder, Dokumente und Links, Verfügbarkeit und Preis, Bestandsart und Parameter.
-Ein Klick auf die Überschrift einer Karte klappt sie zu oder wieder auf, über den Karten stehen **Alle aufklappen** und **Alle zuklappen**.
+Ein Klick auf die Überschrift einer Karte klappt sie zu oder wieder auf, über den Karten stehen „Alle aufklappen“ und „Alle zuklappen“.
 Zugeklappt nennt eine Karte in ihrer Kopfzeile das Wichtigste, etwa die Preise je Tarif oder ob die Ansprechperson geerbt oder am Material gesetzt ist.
 
 Die Kernfelder stehen immer offen.
@@ -33,7 +33,7 @@ Hast du in einer zugeklappten Karte etwas geändert und noch nicht gespeichert, 
 Material wird nach Kategorien geordnet, mit eigenen Eigenschaften (Parametern) beschrieben und mit Fotos versehen.
 Kategorien, Standorte und Parameter pflegst du unter „Verwaltung“ in der Gruppe „Stammdaten“.
 
-In der Bestandsübersicht blendest du über **Ansicht** Parameter als zusätzliche Spalten ein.
+In der Bestandsübersicht blendest du über „Ansicht“ Parameter als zusätzliche Spalten ein.
 Angeboten werden die Parameter, die beim Parameter mit dem Schalter „Spalte im Bestand“ (Gruppe „Sichtbarkeit“) gekennzeichnet sind, und von ihnen die der gewählten Kategorie, ohne Kategorie alle.
 Ist kein Parameter gekennzeichnet, fehlt dieser Abschnitt im Menü.
 Welche Spalte du siehst, schaltest du selbst ein.
@@ -41,33 +41,35 @@ Welche Spalte du siehst, schaltest du selbst ein.
 ### Bildnachweis
 
 Nutzt du ein fremdes Foto, etwa aus einer freien Bilddatenbank oder vom Hersteller, nennst du Urheber, Quelle und Lizenz am Bild.
-Öffne dazu im Materialdetail an der Kachel des Bilds **Bildnachweis** und fülle aus, was die Lizenz verlangt; jedes Feld ist optional.
+Öffne dazu im Materialdetail an der Kachel des Bilds „Bildnachweis“ und fülle aus, was die Lizenz verlangt; jedes Feld ist optional.
 Die Quelle muss mit `https://` beginnen, die Lizenz ist Freitext, etwa „CC BY 4.0“ oder „© alle Rechte vorbehalten“.
 „Speichern“ wirkt sofort, und wer alle Felder leert, entfernt den Nachweis wieder.
 
-Der Nachweis steht unter dem Bild, wenn du es mit **Ansehen** öffnest, und im öffentlichen Materialdetail auf der Website, nicht in Listen.
-Die Quelle öffnet sich über den Verweis **Quelle** in einem neuen Tab.
+Der Nachweis steht unter dem Bild, wenn du es mit „Ansehen“ öffnest, und im öffentlichen Materialdetail auf der Website, nicht in Listen.
+Die Quelle öffnet sich über den Verweis „Quelle“ in einem neuen Tab.
 Jede Änderung steht in der Historie des Materials.
 Aus den Metadaten der Datei liest kramr den Nachweis nicht; die ausgelieferten Bilder enthalten keine Metadaten.
 
 ## Dokumente und Links
 
 Bedienungsanleitungen, Prüfprotokolle oder die Seite des Herstellers hängst du direkt an das Material.
-Die Karte **Dokumente und Links** steht im Materialdetail unter den Bildern; solange sie leer ist, klappst du sie zuerst auf.
+Die Karte „Dokumente und Links“ steht im Materialdetail unter den Bildern; solange sie leer ist, klappst du sie zuerst auf.
 
-1. Wähle **Dokument hochladen** für ein PDF (höchstens 10 MB) oder **Link hinzufügen** für eine Adresse, die mit `https://` beginnt.
-2. Gib einen Anzeigenamen an. Bei einem Dokument gilt ohne Angabe der Dateiname.
-3. Schalte **Auch online anzeigen** ein, wenn der Eintrag auch auf der Website im öffentlichen Materialdetail stehen soll. Ohne den Schalter sehen ihn nur angemeldete Personen.
+1. Wähle „Dokument hochladen“ für ein PDF (höchstens 10 MB) oder „Link hinzufügen“ für eine Adresse, die mit `https://` beginnt.
+2. Gib einen Anzeigenamen an.
+   Bei einem Dokument gilt ohne Angabe der Dateiname.
+3. Schalte „Auch online anzeigen“ ein, wenn der Eintrag auch auf der Website im öffentlichen Materialdetail stehen soll.
+   Ohne den Schalter sehen ihn nur angemeldete Personen.
 
 Ein Material trägt höchstens 20 Dokumente und Links zusammen.
 Ein Eintrag erscheint nur dann auf der Website, wenn auch das Material online sichtbar ist.
-Ein Tipp auf ein Dokument öffnet es in kramr: Du blätterst, zoomst, suchst im Text, springst über die Seitenvorschau und druckst es.
-**Herunterladen** oben in der Anzeige speichert die Datei.
+Ein Klick auf ein Dokument (am Handy: Tippen) öffnet es in kramr: Du blätterst, zoomst, suchst im Text, springst über die Seitenvorschau und druckst es.
+„Herunterladen“ oben in der Anzeige speichert die Datei.
 Links im Dokument öffnen sich in einem neuen Tab, und nur Adressen mit `https://` und E-Mail-Adressen sind klickbar.
 Auf der Website öffnet sich ein Dokument in derselben Anzeige in einem neuen Tab.
 
 Hochladen, ändern und entfernen kann die Sachbearbeitung; mit Lesezugriff siehst du die Liste, öffnest die Dokumente und lädst sie herunter.
-**Entfernen** löscht einen Eintrag endgültig, deshalb fragt kramr nach.
+„Entfernen“ löscht einen Eintrag endgültig, deshalb fragt kramr nach.
 Eine neue Fassung eines Dokuments lädst du als neuen Eintrag hoch und entfernst die alte.
 Jede Änderung steht in der Historie des Materials.
 Bei einem Set stehen nur die Einträge des Sets selbst; die der Bestandteile findest du dort.
@@ -103,11 +105,11 @@ Die Auswahl gilt für die angezeigte Seite, höchstens 100 Materialien.
 
 ## Tabelle und Raster
 
-Neben **Ansicht** schaltest du die Bestandsübersicht von der Tabelle auf ein Raster aus Karten mit Titelbild um.
+Neben „Ansicht“ schaltest du die Bestandsübersicht von der Tabelle auf ein Raster aus Karten mit Titelbild um.
 Das Raster zeigt dieselben Treffer und behält Suche und Filter.
-Eine Karte nennt Kategorie, Standort, Bestand und die Preise je Tarif, dessen Preisspalte du unter **Ansicht** gewählt hast.
+Eine Karte nennt Kategorie, Standort, Bestand und die Preise je Tarif, dessen Preisspalte du unter „Ansicht“ gewählt hast.
 Ist ein Zeitraum gewählt, nennt sie auch, wie viele frei sind.
-Im Raster wählst du im Menü **Ansicht** die Sortierung und die Kartengröße.
+Im Raster wählst du im Menü „Ansicht“ die Sortierung und die Kartengröße.
 Ankreuzen, Aufklappen und die Parameter-Spalten gibt es nur in der Tabelle.
 
 ## Weiterführend

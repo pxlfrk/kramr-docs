@@ -207,3 +207,22 @@ img.k-doc-img-dark {
     display: block;
   }
 }
+
+/*
+ * The theme gives tables and inline code no room of their own. The settings
+ * and environment tables are wider than the text column and ran under the page
+ * outline; variable names have no break points and widened the page on phones.
+ */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+/* Inside a scrolling table a column keeps a readable width instead of a letter or two. */
+.prose th,
+.prose td {
+  min-width: 8rem;
+}

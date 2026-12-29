@@ -45,7 +45,7 @@ Anfragen, die für eine frühere Person gesendet wurden, bleiben unverändert, w
 
 ## Speicherbegrenzung
 
-Kontakte ohne neue Buchung seit einer einstellbaren Frist listet *Kontakte → Inaktive Kontakte* als Vorschlag.
+Kontakte ohne neue Buchung seit einer einstellbaren Frist listet *Kontakte › Inaktive Kontakte* als Vorschlag.
 Die Frist beträgt standardmäßig drei Jahre und ist in Tagen einstellbar, siehe [Einstellungen](../configuration/einstellungen.md).
 Anonymisiert wird nie automatisch, sondern nur durch die Sachbearbeitung.
 Gehe die Liste regelmäßig durch, zum Beispiel einmal im Jahr.
@@ -71,7 +71,7 @@ Ist `KRAMR_REPORT_INTAKE_URL` gesetzt, können angemeldete Personen ab der Rolle
 Ohne die Variable gibt es weder den Menüpunkt noch den Versand.
 Bei `KRAMR_ENVIRONMENT=demo` oder `development` bleibt die Funktion aus.
 
-Gesendet werden nur die Art der Meldung, der Freitext, die Version von kramr, das Muster der Seite ohne Kennungen, Browser und Betriebssystem in Kurzform, der Zeitpunkt und bei einem Fehler die Kennung der Anfrage.
+Gesendet werden nur die Art der Meldung, der Freitext, die Version von kramr, das Muster der Seite ohne Kennungen, Browser und Betriebssystem in Kurzform, der Zeitpunkt und bei einem Fehler die Fehlerkennung (Request-ID).
 Das Formular zeigt jedes dieser Felder vor dem Absenden.
 Name, E-Mail-Adresse, Organisation und Adresse eurer Installation sind nicht dabei.
 Der Freitext kann trotzdem Angaben zu Personen enthalten, auch wenn das Formular darum bittet, keine hineinzuschreiben.
@@ -100,7 +100,8 @@ Ein täglicher Job (gegen 03:50 Uhr Europe/Berlin) räumt auf:
 
 - Abgelaufene offene Anfragen setzt er auf „Verfallen“.
 - Nicht übernommene Anfragen (abgelehnt, zurückgezogen, verfallen) **löscht** er **90 Tage** nach ihrem Abschluss vollständig.
-- Übernommene Anfragen **anonymisiert** er **30 Tage** nach der Übernahme. Die Angaben stehen dann im Kontakt und in der Buchung.
+- Übernommene Anfragen **anonymisiert** er **30 Tage** nach der Übernahme.
+  Die Angaben stehen dann im Kontakt und in der Buchung.
 
 Die Fristen sind fest.
 Der Link einer Anfrage gilt bis 30 Tage nach der Entscheidung, höchstens 180 Tage ab Erstellung.
@@ -120,7 +121,7 @@ Die Bemerkung zu einem Standort bleibt intern und steht nicht in der Packliste.
 
 kramr kann einmal täglich einen anonymen Bericht über Version und grobe Größe der Installation an die Annahmestelle von kramr.de senden.
 Selbst betrieben ist das **ab Werk aus**; bei Installationen, die über kramr.de gehostet werden, ist es ab Werk an.
-Ein Admin schaltet es unter *Verwaltung → System → Version und Updates* jederzeit ab und ein; dort steht auch der Bericht genau so, wie er gesendet wird, und wann er zuletzt ging.
+Ein Admin schaltet es unter *Verwaltung › System › Version und Updates* jederzeit ab und ein; dort steht auch der Bericht genau so, wie er gesendet wird, und wann er zuletzt ging.
 Bei `KRAMR_ENVIRONMENT` `demo` oder `development` wird nie gesendet.
 
 **Inhalt:**
@@ -150,7 +151,9 @@ Kommt der Startwert aus der Umgebungsvariable und hat kein Admin den Schalter be
 
 - Das Access- und das Error-Log des Reverse Proxys, siehe [Reverse Proxy](../installation/reverse-proxy.md), Anforderung 5.
 - Das Postfach der anfragenden Person.
-- Datensicherungen, die vor einer Löschung entstanden sind. Das gilt für jede Löschung. Wäge es gegen die Aufbewahrungsdauer deiner Sicherungen ab, siehe [Backup](../backup/index.md).
+- Datensicherungen, die vor einer Löschung entstanden sind.
+  Das gilt für jede Löschung.
+  Wäge es gegen die Aufbewahrungsdauer deiner Backups ab, siehe [Backup](../backup/index.md).
 
 Nenne in der Datenschutzerklärung deiner Organisation die Anfrage über die Website samt diesen Fristen.
 Die Seite „Anfrage stellen“ zeigt sie den Anfragenden bereits in Kurzform.

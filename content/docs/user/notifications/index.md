@@ -23,11 +23,11 @@ Die Zahl daran sind deine ungelesenen Benachrichtigungen.
   Es gibt kein sofortiges Anzeigen und keine Mitteilungen des Browsers.
 
 Wer eine Benachrichtigung erhält, folgt aus der Rolle und der Zuständigkeit für die Buchung.
-Die Administration kann zusätzlich einstellen, dass die Person, die eine Buchung angelegt hat, oder alle Administratoren benachrichtigt werden.
+Die Administration kann zusätzlich einstellen, dass die Person, die eine Buchung angelegt hat, oder alle Admins benachrichtigt werden.
 
 ## Selbst einstellen, was du bekommst
 
-In deinem Profil schaltest du je Ereignis und getrennt für **Posteingang** und **E-Mail** ein oder aus, was du selbst erhältst.
+In deinem Profil schaltest du je Ereignis und getrennt für „Posteingang“ und „E-Mail“ ein oder aus, was du selbst erhältst.
 Vorgabe ist überall an.
 
 - Es lässt sich nur einstellen, was dir nach deiner Rolle und Zuständigkeit zusteht.
@@ -35,7 +35,7 @@ Vorgabe ist überall an.
   Adressen ohne Konto bleiben davon unberührt, ebenso der Webhook der Organisation (eine Meldung an ein anderes System, etwa einen Chat).
 - Bei „Überfällige Rückgabe“ und „Konflikt nach Schaden oder Verlust“ warnt dich ein Hinweis: Schaltest du sie aus, erfährst du davon nichts mehr.
 
-Erinnerungen und Prüfungen auf überfällige Rückgaben laufen einmal täglich am Morgen.
+Erinnerungen und die Prüfung auf überfällige Rückgaben laufen einmal täglich gegen 7 Uhr.
 
 ## Welche E-Mails Anfragende und Ausleihende bekommen
 
@@ -49,8 +49,8 @@ Jede geht sofort mit der Aktion in die Warteschlange, nur die Erinnerungen versc
 | Anfrage übernommen | Die Sachbearbeitung übernimmt eine eingereichte Anfrage |
 | Anfrage abgelehnt | Die Sachbearbeitung lehnt eine eingereichte Anfrage ab |
 | Buchung genehmigt (Leihschein) | Die Sachbearbeitung genehmigt eine Ausleihe in einem Tarif |
-| Buchung geändert (neuer Leihschein) | Die Sachbearbeitung wählt „Ausleihende informieren“ nach einer Änderung |
-| Zusatzkosten erfasst | Die Sachbearbeitung wählt „Ausleihende informieren“ nach einer Änderung |
+| Buchung geändert (neuer Leihschein) | Die Sachbearbeitung wählt „Ausleihende informieren“ nach einer Änderung an Zeitraum, Tarif, ausleihender Person, Positionen oder Beträgen |
+| Zusatzkosten erfasst | Die Sachbearbeitung wählt „Ausleihende informieren“, und seit der letzten Mitteilung haben sich nur Zusatzkosten geändert |
 | Buchung storniert | Die Sachbearbeitung storniert eine Ausleihe, für die ein Leihschein festgelegt wurde |
 | Erinnerung an die Abholung | Die eingestellte Zahl an Tagen vor der Abholung einer genehmigten Ausleihe |
 | Erinnerung an die Rückgabe | Die eingestellte Zahl an Tagen vor der Rückgabe |

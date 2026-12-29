@@ -13,7 +13,7 @@ Den Weg von der Ausleihe bis zur Rückgabe zeigt die [Anleitung](../tutorials/in
 ## Material auswählen
 
 Material kommt über „Material hinzufügen“ in eine Buchung.
-Der Knopf ist gesperrt, bis Abhol- und Rückgabetermin eingetragen sind, damit die Auswahl zeigt, was im Zeitraum frei ist.
+Die Schaltfläche ist gesperrt, bis Abhol- und Rückgabetermin eingetragen sind, damit die Auswahl zeigt, was im Zeitraum frei ist.
 
 - **Suchen und eingrenzen:** Der Dialog sucht in Name, Kategorie und Beschreibung.
   Du grenzt nach Kategorie und Standort ein, mit „Nur im Zeitraum Freie“ und mit „Nur Ausgewählte“, das auch zeigt, was die Buchung schon enthält.
@@ -60,8 +60,7 @@ Das geht beim Anlegen und beim Bearbeiten, solange die ausleihende Person noch �
 
 Wiederkehrende Ausleihen oder Sperren legst du aus einer bestehenden Buchung an: Im Buchungsdetail öffnet „Duplizieren“ das Formular vorbefüllt.
 
-- **Übernommen** werden Ausleihende, Tarif, Material mit Menge bzw.
-  Einheit und die zusätzlichen Empfänger, bei einer Sperre ihr Titel.
+- **Übernommen** werden Ausleihende, Tarif, Material mit Menge oder Einheit und die zusätzlichen Empfänger, bei einer Sperre ihr Titel.
 - **Neu einzutragen** sind Zeitraum und Bemerkung.
   Status, Betrag, Zahlung und alles zu Abholung und Rückgabe kommen nicht mit.
 - **Nicht mehr buchbar** ist etwa archiviertes Material oder ein anonymisierter Kontakt; so etwas fehlt im Entwurf, und ein Hinweis über dem Formular nennt es.

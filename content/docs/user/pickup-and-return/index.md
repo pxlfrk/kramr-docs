@@ -45,24 +45,24 @@ Bei jeder Rückgabe hältst du fest, in welchem Zustand das Material zurückkomm
 
 Nimmst du „Zurückgegeben“ zurück, entfernt kramr die erfassten Rückgaben und gibt dem Bestand zurück, was sie abgezogen haben.
 
-Wurde Material beschädigt oder ist es verloren, kannst du die Kosten gleich vormerken: Im Reiter *Erfasst* gibt es bei dem Vorgang den Knopf **Zusatzkosten vormerken**.
+Wurde Material beschädigt oder ist es verloren, kannst du die Kosten gleich vormerken: Im Reiter „Erfasst“ gibt es bei dem Vorgang die Schaltfläche „Zusatzkosten vormerken“.
 Was dabei gilt, steht unter [Zusatzkosten](../pricing/index.md#zusatzkosten-bei-schaden-verunreinigung-und-verlust).
 
 ## Eine erfasste Rückgabe korrigieren
 
 Die Rückgabe-Ansicht hat zwei Reiter, also zwei Ansichten zum Umschalten.
-Unter **Offen** gibst du die Rückgabe ein, unter **Erfasst** siehst du alle bisher erfassten Rückgaben je Position, auch von vollständig zurückgegebenen Positionen.
-Bei einer zurückgegebenen Buchung führt **Rückgabe ansehen** in der Aktionsbox direkt auf **Erfasst**.
+Unter „Offen“ gibst du die Rückgabe ein, unter „Erfasst“ siehst du alle bisher erfassten Rückgaben je Position, auch von vollständig zurückgegebenen Positionen.
+Bei einer zurückgegebenen Buchung führt „Rückgabe ansehen“ in der Aktionsbox direkt auf „Erfasst“.
 
 Hast du eine Rückgabe falsch erfasst, korrigierst du genau diese eine:
 
-1. Öffne **Erfasst** und wähle bei der Rückgabe **Korrigieren**.
+1. Öffne „Erfasst“ und wähle bei der Rückgabe „Korrigieren“.
 2. kramr fragt nach und nennt die Rückgabe und was die Korrektur für den Bestand bedeutet, etwa „Bestand +2“ oder „Einheit wird reaktiviert“.
    Ist die Buchung schon zurückgegeben, steht dort auch, dass sie danach wieder Abgeholt ist.
 3. Haben andere Buchungen das Material inzwischen abgeholt, warnt kramr und nennt sie.
    Du kannst trotzdem korrigieren.
-4. Nach dem Bestätigen ist die Rückgabe entfernt, und ihre Werte stehen unter **Offen** als Eingabe.
-   Ändere sie und buche sie mit **Erfasste Rückgaben buchen** neu.
+4. Nach dem Bestätigen ist die Rückgabe entfernt, und ihre Werte stehen unter „Offen“ als Eingabe.
+   Ändere sie und buche sie mit „Erfasste Rückgaben buchen“ neu.
 
 Ist die Bezeichnung einer verlorenen oder beschädigten Einheit inzwischen an eine andere Einheit vergeben, bleibt die Einheit archiviert, und kramr weist darauf hin.
 Eine archivierte Buchung lässt sich nicht korrigieren.
@@ -70,7 +70,7 @@ Eine archivierte Buchung lässt sich nicht korrigieren.
 ## Die Packliste drucken
 
 Für eine Buchung oder Sperre im Status Genehmigt oder Abgeholt erzeugt kramr ein Arbeitsblatt zum Drucken.
-Öffne die Buchung und wähle in der Aktionsbox **Packliste**; das PDF öffnet sich in einem neuen Tab, und du druckst es von dort.
+Öffne die Buchung und wähle in der Aktionsbox „Packliste“; das PDF öffnet sich in einem neuen Tab, und du druckst es von dort.
 Das können alle, die die Buchung sehen dürfen, auch mit der Rolle „Nur-Lesen“.
 Für einen Entwurf, eine zurückgegebene und eine stornierte Buchung gibt es keine Packliste.
 
@@ -85,7 +85,7 @@ Das Blatt ist für den Schwarz-Weiß-Druck gemacht und enthält:
   - die Adresse steht unter dem Namen, wenn ein Admin eine eingetragen hat;
   - ein Unterstandort ohne eigene Adresse zeigt die des übergeordneten;
   - die Bestandteile eines Pflicht-Sets stehen eingerückt unter dem Set;
-- zwei Kästchen je Position für die Ausgabe: **Gepackt**, wenn das Material bereitliegt, und **Mitgenommen**, wenn es übergeben wurde;
+- zwei Kästchen je Position für die Ausgabe: „Gepackt“, wenn das Material bereitliegt, und „Mitgenommen“, wenn es übergeben wurde;
 - drei schmale Spalten für die Rückgabe (in Ordnung, beschädigt, verloren) und eine Notiz; setze ein Kreuz, bei Teilmengen trägst du die Anzahl in die Notiz ein;
 - auf der letzten Seite einer Ausleihe die Felder für die Bestätigung von Ausgabe und Rückgabe mit Name, Datum und Unterschrift.
 

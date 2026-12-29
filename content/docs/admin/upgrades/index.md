@@ -63,15 +63,15 @@ Das Image selbst trägt weiterhin seine Tags `X.Y.Z`, `X.Y` und `latest`.
 
 ## Migrationen
 
-Datenbankänderungen sind nummerierte SQL-Dateien. Sie laufen beim Start
-automatisch, **bevor** die Anwendung Anfragen annimmt. Es gelten feste Regeln:
+Datenbankänderungen sind nummerierte SQL-Dateien.
+Sie laufen beim Start automatisch, **bevor** die Anwendung Anfragen annimmt.
+Es gelten feste Regeln:
 
 - Sie laufen **nur vorwärts**; ein automatisches Zurückmigrieren gibt es nicht.
 - Sie laufen **genau einmal**: Starten mehrere Instanzen, wartet die zweite.
-- Jede Migration läuft in einer Transaktion; ein Fehler hinterlässt keinen
-  halben Stand.
-- Eine **angewandte Migration ist unveränderlich**. Wurde sie nachträglich
-  geändert, verweigert der Start mit einer eindeutigen Meldung.
+- Jede Migration läuft in einer Transaktion; ein Fehler hinterlässt keinen halben Stand.
+- Eine **angewandte Migration ist unveränderlich**.
+  Wurde sie nachträglich geändert, verweigert der Start mit einer eindeutigen Meldung.
 
 ### Parameter-Spalten im Bestand
 
@@ -80,8 +80,7 @@ Nach dem Update fehlen deshalb im Menü **Ansicht** alle Parameter-Spalten, bis 
 Das ist gewollt und kein Fehler.
 
 Schemaänderungen laufen in zwei Releases (erst ergänzen, später entfernen).
-So läuft die vorherige Version noch gegen das neue Schema, was den Rückweg
-einfach hält.
+So läuft die vorherige Version noch gegen das neue Schema, was den Rückweg einfach hält.
 
 ## Wenn eine Migration an vorhandenen Daten scheitert
 
@@ -89,10 +88,13 @@ Die meisten Migrationen legen nur Neues an.
 Stellt eine Migration eine Bedingung an eine bereits gefüllte Tabelle, etwa einen eindeutigen Namen, und verletzen vorhandene Zeilen sie, bricht die Migration ab und der Container startet nicht.
 Das ist Absicht: Welche von zwei Zeilen bleibt, ist eine fachliche Entscheidung, die eine Migration nicht still treffen darf.
 
-1. Lies die Meldung in `docker compose logs app`. Sie nennt die verletzte Bedingung.
+1. Lies die Meldung in `docker compose logs app`.
+   Sie nennt die verletzte Bedingung.
 2. Finde die betroffenen Zeilen mit einer Abfrage, die dieselbe Vergleichsregel nutzt wie die Bedingung.
-3. Entscheide, welche Zeile bleibt, und führe die Zeilen zusammen. Hängen andere Tabellen an der aufzugebenden Zeile, hänge sie zuerst um, sonst verweigert der Fremdschlüssel das Löschen.
-4. Starte den Container neu. Die Migration läuft erneut.
+3. Entscheide, welche Zeile bleibt, und führe die Zeilen zusammen.
+   Hängen andere Tabellen an der aufzugebenden Zeile, hänge sie zuerst um, sonst verweigert der Fremdschlüssel das Löschen.
+4. Starte den Container neu.
+   Die Migration läuft erneut.
 
 Zwei Beispiele aus älteren Versionen:
 
@@ -110,8 +112,7 @@ Ziehe vorher ein Backup.
 
 Siehe [Rollback](../runbooks/rollback.md).
 
-Eine Ausnahme von der Zwei-Release-Regel bilden die **Tarife** (ab Migration `0090`):
-Sie entfernen die früheren Preis- und Verleihbarkeitsfelder des Materials im selben Release, das die Tarife einführt.
+Eine Ausnahme von der Zwei-Release-Regel bilden die **Tarife** (ab Migration `0090`): Sie entfernen die früheren Preis- und Verleihbarkeitsfelder des Materials im selben Release, das die Tarife einführt.
 Zurück auf eine Version vor den Tarifen geht es deshalb **nur über das Backup** vor dem Update.
 
 Eine frühere Version kennt neuere Spalten und Tabellen nicht, ignoriert sie aber, und die Daten bleiben erhalten.

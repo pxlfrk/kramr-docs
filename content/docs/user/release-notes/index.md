@@ -8,7 +8,8 @@ order: 80
 # Neuigkeiten
 
 Diese Seite führt die veröffentlichten Versionen ab 1.0 auf, die neueste zuerst.
-Dieselbe Liste zeigt die Anwendung den Administratoren in den Einstellungen unter „Changelog“.
+Dieselbe Liste zeigt kramr Admins in den Einstellungen unter „Changelog“.
+Das Symbol vor jedem Eintrag nennt den Bereich: 📦 Material, 📋 Buchung, 👤 Kontakt, ⚙️ Verwaltung, 🖥️ Allgemein.
 
 <!-- release-notes:start - generated from CHANGELOG.md, do not edit -->
 

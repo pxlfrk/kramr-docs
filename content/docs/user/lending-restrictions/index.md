@@ -36,4 +36,4 @@ Die Eigennutzung ist für Ausleihen der eigenen Organisation.
 - Sie braucht einen Kontakt der Art **Eigene Organisation**, und ein solcher Kontakt leiht nur zur Eigennutzung aus.
 - Wählst du so einen Kontakt, steht die Wahl fest auf Eigennutzung.
 - Kontakte der eigenen Organisation brauchen keine Handynummer; die E-Mail-Adresse bleibt Pflicht.
-- Wie Administratoren aus einem Konto einen solchen Kontakt anlegen, steht unter [Anmeldung und Rollen](../../admin/configuration/anmeldung-und-rollen.md).
+- Wie Admins aus einem Konto einen solchen Kontakt anlegen, steht unter [Anmeldung und Rollen](../../admin/configuration/anmeldung-und-rollen.md).

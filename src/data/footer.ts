@@ -1,7 +1,7 @@
 /** The footer links (components/FooterLinks.astro). */
 export const footerLinks: { icon: string; label: string; href: string; external?: boolean }[] = [
   { icon: 'lucide:users', label: 'Anwender-Handbuch', href: '/docs/user/getting-started/' },
-  { icon: 'lucide:server', label: 'Betreiber-Guide', href: '/docs/admin/installation/' },
+  { icon: 'lucide:server', label: 'Betreiber-Handbuch', href: '/docs/admin/installation/' },
   { icon: 'lucide:code-xml', label: 'API-Referenz', href: '/api/' },
   // GitHub follows when the source code is public.
 ];

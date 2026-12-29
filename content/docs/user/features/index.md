@@ -11,7 +11,7 @@ order: 20
 
 Material wird als Menge (20 Schlafsäcke) oder als einzelne Einheiten (jedes Zelt für sich) geführt, nach Kategorien geordnet, mit Parametern beschrieben und mit Fotos, Dokumenten und Links versehen.
 Material wird nie gelöscht, sondern archiviert.
-Standorte lassen sich verschachteln, mehrere Materialien auf einmal ändern.
+Standorte lassen sich verschachteln, und mehrere Materialien änderst du in einem Schritt.
 
 - [Bestand verwalten](../inventory/index.md)
 - [Sets](../kits/index.md): Material, das andere Materialien bündelt

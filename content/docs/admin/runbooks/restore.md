@@ -7,10 +7,9 @@ order: 32
 
 # Restore
 
-Dump und Bilder-Archiv mit **demselben Zeitstempel** gehören zusammen. Setze
-das Image-Tag, unter dem der Dump entstanden ist. Die Schritte nehmen an, dass
-die Variablen `KRAMR_DB_USER`, `KRAMR_DB_NAME` und `KRAMR_PUBLISH_PORT` in
-deiner Shell gesetzt sind und der Proxy auf dem Host läuft.
+Dump und Bilder-Archiv mit **demselben Zeitstempel** gehören zusammen.
+Setze das Image-Tag, unter dem der Dump entstanden ist.
+Die Schritte nehmen an, dass die Variablen `KRAMR_DB_USER`, `KRAMR_DB_NAME` und `KRAMR_PUBLISH_PORT` in deiner Shell gesetzt sind und der Proxy auf dem Host läuft.
 Liegt das Backup verschlüsselt außer Haus, entschlüssele es zuerst nach `/var/backups/kramr`, zum Beispiel mit `rclone copy crypt-remote:kramr-backups /var/backups/kramr --include '*<Stempel>*'`.
 
 ```bash
@@ -51,9 +50,7 @@ Ist der Dump nicht lesbar, wird gar nichts geleert.
 `restore.sql` enthält wie der Dump Personendaten; lösche die Datei auch, wenn ein Schritt scheitert.
 Die Anwendung steht dabei, damit sie zwischen Leeren und Einspielen nichts schreibt.
 
-Der `sed`-Schritt setzt den von `pg_dump` leer gesetzten Suchpfad so, dass die
-Suchspalten von Material und Kontakten beim Einspielen neu berechnet werden.
+Der `sed`-Schritt setzt den von `pg_dump` leer gesetzten Suchpfad so, dass die Suchspalten von Material und Kontakten beim Einspielen neu berechnet werden.
 
-Prüfe danach `/healthz` (`"status": "ok"`), melde dich an und sieh Buchungen
-und Materialliste durch. Die Anleitung zur Restore-Probe steht unter
-[Backup](../backup/index.md).
+Prüfe danach `/healthz` (`"status": "ok"`), melde dich an und sieh Buchungen und Materialliste durch.
+Die Anleitung zur Restore-Probe steht unter [Backup](../backup/index.md).

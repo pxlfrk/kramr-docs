@@ -56,7 +56,7 @@ Eine Sperre ist nie überfällig.
 ## Einen Schritt rückgängig machen
 
 Jeden Statuswechsel kannst du um einen Schritt zurücknehmen, wenn du dich verklickt hast.
-Der Knopf heißt je nach Status „Zurück zu Entwurf“, „Abholung zurücknehmen“, „Rückgabe zurücknehmen“ oder „Rückgängig“.
+Die Schaltfläche heißt je nach Status „Zurück zu Entwurf“, „Abholung zurücknehmen“, „Rückgabe zurücknehmen“ oder „Rückgängig“.
 Das steht in der Historie, sodass sie den Fehler und die Korrektur zeigt.
 Zwei Schritte löschen erfasste Tatsachen und fragen vorher nach:
 

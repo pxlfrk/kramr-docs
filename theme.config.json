@@ -18,7 +18,7 @@
       "href": "/docs/user/getting-started/"
     },
     {
-      "label": "Betreiber-Guide",
+      "label": "Betreiber-Handbuch",
       "href": "/docs/admin/installation/"
     },
     {
@@ -36,25 +36,97 @@
       "icon": "lucide:users",
       "items": [
         {
-          "autogenerate": {
-            "directory": "user"
-          }
+          "label": "Einstieg",
+          "items": ["user/demo", "user/getting-started", "user/tutorials", "user/features"]
+        },
+        {
+          "label": "Bestand",
+          "items": [
+            "user/inventory",
+            "user/kits",
+            "user/lending-restrictions",
+            "user/pricing",
+            "user/usage",
+            "user/export-and-import"
+          ]
+        },
+        {
+          "label": "Buchungen",
+          "items": [
+            "user/booking-create",
+            "user/booking-status",
+            "user/conflicts-and-blocks",
+            "user/consultation",
+            "user/lending-slip",
+            "user/pickup-and-return",
+            "user/calendar",
+            "user/requests"
+          ]
+        },
+        {
+          "label": "Arbeiten mit kramr",
+          "items": [
+            "user/search",
+            "user/notifications",
+            "user/roles",
+            "user/anonymisation",
+            "user/reporting"
+          ]
+        },
+        {
+          "label": "Nachschlagen",
+          "items": ["user/faq", "user/glossary", "user/release-notes"]
         }
       ]
     },
     {
-      "label": "Betreiber-Guide",
+      "label": "Betreiber-Handbuch",
+      "slug": "betreiber-guide",
       "icon": "lucide:server",
       "items": [
         {
-          "autogenerate": {
-            "directory": "admin"
-          }
+          "label": "Einrichten",
+          "items": [
+            "admin/hosting",
+            "admin/installation",
+            "admin/installation/reverse-proxy",
+            "admin/runbooks/erster-administrator"
+          ]
+        },
+        {
+          "label": "Konfigurieren",
+          "items": [
+            "admin/configuration",
+            "admin/configuration/umgebungsvariablen",
+            "admin/configuration/einstellungen",
+            "admin/configuration/anmeldung-und-rollen",
+            "admin/configuration/benachrichtigungen",
+            "admin/configuration/anfrage-link-schluessel",
+            "admin/configuration/externe-kalender",
+            "admin/configuration/amosweb"
+          ]
+        },
+        {
+          "label": "Betreiben",
+          "items": [
+            "admin/runbooks",
+            "admin/backup",
+            "admin/runbooks/restore",
+            "admin/upgrades",
+            "admin/runbooks/rollback",
+            "admin/monitoring",
+            "admin/troubleshooting"
+          ]
+        },
+        {
+          "label": "Sicherheit und Datenschutz",
+          "items": ["admin/sicherheit", "admin/datenschutz"]
         }
       ]
     },
     {
-      "label": "Für Entwickler",
+      "label": "API-Referenz",
+      "slug": "f-r-entwickler",
       "icon": "lucide:code-xml",
       "items": [
         {

@@ -13,7 +13,8 @@ kramr verwaltet den Materialverleih eures Vereins: Bestand, Buchungen, Kontakte,
 
 kramr hat keine eigenen Passwörter und keine Registrierung.
 Du meldest dich mit dem Konto eurer Organisation an.
-Wähle „Anmelden“ und melde dich dort an.
+Wähle „Anmelden“.
+kramr leitet dich zur Anmeldeseite eurer Organisation weiter, etwa Microsoft 365 oder Authentik, und danach zurück.
 
 Beim **ersten Anmelden** bekommst du zunächst die Rolle „Kein Zugriff“.
 Erst wenn die Administration dir eine Rolle vergibt, siehst du Inhalte.

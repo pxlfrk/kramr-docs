@@ -1,28 +1,23 @@
 ---
-title: Backup und Wiederherstellung
+title: Backup und Restore
 description: Datenbank und Bilder gemeinsam sichern und beides wieder einspielen.
 audience: admin
 order: 31
 ---
 
-# Backup und Wiederherstellung
+# Backup und Restore
 
-Backup und Wiederherstellung sind Aufgabe des Betreibers, keine Funktion der
-Anwendung. Auf einem einzelnen Server ohne Ausfallsicherung gilt: **Ohne
-einen einmal geprobten Restore besteht das Risiko eines Totalverlusts.**
-Spiele die Wiederherstellung deshalb vor dem Go-Live einmal durch, danach
-vierteljährlich.
+Backup und Restore sind Aufgabe des Betreibers, keine Funktion der Anwendung.
+Auf einem einzelnen Server ohne Ausfallsicherung gilt: **Ohne einen einmal geprobten Restore besteht das Risiko eines Totalverlusts.** Spiele den Restore deshalb vor dem Go-Live einmal durch, danach vierteljährlich.
 
 ## Was gesichert wird
 
 - **Die Datenbank** als `pg_dump` im Custom-Format.
 - **Das Bilder-Volume `uploads`**: Das Original eines Bildes und jedes Dokument am Material liegen nur dort.
 
-Beide müssen vom **selben Zeitpunkt** stammen. Das mitgelieferte Skript
-`ops/backup.sh` sichert beide in einem Lauf mit gleichem Zeitstempel
-(`kramr-<Stempel>.dump` und `kramr-uploads-<Stempel>.tar.gz`) und
-veröffentlicht sie nur gemeinsam. Scheitert ein Schritt, bleibt das vorige
-Paar unberührt.
+Beide müssen vom **selben Zeitpunkt** stammen.
+Das mitgelieferte Skript `ops/backup.sh` sichert beide in einem Lauf mit gleichem Zeitstempel (`kramr-<Stempel>.dump` und `kramr-uploads-<Stempel>.tar.gz`) und veröffentlicht sie nur gemeinsam.
+Scheitert ein Schritt, bleibt das vorige Paar unberührt.
 
 ## Das Bilder-Volume
 
@@ -80,21 +75,20 @@ Ohne ihn lässt sich das Backup nicht mehr einspielen; probe das mit der Restore
 
 Das Skript liest nur `KRAMR_DB_USER` und `KRAMR_DB_NAME` aus der `.env` und führt sie nicht als Shell-Skript aus.
 
-## Wiederherstellung
+## Restore
 
 Der Dump enthält **nur Daten**, kein Schema.
 Das Schema baut die Anwendung beim Start aus ihren Migrationen auf.
 Ein Restore besteht daher aus: leere Datenbank und leeres Bilder-Volume → Anwendung starten und wieder anhalten → vorbelegte Zeilen leeren und Zeilen einspielen.
-Verwende dabei das Image-Tag, unter dem der Dump entstanden ist. Die einzelnen Schritte stehen im Ablauf [Restore](../runbooks/restore.md).
+Verwende dabei das Image-Tag, unter dem der Dump entstanden ist.
+Die einzelnen Schritte stehen im Ablauf [Restore](../runbooks/restore.md).
 
 ## Restore-Probe
 
 1. Mit Demodaten einen bekannten Datenbestand erzeugen.
 2. Das Backup-Skript laufen lassen.
 3. Datenbank verwerfen und wiederherstellen.
-4. Zeilenzahlen von Material, Buchungen, Kontakten und Buchungspositionen mit
-   der Quelle vergleichen, anmelden, Buchungsübersicht und Materialliste
-   prüfen und eine Kontaktsuche mit Umlaut-Ersatzschreibung (`mueller`)
-   ausführen. Ein Treffer belegt, dass die Suchspalten neu berechnet wurden.
+4. Zeilenzahlen von Material, Buchungen, Kontakten und Buchungspositionen mit der Quelle vergleichen, anmelden, Buchungsübersicht und Materialliste prüfen und eine Kontaktsuche mit Umlaut-Ersatzschreibung (`mueller`) ausführen.
+   Ein Treffer belegt, dass die Suchspalten neu berechnet wurden.
 
 Halte Datum und Ergebnis der Probe fest.

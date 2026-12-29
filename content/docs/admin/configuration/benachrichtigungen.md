@@ -7,21 +7,21 @@ order: 24
 
 # Benachrichtigungen
 
-kramr kennt zwei Wege: **E-Mail** und **Webhook** (JSON per POST). Versendet
-wird nie direkt bei der Änderung, sondern über eine Warteschlange in der
-Datenbank. Ein Ausfall des Mailservers verliert daher nichts.
+kramr kennt zwei Wege: **E-Mail** und **Webhook** (JSON per POST).
+Versendet wird nie direkt bei der Änderung, sondern über eine Warteschlange in der Datenbank.
+Ein Ausfall des Mailservers verliert daher nichts.
 Buchungsanfragen von Websites funktionieren nur mit Mailversand, weil der Link zur Anfrage per E-Mail kommt.
 
 ## Einrichtung prüfen
 
-Prüfe beide Wege direkt nach der Einrichtung unter *Verwaltung → System → Benachrichtigungen*, ohne auf die erste Erinnerung zu warten.
+Prüfe beide Wege direkt nach der Einrichtung unter *Verwaltung › System › Benachrichtigungen*, ohne auf die erste Erinnerung zu warten.
 
 - **„Testmail senden“** schickt eine Mail an die Adresse deines eigenen Kontos, im Aussehen deiner Organisation.
 - **„Test-Webhook senden“** schickt eine mit 🧪 beginnende Nachricht an das gespeicherte Ziel.
   Sie ist in einem echten Kanal für alle sichtbar, die dort mitlesen.
   Speichere eine Änderung am Ziel, bevor du testest.
 
-Am Knopf steht sofort, ob die Nachricht angenommen wurde, und sonst die Meldung des Mailservers oder der Status des Ziels.
+An der Schaltfläche steht sofort, ob die Nachricht angenommen wurde, und sonst die Meldung des Mailservers oder der Status des Ziels.
 Was die Meldungen bedeuten, steht unter [Fehlerbehebung](../troubleshooting/index.md#mails-kommen-nicht-an).
 „Gesendet“ heißt, dass der Server die Nachricht angenommen hat; ob sie im Postfach ankommt, prüfst du dort.
 Je Person sind fünf Tests in der Minute möglich.
@@ -47,14 +47,13 @@ Korrigierst du die Einstellung in dieser Zeit, gehen die wartenden Mails von sel
 Danach ist eine Mail endgültig fehlgeschlagen: Sie steht mit der Fehlermeldung in der Übersicht der fehlgeschlagenen Benachrichtigungen und wird nicht erneut gesendet.
 Prüfe deshalb vor der Aktualisierung von einer älteren Version, ob dein Mailserver STARTTLS anbietet.
 
-Ein Relay ohne Verschlüsselung, etwa ein Postfix im selben Docker-Netz, verlangt eine ausdrückliche Entscheidung:
-`KRAMR_NOTIFICATION_SMTP_REQUIRE_TLS=false`.
-kramr schreibt dann beim Start eine Warnung ins Protokoll.
+Ein Relay ohne Verschlüsselung, etwa ein Postfix im selben Docker-Netz, verlangt eine ausdrückliche Entscheidung: `KRAMR_NOTIFICATION_SMTP_REQUIRE_TLS=false`.
+kramr schreibt dann beim Start eine Warnung ins Log.
 Nutze das nur in einem Netz, dem du vertraust.
 
 ## Webhook
 
-Das Ziel und die Auswahl der Ereignisse stellt ein Admin unter *Verwaltung → System → Benachrichtigungen* ein.
+Das Ziel und die Auswahl der Ereignisse stellt ein Admin unter *Verwaltung › System › Benachrichtigungen* ein.
 Beim Speichern lehnt kramr offensichtlich interne Ziele ab (lokale Adressen, private Netze).
 Für ein bewusst internes Ziel, etwa einen Chat-Dienst im selben Docker-Netz, trägt der Betreiber den Host in `KRAMR_NOTIFICATION_WEBHOOK_ALLOWED_HOSTS` ein (kommagetrennt).
 Das ist eine Ausnahme, keine allgemeine Freigabeliste.
@@ -86,7 +85,7 @@ Eine Buchung, die dabei in Konflikt geraten ist, erscheint nur in dieser Nachric
 
 ### Rocket.Chat
 
-1. In Rocket.Chat unter *Administration → Integrationen* einen **eingehenden Webhook** für den gewünschten Kanal anlegen und dessen Adresse kopieren.
+1. In Rocket.Chat unter *Administration › Integrationen* einen **eingehenden Webhook** für den gewünschten Kanal anlegen und dessen Adresse kopieren.
 2. Die Adresse als `notification.webhook_url` in den Einstellungen eintragen.
 3. Läuft Rocket.Chat im selben Docker-Netz oder unter einer privaten Adresse, den Host zusätzlich in `KRAMR_NOTIFICATION_WEBHOOK_ALLOWED_HOSTS` eintragen, sonst lehnt kramr das Ziel beim Speichern ab.
 
@@ -95,8 +94,8 @@ Teams erwartet eine Adaptive Card statt eines einfachen `text`-Feldes.
 
 ## Erinnerungen an Ausleihende
 
-Unter *Verwaltung → System → Benachrichtigungen* schaltest du ein, dass kramr Ausleihende selbst per E-Mail erinnert: vor der Abholung, vor der Rückgabe und bei überfälliger Rückgabe.
-Jeder Anlass hat seinen eigenen Schalter und seine eigene Zahl an Tagen; die Texte stehen unter *Verwaltung → Organisation → E-Mail-Texte*.
+Unter *Verwaltung › System › Benachrichtigungen* schaltest du ein, dass kramr Ausleihende selbst per E-Mail erinnert: vor der Abholung, vor der Rückgabe und bei überfälliger Rückgabe.
+Jeder Anlass hat seinen eigenen Schalter und seine eigene Zahl an Tagen; die Texte stehen unter *Verwaltung › Organisation › E-Mail-Texte*.
 Alle drei sind zuerst aus.
 
 - Überfällige Rückgaben erinnert kramr höchstens zweimal, danach nicht mehr.
@@ -111,14 +110,12 @@ Nenne die Erinnerungen in der Datenschutzerklärung deiner Organisation, bevor d
 
 Unabhängig davon erinnert kramr das Team an eine Abholung: die zuständige Sachbearbeitung und alle, die zur Buchung benachrichtigt werden, per Mail, im Posteingang und über den Webhook.
 Wie viele Tage vorher, stellst du auf derselben Seite unter „Erinnerungen an das Team“ ein.
-Eine überfällige Rückgabe meldet kramr dem Team immer, einmal, beim ersten täglichen Lauf nach dem Rückgabetermin.
+Eine überfällige Rückgabe meldet kramr dem Team immer, einmal, beim ersten täglichen Job nach dem Rückgabetermin.
 Die Erinnerungen an Ausleihende ändern daran nichts.
 
 ## Zeitplan
 
-Erinnerungen vor der Abholung und Meldungen zu überfälligen Rückgaben werden
-einmal täglich gegen 7 Uhr (Europe/Berlin) geprüft. Pro Buchung, Ereignis und
-Kalendertag wird höchstens einmal gesendet; ein Neustart sendet nichts doppelt.
+Erinnerungen vor der Abholung und Meldungen zu überfälligen Rückgaben werden einmal täglich gegen 7 Uhr (Europe/Berlin) geprüft.
+Pro Buchung, Ereignis und Kalendertag wird höchstens einmal gesendet; ein Neustart sendet nichts doppelt.
 Zur selben Zeit gehen die Erinnerungen an Ausleihende hinaus.
-Die Zustellung der Warteschlange und die Bereinigung alter Einträge laufen
-nachts.
+Die Zustellung der Warteschlange und die Bereinigung alter Einträge laufen nachts.

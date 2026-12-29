@@ -59,7 +59,7 @@ Die Buchungsübersicht zählt eine Buchung als „kostenpflichtig“, wenn ihre 
 
 Beim Anlegen einer Position übernimmt die Buchung den Preis des Materials im Tarif der Buchung und die Preiseinheit.
 Ändert sich der Preis des Materials später, bleibt die Buchung unverändert.
-Die Position zeigt dann „Preis geändert: jetzt …“ mit dem Knopf „Preis übernehmen“, die Karte zusätzlich „Alle Preise übernehmen“.
+Die Position zeigt dann „Preis geändert: jetzt …“ mit der Schaltfläche „Preis übernehmen“, die Karte zusätzlich „Alle Preise übernehmen“.
 Das gilt auch, wenn das Material inzwischen kostenlos ist: Die Karte „Bezahlung“ listet sonst nur Positionen mit Preis, eine mit geändertem Preis bleibt mit ihrem alten Betrag stehen, bis du den Preis übernimmst.
 Die übrigen kostenlosen Positionen zählt eine Zeile unter der Liste.
 Eine Anpassung bleibt beim Übernehmen erhalten, es sei denn, die Position verliert dabei ihren Preis.
@@ -71,7 +71,7 @@ Die Historie nennt je Position den alten und den neuen Preis.
 
 „Bearbeiten“ an einer Position überschreibt ihre Summe mit einem Betrag ab 0,00 €.
 Der Rechenweg bleibt sichtbar, die Position trägt dann „angepasst“, und „Zurücksetzen“ stellt die berechnete Summe wieder her.
-Nur eine Position mit Preis lässt sich anpassen; eine kostenlose oder ein im Set enthaltener Bestandteil hat keinen Knopf.
+Nur eine Position mit Preis lässt sich anpassen; eine kostenlose oder ein im Set enthaltener Bestandteil hat keine Schaltfläche dafür.
 Ändern sich später Zeitraum oder Menge, bleibt die Anpassung stehen, und der Rechenweg zeigt die neue berechnete Summe.
 Bearbeiten, Zurücksetzen und Übernehmen speichern sofort und stehen in der Historie.
 Bei einer stornierten Buchung sind sie gesperrt.
@@ -79,7 +79,7 @@ Bei einer stornierten Buchung sind sie gesperrt.
 ### Pflicht-Sets
 
 Ein Pflicht-Set berechnet seinen **eigenen Preis für das ganze Set**; die mitreservierten Bestandteile heißen „im Set enthalten“ und tragen keinen Betrag.
-Mit dem Schalter **„Bestandteile einzeln berechnen“** am Set gilt stattdessen der Preis jedes Bestandteils, und das Set selbst trägt keinen Preis.
+Mit dem Schalter „Bestandteile einzeln berechnen“ am Set gilt stattdessen der Preis jedes Bestandteils, und das Set selbst trägt keinen Preis.
 Beim Einschalten fragt kramr nach, wenn das Set einen Preis hat, und entfernt ihn.
 Bei einem losen Set wird jede Position wie jedes andere Material berechnet.
 
@@ -92,8 +92,8 @@ Eine Buchung mit Zusatzkosten gilt in der Übersicht als kostenpflichtig, auch w
 
 Du erfasst sie auf zwei Wegen:
 
-- In der Karte „Bezahlung“ mit **Zusatzkosten erfassen**; bei mehreren Rückgaben ohne Zusatzkosten führt **Alle Zusatzkosten erfassen** nacheinander durch jede.
-- Auf dem Bildschirm *Rückgabe erfassen*, im Reiter *Erfasst*: Bei einem Rückgabevorgang „beschädigt“ oder „verloren“ öffnet **Zusatzkosten vormerken** den Dialog mit Art, Bezug und Menge schon ausgefüllt.
+- In der Karte „Bezahlung“ mit „Zusatzkosten erfassen“; bei mehreren Rückgaben ohne Zusatzkosten führt „Alle Zusatzkosten erfassen“ nacheinander durch jede.
+- Auf dem Bildschirm „Rückgabe erfassen“, im Reiter „Erfasst“: Bei einem Rückgabevorgang „beschädigt“ oder „verloren“ öffnet „Zusatzkosten vormerken“ den Dialog mit Art, Bezug und Menge schon ausgefüllt.
 
 Eine Rückgabe „beschädigt“ oder „verloren“, auf die keine Zusatzkosten verweisen, nennt die Karte „Bezahlung“ als Hinweis.
 Das ist nur ein Hinweis; du musst nichts erfassen.

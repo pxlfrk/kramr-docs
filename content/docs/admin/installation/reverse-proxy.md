@@ -7,51 +7,43 @@ order: 11
 
 # Reverse Proxy
 
-TLS und die öffentliche Adresse gehören an den Proxy. Wie er die Anwendung
-erreicht, hängt davon ab, wo er läuft:
+TLS und die öffentliche Adresse gehören an den Proxy.
+Wie er die Anwendung erreicht, hängt davon ab, wo er läuft:
 
-- **Proxy als Container (Regelfall):** im selben Docker-Netz wie der Dienst
-  `app`, Ziel ist `http://app:3000`. Ein veröffentlichter Port ist dann nicht
-  nötig; entferne den `ports`-Eintrag des Dienstes `app`. Liegt der Proxy in
-  einem anderen Compose-Projekt, hängen beide an einem gemeinsamen externen
-  Netz.
-- **Proxy auf dem Host:** Der Port wird nur auf der Loopback-Adresse des
-  Servers veröffentlicht, nicht im Netz. Der Proxy leitet dorthin weiter.
+- **Proxy als Container (Regelfall):** im selben Docker-Netz wie der Dienst `app`, Ziel ist `http://app:3000`.
+  Ein veröffentlichter Port ist dann nicht nötig; entferne den `ports`-Eintrag des Dienstes `app`.
+  Liegt der Proxy in einem anderen Compose-Projekt, hängen beide an einem gemeinsamen externen Netz.
+- **Proxy auf dem Host:** Der Port wird nur auf der Loopback-Adresse des Servers veröffentlicht, nicht im Netz.
+  Der Proxy leitet dorthin weiter.
 
 ## Anforderungen
 
-Jeder Proxy, der diese Punkte erfüllt, ist geeignet. Es gibt keine
-festgelegte Liste unterstützter Produkte.
+Jeder Proxy, der diese Punkte erfüllt, ist geeignet.
+Es gibt keine festgelegte Liste unterstützter Produkte.
 
-1. **TLS endet am Proxy.** Der Weg zur Anwendung ist Klartext und nie von
-   außen erreichbar.
-2. **Weitergereichte Header:** `X-Forwarded-For`, `X-Forwarded-Proto` und
-   `X-Forwarded-Host` müssen stimmen. Setze dazu
-   `KRAMR_SERVER_TRUST_PROXY=true`. Sonst sehen Logs und das Rate-Limit alle
-   Clients unter derselben Adresse.
+1. **TLS endet am Proxy.** Der Weg zur Anwendung ist Klartext und nie von außen erreichbar.
+2. **Weitergereichte Header:** `X-Forwarded-For`, `X-Forwarded-Proto` und `X-Forwarded-Host` müssen stimmen.
+   Setze dazu `KRAMR_SERVER_TRUST_PROXY=true`.
+   Sonst sehen Logs und das Rate-Limit alle Clients unter derselben Adresse.
 3. **`/healthz` ohne Rate-Limit**, damit ein externer Monitor sich nicht selbst aussperrt.
 4. **Body-Limit mindestens 11 MB.** Bilder und Dokumente sind bis 10 MB je Datei erlaubt; ein engeres Limit weist sie ab, bevor die Anwendung sie sieht.
-5. **Geheime Links nicht protokollieren.** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache und die Adresse eines Kalender-Abos stehen im Pfad und sind der einzige Zugang. Die Präfixe sind `/embed/request/…`, `/api/public/requests/…`, `/embed/accept/…`, `/api/public/acceptances/…`, `/embed/consultation/…`, `/api/public/consultations/…` und `/api/public/calendar/…`. Schalte für sie sowohl das Access- als auch das Error-Log des Proxys ab.
+5. **Geheime Links nicht protokollieren.** Der Link einer Buchungsanfrage, der Bestätigung des Leihscheins und der Rücksprache und die Adresse eines Kalender-Abos stehen im Pfad und sind der einzige Zugang.
+   Die Präfixe sind `/embed/request/…`, `/api/public/requests/…`, `/embed/accept/…`, `/api/public/acceptances/…`, `/embed/consultation/…`, `/api/public/consultations/…` und `/api/public/calendar/…`.
+   Schalte für sie sowohl das Access- als auch das Error-Log des Proxys ab.
 
 ## Einbettungen
 
-Die Seiten unter `/embed/*` legen selbst fest, welche Websites sie einrahmen
-dürfen. Der Proxy darf dafür:
+Die Seiten unter `/embed/*` legen selbst fest, welche Websites sie einrahmen dürfen.
+Der Proxy darf dafür:
 
-- **weder `X-Frame-Options` noch eine eigene `Content-Security-Policy`**
-  setzen oder die der Anwendung überschreiben, sonst wird die Einbettung
-  still blockiert;
+- **weder `X-Frame-Options` noch eine eigene `Content-Security-Policy`** setzen oder die der Anwendung überschreiben, sonst wird die Einbettung still blockiert;
 - `Referrer-Policy` und `Cache-Control` der Anwendung nicht ersetzen;
-- die öffentlichen Anfragen nicht zu eng begrenzen: Eine Seite der
-  eingebetteten Materialliste braucht etwa 25 Anfragen.
+- die öffentlichen Anfragen nicht zu eng begrenzen: Eine Seite der eingebetteten Materialliste braucht etwa 25 Anfragen.
 
-Die erlaubten Websites trägt ein Admin unter *Verwaltung → System →
-Website-Einbindung* ein: nur Schema, Host und optional Port, zum Beispiel
-`https://www.example.org`, ohne Pfad und ohne Platzhalter. Solange die Liste
-leer ist, darf keine fremde Website einbetten.
+Die erlaubten Websites trägt ein Admin unter *Verwaltung › System › Website-Einbindung* ein: nur Schema, Host und optional Port, zum Beispiel `https://www.example.org`, ohne Pfad und ohne Platzhalter.
+Solange die Liste leer ist, darf keine fremde Website einbetten.
 
-Buchungsanfragen von Websites brauchen funktionierenden Mailversand, weil der
-Link zur Anfrage per E-Mail verschickt wird.
+Buchungsanfragen von Websites brauchen funktionierenden Mailversand, weil der Link zur Anfrage per E-Mail verschickt wird.
 
 ## Beispiele
 
@@ -63,7 +55,7 @@ Läuft der Proxy auf dem Host, ersetze `app:3000` durch die Loopback-Adresse des
 
 Der Proxy übernimmt das grobe Rate-Limit am Netzrand.
 Die Anwendung ergänzt ein feineres Limit auf den Anmelde-Routen.
-Trage Folgendes in die erweiterte Konfiguration des Proxy-Hosts ein (*Custom Nginx Configuration*):
+Trage Folgendes in die erweiterte Konfiguration des Proxy-Hosts ein („Custom Nginx Configuration“):
 
 ```nginx
 # --- http-Ebene: Rate-Limit-Zonen ---

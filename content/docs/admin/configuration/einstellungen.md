@@ -7,7 +7,7 @@ order: 22
 
 # Einstellungen
 
-Die fachlichen Werte ändert ein Administrator in der Oberfläche unter *Verwaltung*, in den Gruppen *Organisation* und *System*.
+Die fachlichen Werte ändert ein Admin in der Oberfläche unter „Verwaltung“, in den Gruppen „Organisation“ und „System“.
 Sie liegen in der Datenbank und gelten sofort, ohne Neustart.
 Einige haben einen Startwert aus einer Umgebungsvariable; der gilt nur, bis die Einstellung zum ersten Mal gespeichert wurde.
 Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
@@ -20,9 +20,9 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `contacts.inactivity_period_days` | Tage (ganze Zahl) | `1095` Tage (3 Jahre), Startwert aus `KRAMR_DEFAULT_CONTACT_INACTIVITY_PERIOD_DAYS` | Nach so vielen Tagen ohne Buchung schlägt kramr vor, einen Kontakt zu anonymisieren. Anonymisiert wird nie automatisch. |
 | `notification.webhook_url` | Text | leer (kein Webhook) | Adresse, an die kramr Benachrichtigungen als JSON schickt, zum Beispiel an einen Chat-Kanal. Offensichtlich interne Ziele lehnt kramr ab; Ausnahmen legst du mit `KRAMR_NOTIFICATION_WEBHOOK_ALLOWED_HOSTS` fest. |
 | `notification.notify_creator` | Ja oder Nein | `false` | Ob auch die Person, die eine Buchung angelegt hat, die Benachrichtigungen zu dieser Buchung erhält, zusätzlich zur zuständigen Person. |
-| `notification.notify_admins_on_new_booking` | Ja oder Nein | `false` | Ob alle Administratoren beim Anlegen einer Buchung benachrichtigt werden. |
+| `notification.notify_admins_on_new_booking` | Ja oder Nein | `false` | Ob alle Admins beim Anlegen einer Buchung benachrichtigt werden. |
 | `notification.always_notify_recipients` | Mailadressen, durch Komma getrennt | leer | Adressen, die jede Benachrichtigung erhalten, unabhängig von den beiden Schaltern darüber. |
-| `update_check.enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | Ob die Einstellungsseite *Version und Updates* bei der Image-Registry nach einer neueren Version fragen darf. Ausgeschaltet findet kein ausgehender Aufruf statt. |
+| `update_check.enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | Ob die Einstellungsseite „Version und Updates“ bei der Image-Registry nach einer neueren Version fragen darf. Ausgeschaltet findet kein ausgehender Aufruf statt. |
 | `telemetry.enabled` | Ja oder Nein | `false`, Startwert aus `KRAMR_DEFAULT_TELEMETRY_ENABLED` | Ob einmal täglich die anonyme Nutzungsstatistik an die Annahmestelle geht. Bei `demo` und `development` immer aus. Geändert wird sie unter: Verwaltung › System › Version und Updates. |
 | `calendar.subscriptions_enabled` | Ja oder Nein | `true` | Ob Nutzer im eigenen Profil ein Kalender-Abo einrichten können und die Adressen antworten. Ausgeschaltet antwortet jede Adresse mit `404`; wieder eingeschaltet gelten die bestehenden weiter. Geändert wird sie unter: Verwaltung › System › Externe Kalender. |
 | `borrower_reminder.pickup_enabled` | Ja oder Nein | `false` | Ob die ausleihende Person vor der Abholung einer genehmigten Ausleihe eine Erinnerung per E-Mail bekommt. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
@@ -37,7 +37,7 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `custodian.default` | Ansprechperson (Auswahl) | leer (keine Standardperson) | Die globale Standardperson aus dem Verzeichnis der Ansprechpersonen, an der Material hängt, für das weder Material noch Kategorie eine Person bestimmen. Gewählt wird eine Person oder keine; die Änderung steht im Audit-Log. Eine Person, die hier steht, lässt sich nicht löschen. |
 | `legal.privacy_policy_url` | Text | leer (keine Datenschutzerklärung verlinkt) | Adresse der Datenschutzerklärung, nur mit `https://`. Sie steht als Fußzeile auf den Anfrageseiten und der Anmeldeseite sowie in den E-Mails an Anfragende, und die Seite zum Anfordern des Links verlinkt sie im Datenschutzhinweis. |
 | `legal.links` | Liste aus Beschriftung und Adresse (höchstens 4) | leer (keine weiteren Links) | Bis zu 4 weitere Links aus Beschriftung und Adresse, zum Beispiel Impressum oder Kontakt, nur mit `https://`. Sie stehen in der gepflegten Reihenfolge hinter der Datenschutzerklärung. |
-| `request_mail.link_self_service` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail mit dem Link zur Anfrage, wenn die anfragende Person ihn selbst angefordert hat, je in einer Du- und einer Sie-Fassung. Gepflegt auf der Seite *E-Mail-Texte*. |
+| `request_mail.link_self_service` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail mit dem Link zur Anfrage, wenn die anfragende Person ihn selbst angefordert hat, je in einer Du- und einer Sie-Fassung. Gepflegt auf der Seite „E-Mail-Texte“. |
 | `request_mail.link_staff_issued` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail mit dem Link zur Anfrage, den die Geschäftsstelle ausgestellt hat, je in einer Du- und einer Sie-Fassung. |
 | `request_mail.taken_over` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, dass die Anfrage übernommen wurde, je in einer Du- und einer Sie-Fassung. |
 | `request_mail.declined` | Texte einer E-Mail (Du- und Sie-Fassung) | leer (die Vorgabe) | Betreff und Text der Mail, dass die Anfrage abgelehnt wurde, je in einer Du- und einer Sie-Fassung; der Text muss die Begründung enthalten. |
@@ -70,7 +70,7 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 
 ## Einstellungsseiten im Überblick
 
-Jede Seite hat ihren eigenen Knopf *Speichern*; er speichert nur die Felder dieser Seite.
+Jede Seite hat ihre eigene Schaltfläche „Speichern“; sie speichert nur die Felder dieser Seite.
 Wer eine Seite mit ungespeicherten Änderungen verlässt, wird vorher gefragt.
 Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in einem eigenen Kasten mit dem Hinweis „Wird sofort gespeichert“.
 
@@ -88,17 +88,17 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 | System | Website-Einbindung | `embed.allowed_origins` und die Einbettungen |
 | System | Version und Updates | die laufende Version und `update_check.enabled` |
 
-Die frühere Adresse `/settings` führt auf die Seite *Auftritt*.
+Die frühere Adresse `/settings` führt auf die Seite „Auftritt“.
 
 ## Wie die Geschäftsstelle heißt
 
-Auf der Seite *Auftritt* wählst du unter „Wer Anfragen bearbeitet“, wie die Stelle heißt, die Anfragen und Buchungen bearbeitet: Geschäftsstelle (Vorgabe), Büro, Verleih, Materialausgabe oder Team.
+Auf der Seite „Auftritt“ wählst du unter „Wer Anfragen bearbeitet“, wie die Stelle heißt, die Anfragen und Buchungen bearbeitet: Geschäftsstelle (Vorgabe), Büro, Verleih, Materialausgabe oder Team.
 Das Wort gilt in der ganzen Oberfläche, auf der Website, auf den Anfrageseiten und in den E-Mails, mit passendem Artikel („beim Büro“, „des Verleihs“) und auf Englisch mit eigenem Wort.
 Hast du einen E-Mail-Text angepasst, bleibt deine Fassung, wie sie ist; nur die Vorgaben folgen dem gewählten Wort.
 
 ## Tarife
 
-Unter *Verwaltung* › *Organisation* › *Tarife* pflegst du die Tarife, nach denen kramr Material berechnet.
+Unter *Verwaltung › Organisation › Tarife* pflegst du die Tarife, nach denen kramr Material berechnet.
 Eine neue Installation startet mit „Intern“ und „Extern“; du kannst beide umbenennen, weitere ergänzen und entfernen.
 Es gibt höchstens 6 und mindestens einen aktiven Tarif, und die Bezeichnung darf unter den aktiven nur einmal vorkommen.
 Mit den Pfeilen legst du die Reihenfolge fest.
@@ -109,27 +109,35 @@ Die beiden Tarife einer neuen Installation tragen eine Beispielbeschreibung, die
 Ein neu angelegter Tarif ist an jedem Material zunächst verleihbar und kostenlos; die Preise setzt du am Material oder per CSV-Import.
 
 Ein Tarif, der schon an einem Material (mit einem Preis oder als „nicht verleihbar“) oder einer Buchung hängt, wird beim Löschen archiviert statt gelöscht.
-Archivierte Tarife bleiben an alten Buchungen lesbar, sind für neue nicht wählbar und lassen sich unter *Archivierte Tarife* wieder aktivieren, solange Platz unter den 6 ist.
+Archivierte Tarife bleiben an alten Buchungen lesbar, sind für neue nicht wählbar und lassen sich unter „Archivierte Tarife“ wieder aktivieren, solange Platz unter den 6 ist.
 Der letzte aktive Tarif lässt sich nicht archivieren oder löschen.
 Jede Änderung steht im Änderungsprotokoll.
 
 ## Öffnungszeiten der Geschäftsstelle
 
-Auf der Seite *Öffnungszeiten* trägst du ein, wann die Geschäftsstelle besetzt ist.
+Auf der Seite „Öffnungszeiten“ trägst du ein, wann die Geschäftsstelle besetzt ist.
 Liegt der Abhol- oder Rückgabetermin einer Ausleihe außerhalb, zeigt kramr einen Hinweis, und wer den Termin setzt oder genehmigt, bestätigt ihn bewusst.
 Der Hinweis ist weich wie der Konflikt: Er ist kein Status und sperrt nichts.
 Sperren tragen ihn nie, weil dort nichts abgeholt oder zurückgebracht wird.
 
-- **Wochenzeiten:** Je Wochentag trägst du bis zu vier Zeiträume ein, etwa 09:00–12:00 und 14:00–18:00. Ein Tag ohne Zeitraum gilt als geschlossen. Das Ende gehört nicht mehr dazu: Bei Schluss um 18:00 liegt ein Termin um 18:00 außerhalb. Ein Zeitraum reicht nicht über Mitternacht; wer länger geöffnet hat, trägt zwei Zeiträume an zwei Tagen ein.
-- **Bundesland und Feiertage:** Die gesetzlichen Feiertage des gewählten Bundeslandes (Vorgabe Berlin) berechnet kramr selbst. An einem Feiertag gilt die Geschäftsstelle als geschlossen. Kirchliche Feiertage, die im Land nicht gesetzlich sind, kreuzt du einzeln an; was im Land gesetzlich ist, ist angekreuzt und gesperrt.
-- **Ausnahmen:** Betriebsferien, Brückentage oder abweichende Zeiten trägst du mit Datum oder Zeitraum und einer Bezeichnung ein, entweder als ganztägig geschlossen oder mit eigenen Zeiträumen. Eine Ausnahme gilt vor Feiertag und Wochentag, sie kann also an einem Feiertag öffnen. Silvester und örtliche Feiertage pflegst du hier.
+- **Wochenzeiten:** Je Wochentag trägst du bis zu vier Zeiträume ein, etwa 09:00–12:00 und 14:00–18:00. Ein Tag ohne Zeitraum gilt als geschlossen.
+  Das Ende gehört nicht mehr dazu: Bei Schluss um 18:00 liegt ein Termin um 18:00 außerhalb.
+  Ein Zeitraum reicht nicht über Mitternacht; wer länger geöffnet hat, trägt zwei Zeiträume an zwei Tagen ein.
+- **Bundesland und Feiertage:** Die gesetzlichen Feiertage des gewählten Bundeslandes (Vorgabe Berlin) berechnet kramr selbst.
+  An einem Feiertag gilt die Geschäftsstelle als geschlossen.
+  Kirchliche Feiertage, die im Land nicht gesetzlich sind, kreuzt du einzeln an; was im Land gesetzlich ist, ist angekreuzt und gesperrt.
+- **Ausnahmen:** Betriebsferien, Brückentage oder abweichende Zeiten trägst du mit Datum oder Zeitraum und einer Bezeichnung ein, entweder als ganztägig geschlossen oder mit eigenen Zeiträumen.
+  Eine Ausnahme gilt vor Feiertag und Wochentag, sie kann also an einem Feiertag öffnen.
+  Silvester und örtliche Feiertage pflegst du hier.
 - **Ohne Pflege kein Hinweis:** Solange kein Wochentag einen Zeitraum hat, zeigt kramr keinen Hinweis, auch nicht an Feiertagen.
-- **Wirkung auf bestehende Buchungen:** Der Hinweis wird bei jedem Lesen aus dem Termin und diesen Einstellungen berechnet. Wer die Zeiten ändert, ändert ihn also auch für bestehende Buchungen, ohne dass jemand neu bestätigen muss. Die Änderung steht in der Änderungshistorie der Einstellungen.
+- **Wirkung auf bestehende Buchungen:** Der Hinweis wird bei jedem Lesen aus dem Termin und diesen Einstellungen berechnet.
+  Wer die Zeiten ändert, ändert ihn also auch für bestehende Buchungen, ohne dass jemand neu bestätigen muss.
+  Die Änderung steht in der Änderungshistorie der Einstellungen.
 
 ## Einbettung als eigene Seite verlinken
 
 Eine Einbettung lässt sich auch ohne iFrame verlinken, etwa in einer Mail oder einem Messenger.
-Unter *Website-Einbindung* zeigt die Einbettung ihre Adresse mit dem Knopf „Adresse kopieren“; sie sieht so aus: `https://<deine-adresse>/embed/<Einbettung>`.
+Unter „Website-Einbindung“ zeigt die Einbettung ihre Adresse mit der Schaltfläche „Adresse kopieren“; sie sieht so aus: `https://<deine-adresse>/embed/<Einbettung>`.
 Für ein einzelnes Material hängst du `/items/<ID>?single` an diese Adresse.
 Die ID steht in der Adresszeile, wenn du das Material im Bestand öffnest (`…/items/<ID>`).
 Mit `?single` fehlt auf der Materialseite der Link „Zurück zur Übersicht“.
@@ -137,7 +145,7 @@ Es zeigt sich nur, was die Einbettung ohnehin zeigt: Ein Material außerhalb ihr
 
 ## Ausleihbedingungen
 
-Auf der Seite *Ausleihbedingungen* pflegst du einen Bedingungstext, den die anfragende Seite beim Einreichen einer Anfrage zur Kenntnis nimmt.
+Auf der Seite „Ausleihbedingungen“ pflegst du einen Bedingungstext, den die anfragende Seite beim Einreichen einer Anfrage zur Kenntnis nimmt.
 kramr liefert keinen Mustertext; Wortlaut und rechtliche Wirksamkeit der Klick-Bestätigung prüft die Organisation selbst.
 Der Text ist reiner Text mit höchstens 20 000 Zeichen; eine Leerzeile trennt Absätze.
 
@@ -157,7 +165,7 @@ Eine öffentliche Seite zeigt die gültige und jede frühere Fassung unter `/emb
 
 ## Rechtliche Links
 
-Auf der Seite *Recht und Datenschutz* pflegst du die Datenschutzerklärung und bis zu vier weitere Links, zum Beispiel Impressum, Kontakt oder die Website des Vereins.
+Auf der Seite „Recht und Datenschutz“ pflegst du die Datenschutzerklärung und bis zu vier weitere Links, zum Beispiel Impressum, Kontakt oder die Website des Vereins.
 Jeder Link besteht aus einer Beschriftung (höchstens 40 Zeichen, eine Zeile) und einer Adresse, die mit `https://` beginnt und keine Zugangsdaten enthält.
 Die weiteren Links lassen sich hinzufügen, verschieben und entfernen; die Reihenfolge ist die der Anzeige, die Datenschutzerklärung steht immer zuerst.
 
@@ -172,8 +180,8 @@ Umgibt die einbettende Website den Code mit einem eigenen `sandbox`-Attribut, br
 
 ## E-Mail-Texte an Anfragende
 
-Auf der Seite *E-Mail-Texte* änderst du Betreff und Text der E-Mails an Anfragende und Ausleihende: den Link zur Anfrage (selbst angefordert oder von der Geschäftsstelle ausgestellt), die Übernahme, die Ablehnung, die Mail mit dem Leihschein zur Bestätigung, die drei Mails nach einer Änderung (Buchung geändert, Zusatzkosten erfasst, Buchung storniert) und die drei Erinnerungen.
-Ob und wann die Erinnerungen hinausgehen, stellst du unter *Verwaltung → System → Benachrichtigungen* ein, siehe [Erinnerungen an Ausleihende](benachrichtigungen.md#erinnerungen-an-ausleihende).
+Auf der Seite „E-Mail-Texte“ änderst du Betreff und Text der E-Mails an Anfragende und Ausleihende: den Link zur Anfrage (selbst angefordert oder von der Geschäftsstelle ausgestellt), die Übernahme, die Ablehnung, die Mail mit dem Leihschein zur Bestätigung, die drei Mails nach einer Änderung (Buchung geändert, Zusatzkosten erfasst, Buchung storniert) und die drei Erinnerungen.
+Ob und wann die Erinnerungen hinausgehen, stellst du unter *Verwaltung › System › Benachrichtigungen* ein, siehe [Erinnerungen an Ausleihende](benachrichtigungen.md#erinnerungen-an-ausleihende).
 Die Schaltfläche „Leihschein bestätigen“, der PDF-Anhang und der Fuß mit dem Grund der Mail sind fest.
 Jede E-Mail gibt es in einer Du- und einer Sie-Fassung; welche verschickt wird, bestimmt die eingestellte Anrede.
 Eine Fassung ist entweder ganz die Vorgabe oder ganz angepasst, teilweise leere Felder nimmt kramr nicht an.
@@ -208,7 +216,7 @@ Die E-Mails an die Sachbearbeitung lassen sich nicht anpassen.
 ## Ansprechpersonen
 
 Unter *Verwaltung › Organisation › Ansprechpersonen* pflegst du das Verzeichnis der Personen, die zu Material Auskunft geben: Name (Pflicht), Funktion, E-Mail, Handynummer und ein Foto.
-Das Verzeichnis speichert sofort; die Standardperson darüber gilt erst mit *Speichern*.
+Das Verzeichnis speichert sofort; die Standardperson darüber gilt erst mit „Speichern“.
 
 Das Foto lädst du hoch, eine Adresse zum Einbinden gibt es nicht.
 Erlaubt sind JPEG, PNG und WebP bis 5 MB.
@@ -218,7 +226,7 @@ Foto, Name, E-Mail und Handynummer sind personenbezogene Daten; speichere sie nu
 Eine Person löschst du nach einer Bestätigung; Foto und Kontaktdaten werden dabei gelöscht.
 Die Bestätigung nennt, an wie vielen Kategorien und Materialien die Person eingetragen ist; diese erben danach wieder.
 Wie die Zuordnung an Kategorie und Material wirkt, steht unter [Bestand verwalten](../../user/inventory/index.md#ansprechperson).
-Die Person, die als Standardperson gewählt ist, lässt sich nicht löschen: wähle zuerst eine andere Person oder *Keine*.
+Die Person, die als Standardperson gewählt ist, lässt sich nicht löschen: wähle zuerst eine andere Person oder „Keine“.
 Nur ein Admin ändert das Verzeichnis; Sachbearbeitung sieht es in Auswahllisten.
 
 ### Rücksprache vor der Genehmigung
@@ -232,9 +240,9 @@ Das Kennzeichen steht im Änderungsprotokoll; wird eine Person gelöscht, entfä
 ### Ansprechperson in der Einbettung
 
 Eine Einbettung zeigt die Ansprechperson nur, wenn zwei Dinge zusammenkommen.
-In der Einbettung (*Verwaltung › System › Website-Einbindung*) ist *Ansprechperson anzeigen* angehakt; die Vorgabe ist aus, und der Haken gilt nur für diese eine Einbettung.
+In der Einbettung (*Verwaltung › System › Website-Einbindung*) ist „Ansprechperson anzeigen“ angehakt; die Vorgabe ist aus, und der Haken gilt nur für diese eine Einbettung.
 Und an der Person selbst ist angehakt, welche Felder öffentlich sind: Name, Foto, E-Mail und Handynummer, jeweils einzeln, Vorgabe alle aus.
 Im Materialdetail der Einbettung steht dann unter „Bei Fragen“ die wirksame Ansprechperson des Materials mit genau diesen Feldern; die Funktion zeigt die Einbettung nie.
 Gibt die Person kein Feld frei, erscheint der Abschnitt nicht.
-Nimm einen Haken zurück, ist das Feld sofort nicht mehr öffentlich; ein bereits geladenes Foto kann im Zwischenspeicher eines Browsers noch bis zu einer Minute stehen bleiben.
+Nimm einen Haken zurück, ist das Feld sofort nicht mehr öffentlich; ein bereits geladenes Foto kann im Browser-Cache noch bis zu einer Minute stehen bleiben.
 Gib Felder nur mit dem Einverständnis der Person frei, die Einbettung ist ohne Anmeldung erreichbar.

@@ -20,7 +20,7 @@ openssl rand -base64 32
 Er schützt nur die verschlüsselte Kopie.
 Ob ein Link gültig ist, prüft kramr unabhängig davon.
 Ein Datenbank-Dump ohne den Schlüssel gibt keinen Link preis.
-Behandle den Schlüssel wie die übrigen Geheimnisse: nicht ins Repository und nicht in dasselbe Backup wie die Datenbank.
+Behandle den Schlüssel wie die übrigen Secrets: nicht ins Repository und nicht in dasselbe Backup wie die Datenbank.
 
 ## Schlüssel setzen
 

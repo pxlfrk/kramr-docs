@@ -23,8 +23,8 @@ Deine eigene Rolle zeigt das Symbol vor deinem Namen oben rechts: ein Schild fü
 Fährst du mit der Maus über deinen Namen, steht sie ausgeschrieben.
 Die englischen Namen der dritten Spalte begegnen dir nur in der Betreiberdokumentation, etwa bei den Gruppen des Anmeldedienstes.
 
-- Die Bereiche **Nutzerverwaltung**, **Organisation** und **System** unter „Verwaltung“ sehen nur Administratoren.
-  Die **Stammdaten** (Kategorien, Standorte, Parameter) pflegt die Sachbearbeitung, die Rolle Nur-Lesen sieht sie.
+- Die Bereiche „Nutzerverwaltung“, „Organisation“ und „System“ unter „Verwaltung“ sehen nur Admins.
+  Die „Stammdaten“ (Kategorien, Standorte, Parameter) pflegt die Sachbearbeitung, die Rolle Nur-Lesen sieht sie.
 - Was du nicht darfst, blendet die Oberfläche aus.
   Durchgesetzt wird es immer vom Server.
 - Eine geänderte Rolle gilt nach spätestens etwa einer Minute.

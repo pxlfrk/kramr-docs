@@ -16,9 +16,10 @@ Zum Ausprobieren gibt es die [Demo](../../user/demo/index.md).
 
 - Eine eigene kramr-Instanz unter `<name>.kramr.de` mit eigener Datenbank.
 - Updates werden eingespielt, nur fertige Versionen, keine Vorabversionen.
-- Jede Nacht eine Sicherung der Datenbank und der Bilder, die 14 Tage aufbewahrt wird.
+- Jede Nacht ein Backup der Datenbank und der Bilder, die 14 Tage aufbewahrt wird.
 - Anmeldung über einen Anmeldedienst, der gemeinsam festgelegt wird, zum Beispiel den eures Verbands.
-- Den Menüpunkt „Fehler oder Feedback melden“: Er ist in gehosteten Instanzen eingeschaltet. Was dabei gesendet wird und an wen, steht unter [Datenschutzbegehren](../datenschutz/index.md#fehler-und-feedback-aus-kramr).
+- Den Menüpunkt „Fehler oder Feedback melden“: Er ist in gehosteten Instanzen eingeschaltet.
+  Was dabei gesendet wird und an wen, steht unter [Datenschutzbegehren](../datenschutz/index.md#fehler-und-feedback-aus-kramr).
 
 ## Startphase
 
@@ -33,7 +34,7 @@ Nutzer, Rollen, Einstellungen und Inhalte verwaltet ihr selbst.
 Fragen zur Bedienung beantwortet das [Anwender-Handbuch](../../user/getting-started/index.md).
 
 Wenn ihr feste Zusagen braucht, betreibt kramr selbst oder bei einem Dienstleister.
-Für den Umzug bekommt ihr eure Daten als Sicherung, die ihr in eine eigene Installation einspielen könnt, siehe [Restore](../runbooks/restore.md).
+Für den Umzug bekommt ihr eure Daten als Backup, die ihr in eine eigene Installation einspielen könnt, siehe [Restore](../runbooks/restore.md).
 
 ## Vertrag und Datenschutz
 
