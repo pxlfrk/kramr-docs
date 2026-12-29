@@ -820,3 +820,75 @@ a.k-grid-card:hover {
   transform: rotate(var(--k-tilt, 0deg));
   box-shadow: 5px 5px 0 var(--kramr-shadow);
 }
+
+/* Draft: a phone next to the embed, a floating card next to the booking, a grid of three. */
+.k-phone-wrap {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+.k-phone {
+  position: absolute;
+  right: -1rem;
+  bottom: -2.5rem;
+  width: 11.5rem;
+  max-width: 34%;
+  overflow: hidden;
+  background: var(--lotus-surface, #fff);
+  border: 1.5px solid var(--lotus-text-strong);
+  border-radius: 1.4rem;
+  padding: 0.6rem 0.35rem;
+  box-shadow: 5px 5px 0 var(--kramr-shadow);
+  transform: rotate(2deg);
+}
+.k-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+}
+.k-phone .k-img-dark {
+  display: none;
+}
+[data-theme='dark'] .k-phone .k-img-light {
+  display: none;
+}
+[data-theme='dark'] .k-phone .k-img-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] .k-phone .k-img-light {
+    display: none;
+  }
+  [data-theme='system'] .k-phone .k-img-dark {
+    display: block;
+  }
+}
+.k-card-float {
+  position: absolute;
+  left: -1.5rem;
+  bottom: -2rem;
+  width: 30rem;
+  max-width: 80%;
+  transform: rotate(-1.5deg);
+  box-shadow: 5px 5px 0 var(--kramr-shadow);
+}
+.k-card-float img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.k-grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+@media (min-width: 900px) {
+  .k-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .k-phone {
+    right: 0;
+  }
+  .k-card-float {
+    left: 0;
+  }
+}

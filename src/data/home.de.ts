@@ -62,11 +62,11 @@ export const home = {
       'den Anhänger',
     ],
     description:
-      'kramr weiß es. Bestand, Buchungen, Abholung und Rückgabe an einem Ort – ohne Tabellen, ohne doppelt vergebenes Material, ohne Zettelwirtschaft.',
+      'kramr weiß es. Bestand, Anfragen, Leihschein, Abholung und Rückgabe an einem Ort – ohne Tabellen, ohne doppelt vergebenes Material, ohne Zettelwirtschaft.',
     actions: [
-      { label: 'Anwender-Handbuch', href: '/docs/user/getting-started/', primary: true },
-      { label: 'Betreiber-Guide', href: '/docs/admin/installation/', primary: false },
-      { label: 'Demo ausprobieren', href: '/docs/user/demo/', primary: false },
+      { label: 'Demo ausprobieren', href: '/docs/user/demo/', primary: true },
+      { label: 'Anwender-Handbuch', href: '/docs/user/getting-started/', primary: false },
+      { label: 'Betreiber-Handbuch', href: '/docs/admin/installation/', primary: false },
     ],
     tags: [
       {
@@ -104,11 +104,11 @@ export const home = {
     ],
   },
   facts: [
-    'MIT-Lizenz',
+    'Freie Software (MIT)',
     'Docker Compose + PostgreSQL',
     'Single Sign-on (OIDC)',
-    'Eigener Server, eigene Daten',
-    'Skalierbar',
+    'Selbst betreiben oder hosten lassen',
+    'Deutsch und Englisch',
   ],
   features: [
     {
@@ -116,11 +116,11 @@ export const home = {
       eyebrow: '01 · Anfragen per Link',
       title: 'Anfrage per Link statt Mailpingpong.',
       description:
-        'Wer ausleihen möchte, bekommt einen persönlichen Link per E-Mail. Damit stellt sie oder er die Anfrage in Ruhe zusammen, speichert sie und reicht sie ein. Ihr prüft – und übernehmt sie als Entwurf.',
+        'Wer ausleihen möchte, bekommt einen persönlichen Link per E-Mail. Damit stellt sie oder er die Anfrage in Ruhe zusammen, wählt den passenden Tarif und reicht sie ein. Ihr prüft – und übernehmt sie als Entwurf.',
       points: [
         'Kein Konto nötig, nur eine E-Mail-Adresse.',
-        'Zwischenstand speichern und später weitermachen.',
-        'Ablehnen nur mit Begründung – nachvollziehbar für beide Seiten.',
+        'Tarif selbst wählen, eure Ausleihbedingungen beim Einreichen bestätigen.',
+        'Vorher sehen, welche E-Mail an wen hinausgeht – Ablehnen nur mit Begründung.',
       ],
       more: {
         label: 'Buchungsanfragen im Handbuch',
@@ -130,17 +130,17 @@ export const home = {
     {
       id: 'einbettung',
       focus: {
-        title: 'Kategorienfilter',
+        title: 'Die Anleitung gleich dabei',
         description:
-          'Besucher grenzen die Materialliste nach Kategorie ein und finden auch bei einem großen Bestand sofort, was sie suchen.',
+          'Bedienungsanleitung, Datenblatt oder Herstellerseite hängen am Material. PDFs öffnen sich direkt in kramr, auch am Handy – mit Suche, Zoom und Herunterladen.',
       },
       eyebrow: '02 · Einbettung',
       title: 'Die Materialliste auf eurer Website.',
       description:
-        'Die Einbettung auf eurer Seite zeigt, was ihr verleiht – mit Fotos, Kategorien und Suche. Besucher fragen direkt von dort an. Pflegen müsst ihr nichts doppelt.',
+        'Die Einbettung auf eurer Seite zeigt, was ihr verleiht – mit Bildern, Preisen je Tarif und freier Menge im Zeitraum. Besucher fragen direkt von dort an. Pflegen müsst ihr nichts doppelt.',
       points: [
-        'Läuft in jeder Seite, auch im Baukasten oder WordPress.',
-        'Hinweis, wenn Material nur für intern oder nur für extern gedacht ist.',
+        'Läuft in jeder Seite, auch im Baukasten oder WordPress – oder als eigener Link.',
+        'Preise und Preishinweise je Tarif, auf Wunsch mit Ansprechperson.',
         'Nur erlaubte Webseiten dürfen einbetten – das legt ihr selbst fest.',
       ],
       more: {
@@ -153,11 +153,12 @@ export const home = {
       eyebrow: '03 · Bestand',
       title: 'Jedes Zelt hat einen Namen. Jedes Feldbett eine Zahl.',
       description:
-        'Menge oder Einzelstück, Sets mit Zubehör, Fotos, Eigenschaften. Material wird nie gelöscht, nur archiviert – die Historie bleibt heil.',
+        'Menge oder Einzelstück, Sets mit Zubehör, Bilder, Dokumente, Eigenschaften. Als Tabelle oder als Raster mit Bildern. Material wird nie gelöscht, nur archiviert – die Historie bleibt heil.',
       points: [
         'Pflichtsets buchen alle Teile automatisch mit.',
-        'Suche findet auch bei Umlauten und Tippfehlern.',
-        'Import per CSV, wenn schon eine Liste existiert.',
+        'Standorte verschachteln, viele Materialien auf einmal ändern.',
+        'Auswertung der Nutzung: was oft geht, was nur Platz braucht.',
+        'Import und Export per CSV, Suche auch bei Tippfehlern.',
       ],
       more: { label: 'Material und Sets im Handbuch', href: '/docs/user/inventory/' },
     },
@@ -169,23 +170,26 @@ export const home = {
         'Liste und Kalender zeigen, was wann wo ist. Reicht der Bestand nicht, markiert kramr den Konflikt – als Hinweis, nicht als Sperre. Genehmigen könnt ihr trotzdem, wenn ihr das bewusst bestätigt.',
       points: [
         'Eine Rechenregel für Liste, Kalender und Anfrage – kein Widerspruch.',
+        'Öffnungszeiten mit Feiertagen: Termine außerhalb fallen sofort auf.',
+        'Abholungen und Rückgaben als Abo in der eigenen Kalender-App.',
         'Sperren für Wartung oder Eigennutzung.',
       ],
       more: { label: 'Kalenderansicht im Handbuch', href: '/docs/user/calendar/' },
     },
+    {
+      id: 'leihschein',
+      eyebrow: '05 · Leihschein und Rücksprache',
+      title: 'Ausgemacht ist ausgemacht.',
+      description:
+        'Mit der Genehmigung hält kramr den Leihschein fest und schickt ihn der ausleihenden Person. Sie bestätigt ihn mit einem Klick – oder ihr tragt die Bestätigung vor Ort ein. Ändert sich danach etwas, seht ihr vorher und nachher.',
+      points: [
+        'Leihschein als PDF, mit euren Ausleihbedingungen und Unterschriftsfeld.',
+        'Rücksprache mit der Ansprechperson per Mail – sie bestätigt oder lehnt ab.',
+        'Packliste zum Abhaken, mit QR-Code zurück zur Buchung.',
+      ],
+      more: { label: 'Leihschein und Bestätigung im Handbuch', href: '/docs/user/lending-slip/' },
+    },
   ] satisfies Feature[],
-  embed: {
-    url: 'jugendwerk-beispielstadt.de/verleih',
-    site: 'Jugendwerk Beispielstadt',
-    tagline: 'Gruppen · Lager · Verleih',
-    badge: 'kramr-Einbettung',
-    filter: { search: 'Name oder Beschreibung', category: 'Alle Kategorien', period: 'Zeitraum' },
-    items: [
-      { name: 'Zelt 4-Personen', meta: '6 verfügbar', note: 'Für alle', tone: 'green' },
-      { name: 'Beamer', meta: 'Nr. 0008', note: 'Nur intern', tone: 'mustard' },
-      { name: 'Bollerwagen', meta: 'Nr. 0017', note: 'Für alle', tone: 'rose' },
-    ],
-  },
   email: {
     from: 'Von: Jugendwerk Beispielstadt',
     subject: 'Deine Anfrage bei uns',
@@ -194,7 +198,7 @@ export const home = {
   },
   flow: {
     id: 'ablauf',
-    eyebrow: '05 · Ablauf',
+    eyebrow: '06 · Ablauf',
     title: 'Vom Entwurf bis zum letzten Kochtopf.',
     description:
       'Vier Stationen, jede nachvollziehbar. Verklickt? Jeder Schritt lässt sich einen Schritt zurücknehmen – und steht in der Historie.',
@@ -225,7 +229,7 @@ export const home = {
       eyebrow: 'Rückgabe',
       title: 'Position für Position, auch über mehrere Tage.',
       description:
-        '10 Stück zurück, 1 beschädigt, 1 verloren – jede Zeile mit eigenem Vermerk. Beschädigtes und Verlorenes mindert den Bestand, die Historie merkt es sich.',
+        '10 Stück zurück, 1 beschädigt, 1 verloren – jede Zeile mit eigenem Vermerk. Beschädigtes und Verlorenes mindert den Bestand, die Historie merkt es sich, und die Bezahlung erinnert an die Zusatzkosten.',
       states: [
         { label: '10 in Ordnung', tone: 'ok' },
         { label: '1 beschädigt', tone: 'damaged' },
@@ -299,21 +303,39 @@ export const home = {
     title: 'Der Rest, den ein Verleih braucht.',
     items: [
       {
+        icon: 'lucide:table-properties',
+        title: 'Tarife und Bezahlung',
+        description:
+          'Bis zu sechs Tarife mit eigenen Preisen. Der Betrag ergibt sich aus den Positionen, mit Rechenweg und Zusatzkosten.',
+      },
+      {
         icon: 'lucide:bell',
         title: 'Erinnerungen',
         description:
-          'Vor der Abholung und bei Überfälligem. Per E-Mail oder Webhook, einmal am Morgen.',
+          'An euer Team und, wenn ihr wollt, an Ausleihende: vor der Abholung, vor der Rückgabe, bei Überfälligem.',
+      },
+      {
+        icon: 'lucide:mail',
+        title: 'Eure E-Mails, eure Worte',
+        description:
+          'Texte in Du- und Sie-Fassung mit Vorschau. Und ob ihr Geschäftsstelle, Büro oder Verleih heißt, stellt ihr ein.',
       },
       {
         icon: 'lucide:shield-check',
         title: 'Single Sign-on und Rollen',
         description:
-          'Anmeldung über euren Single-Sign-on-Anbieter (OIDC), mit abgestuften Rechten.',
+          'Anmeldung über euren Anmeldedienst (OIDC), Rollen auf Wunsch aus dessen Gruppen.',
       },
       {
-        icon: 'lucide:table-properties',
-        title: 'Preise und Tarife',
-        description: 'Intern, extern oder Eigennutzung – kramr rechnet, ihr entscheidet.',
+        icon: 'lucide:search',
+        title: 'Alles in einer Suche',
+        description: 'Strg + K findet Buchungen, Material und Kontakte zugleich.',
+      },
+      {
+        icon: 'lucide:activity',
+        title: 'Betrieb im Blick',
+        description:
+          'Updates, Systemzustand und Sicherheitshinweise auf einer Seite, Testmail und Test-Webhook inklusive.',
       },
     ],
   },
@@ -323,7 +345,7 @@ export const home = {
     items: [
       {
         head: 'Kein Abo nötig.',
-        text: 'kramr ist freie Software. Ihr betreibt sie selbst und entscheidet, wann ihr aktualisiert. Wer das nicht selbst machen will: Hosting ist im Moment für einige Vereine auf Anfrage möglich – kostenlos und ohne Support.',
+        text: 'kramr ist freie Software. Ihr betreibt sie selbst und entscheidet, wann ihr aktualisiert. Wer das nicht selbst machen will: Hosting über kramr.de ist im Moment für einige Vereine auf Anfrage möglich – kostenlos und ohne Support.',
       },
       {
         head: 'Keine Abhängigkeit.',
@@ -331,7 +353,11 @@ export const home = {
       },
       {
         head: 'Keine Zahlungsabwicklung.',
-        text: 'kramr berechnet den Tarif, ihr kassiert wie bisher.',
+        text: 'kramr berechnet den Betrag, ihr kassiert wie bisher – oder rechnet über amosWEB ab.',
+      },
+      {
+        head: 'Keine versteckte Telemetrie.',
+        text: 'Die anonyme Nutzungsstatistik ist optional, und kramr zeigt genau, was sie meldet.',
       },
     ],
   },
@@ -351,10 +377,19 @@ export const home = {
       {
         icon: 'lucide:server',
         kicker: 'Betreiber',
-        title: 'Betreiber-Guide',
+        title: 'Betreiber-Handbuch',
         description: 'Installation, Single Sign-on, Backup, Updates und Betrieb.',
-        label: 'Guide lesen',
+        label: 'Handbuch lesen',
         href: '/docs/admin/installation/',
+      },
+      {
+        icon: 'lucide:cloud',
+        kicker: 'Hosting',
+        title: 'Hosting über kramr.de',
+        description:
+          'Eine eigene Instanz ohne eigenen Server – was dazugehört und wie ihr anfragt.',
+        label: 'Mehr erfahren',
+        href: '/docs/admin/hosting/',
       },
       {
         icon: 'lucide:code-xml',
@@ -369,10 +404,11 @@ export const home = {
   cta: {
     title: 'Heute installiert, am Wochenende verliehen.',
     description:
-      'Ein Server, Docker Compose, PostgreSQL. Der Betreiber-Guide führt durch jeden Schritt.',
+      'Ein Server, Docker Compose, PostgreSQL. Das Betreiber-Handbuch führt durch jeden Schritt.',
     actions: [
-      { label: 'Betreiber-Guide öffnen', href: '/docs/admin/installation/' },
+      { label: 'Betreiber-Handbuch öffnen', href: '/docs/admin/installation/' },
       { label: 'Demo ausprobieren', href: '/docs/user/demo/' },
+      { label: 'Hosting anfragen', href: '/docs/admin/hosting/' },
       // The source code is not public yet, so the button is shown disabled.
       { label: 'Quellcode auf GitHub', note: '(soon)' },
     ] satisfies CtaAction[],

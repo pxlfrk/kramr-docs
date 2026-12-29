@@ -7,6 +7,14 @@ import '../styles/landing.css';
 import anfrageDark from '../assets/screenshots/anfrage-dunkel.webp';
 import anfrageLight from '../assets/screenshots/anfrage-hell.webp';
 import bestandDark from '../assets/screenshots/bestand-dunkel.webp';
+import buchungDark from '../assets/screenshots/buchung-dunkel.webp';
+import buchungLight from '../assets/screenshots/buchung-hell.webp';
+import einbettungDark from '../assets/screenshots/einbettung-dunkel.webp';
+import einbettungLight from '../assets/screenshots/einbettung-hell.webp';
+import pdfDark from '../assets/screenshots/pdf-handy-dunkel.webp';
+import pdfLight from '../assets/screenshots/pdf-handy-hell.webp';
+import rueckspracheDark from '../assets/screenshots/ruecksprache-dunkel.webp';
+import rueckspracheLight from '../assets/screenshots/ruecksprache-hell.webp';
 import bestandLight from '../assets/screenshots/bestand-hell.webp';
 import kalenderDark from '../assets/screenshots/kalender-dunkel.webp';
 import kalenderLight from '../assets/screenshots/kalender-hell.webp';
@@ -14,8 +22,7 @@ import rueckgabeDark from '../assets/screenshots/rueckgabe-dunkel.webp';
 import rueckgabeLight from '../assets/screenshots/rueckgabe-hell.webp';
 
 // The base path is added to every site link after the build (plugins/base-path.mjs).
-const [anfragen, einbettung, bestand, uebersicht] = home.features;
-const embedIcons = ['lucide:tent', 'lucide:projector', 'lucide:package'];
+const [anfragen, einbettung, bestand, uebersicht, leihschein] = home.features;
 ---
 
 <BaseLayout title={home.title} description={home.hero.description}>
@@ -112,7 +119,7 @@ const embedIcons = ['lucide:tent', 'lucide:projector', 'lucide:package'];
           {
             einbettung.focus && (
               <div class="k-focus">
-                <Icon name="lucide:list-filter" class="size-6" aria-hidden="true" />
+                <Icon name="lucide:file-text" class="size-6" aria-hidden="true" />
                 <div>
                   <b>{einbettung.focus.title}</b>
                   <p>{einbettung.focus.description}</p>
@@ -125,40 +132,16 @@ const embedIcons = ['lucide:tent', 'lucide:projector', 'lucide:package'];
           </ul>
           <a class="k-more" href={einbettung.more.href}><Icon name="lucide:book-open" class="size-4" aria-hidden="true" />{einbettung.more.label}</a>
         </div>
-        <div class="k-split-visual">
-          <div class="k-mock">
-            <div class="k-bar">
-              <span class="k-dot"></span><span class="k-dot"></span><span class="k-dot"></span>
-              <span class="k-url">{home.embed.url}</span>
-            </div>
-            <div class="k-site-head">
-              <div class="k-disp" style="font-size:1.5rem;font-weight:800">{home.embed.site}</div>
-              <div class="k-small">{home.embed.tagline}</div>
-            </div>
-            <div class="k-embed">
-              <span class="k-embed-badge">{home.embed.badge}</span>
-              <div class="k-embed-filter">
-                <span class="k-field">{home.embed.filter.search}</span>
-                <span class="k-field k-field--ring">{home.embed.filter.category} ▾</span>
-                <span class="k-field">{home.embed.filter.period}</span>
-              </div>
-              <div class="k-embed-grid">
-                {
-                  home.embed.items.map((item, index) => (
-                    <div class="k-card k-embed-card">
-                      <div class="k-embed-art" data-tone={item.tone}>
-                        <Icon name={embedIcons[index] ?? 'lucide:package'} class="size-10" />
-                      </div>
-                      <div class="k-embed-info">
-                        <b>{item.name}</b>
-                        <div class="k-mono k-small" style="margin-bottom:0.5rem">{item.meta}</div>
-                        <span class="k-pill" data-tone="draft">{item.note}</span>
-                      </div>
-                    </div>
-                  ))
-                }
-              </div>
-            </div>
+        <div class="k-split-visual k-phone-wrap">
+          <Shot
+            light={einbettungLight}
+            dark={einbettungDark}
+            url="jugendwerk-beispielstadt.de / verleih"
+            alt="Die Einbettung auf einer Vereins-Website: Materialkarten mit Bildern und Preisen je Tarif, Filter nach Kategorie, Tarif und Zeitraum."
+          />
+          <div class="k-phone">
+            <img class="k-img-light" src={pdfLight.src} width={pdfLight.width} height={pdfLight.height} alt="Eine Aufbauanleitung als PDF, geöffnet am Handy." loading="lazy" decoding="async" />
+            <img class="k-img-dark" src={pdfDark.src} width={pdfDark.width} height={pdfDark.height} alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -181,7 +164,7 @@ const embedIcons = ['lucide:tent', 'lucide:projector', 'lucide:package'];
             light={bestandLight}
             dark={bestandDark}
             url="kramr / Bestand"
-            alt="Die Bestandsliste mit Kategorien, Standorten, Beständen und Preisen."
+            alt="Der Bestand als Raster: Karten mit Bild, Kategorie, Standort, Bestand und Preisen je Tarif."
           />
         </div>
       </div>
@@ -204,9 +187,36 @@ const embedIcons = ['lucide:tent', 'lucide:projector', 'lucide:package'];
             light={kalenderLight}
             dark={kalenderDark}
             url="kramr / Buchungen / Kalender"
-            alt="Der Buchungskalender, Monatsansicht, mit Buchungen in verschiedenen Status."
+            alt="Der Buchungskalender, Monatsansicht, mit Buchungen in verschiedenen Status und markierten Konflikten."
           />
           <div class="k-sticker k-sticker--warn">Konflikt = Hinweis, keine Sperre</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Lending slip and consultation -->
+    <section id={leihschein.id} class="k-sec">
+      <div class="k-wrap k-split">
+        <div class="k-split-text">
+          <div class="k-eyebrow">{leihschein.eyebrow}</div>
+          <h2 class="k-h2">{leihschein.title}</h2>
+          <p class="k-lead">{leihschein.description}</p>
+          <ul class="k-points">
+            {leihschein.points.map((point) => <li><Icon name="lucide:check" class="size-5" /><span>{point}</span></li>)}
+          </ul>
+          <a class="k-more" href={leihschein.more.href}><Icon name="lucide:book-open" class="size-4" aria-hidden="true" />{leihschein.more.label}</a>
+        </div>
+        <div class="k-split-visual k-request-wrap">
+          <Shot
+            light={buchungLight}
+            dark={buchungDark}
+            url="kramr / Buchungen / B26-53"
+            alt="Eine genehmigte Buchung: Status mit Leihschein und ausstehender Bestätigung, Materialpositionen mit Pflicht-Set, Aktionen Packliste und Leihschein."
+          />
+          <div class="k-mock k-card-float">
+            <img class="k-img-light" src={rueckspracheLight.src} width={rueckspracheLight.width} height={rueckspracheLight.height} alt="Die Karte Rücksprache: Ansprechperson, offene Rückfrage, Zusammenfassung senden." loading="lazy" decoding="async" />
+            <img class="k-img-dark" src={rueckspracheDark.src} width={rueckspracheDark.width} height={rueckspracheDark.height} alt="" loading="lazy" decoding="async" />
+          </div>
         </div>
       </div>
     </section>
@@ -309,7 +319,7 @@ const embedIcons = ['lucide:tent', 'lucide:projector', 'lucide:package'];
       <div class="k-wrap">
         <div class="k-eyebrow">Außerdem</div>
         <h2 class="k-h2">{home.extras.title}</h2>
-        <div class="k-grid">
+        <div class="k-grid k-grid--3">
           {
             home.extras.items.map((item) => (
               <div class="k-card k-grid-card">
