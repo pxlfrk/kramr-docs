@@ -21,27 +21,46 @@ Schlagworte: Dokumente · Kalender · Erinnerungen · Preishinweise · Feedback
 
 - 📦 An jedes Material lassen sich PDF-Dokumente und Links hängen, etwa die Bedienungsanleitung oder die Seite des Herstellers; je Eintrag legst du fest, ob er auch auf der Website erscheint.
 - 📦 PDF-Dokumente am Material öffnen sich mit einem Tipp direkt in kramr, auch auf der Website und am Handy: mit Suche im Text, Zoom, Seitenübersicht, Drucken und einem Knopf „Herunterladen“.
-- 📦 Neben dem allgemeinen Preishinweis kann jeder Tarif eines Materials einen eigenen Preishinweis tragen, etwa „zzgl. 50 € Kaution“ nur für Externe; du legst ihn über das Symbol am Ende der Tarifzeile an, und die Website zeigt ihn unter dem Preis des Tarifs.
+- 📦 Neben dem allgemeinen Preishinweis kann jeder Tarif eines Materials einen eigenen Preishinweis tragen, etwa „zzgl. 50 € Kaution“ nur für Externe; du legst ihn mit dem Knopf „Hinweis“ am Ende der Tarifzeile an, und die Website zeigt ihn unter dem Preis des Tarifs.
 - 📋 Der Leihschein öffnet sich in der Buchung und auf der Bestätigungsseite für Ausleihende in kramrs eigener PDF-Anzeige statt im Browser, mit einem Knopf „Herunterladen“; die Packliste öffnet sich weiter im Browser, weil sie dort am schärfsten druckt.
 - 📋 Abholungen und Rückgaben lassen sich in der eigenen Kalender-App abonnieren: Im Profil erzeugst du dafür eine persönliche Adresse, wahlweise für alle Buchungen oder nur für deine eigenen; Kontaktdaten stehen nicht darin, und ein Admin kann die Abos abschalten.
-- 📋 kramr erinnert Ausleihende auf Wunsch per E-Mail an Abholung, Rückgabe und überfälliges Material: Ein Admin schaltet das je Anlass bei den E-Mail-Texten ein, legt die Tage fest und passt die Texte an; an einer einzelnen Buchung lässt es sich unter „Mitteilungen“ abschalten. Ohne Einschalten ändert sich nichts.
-- ⚙️ Unter „Version & Updates“ lässt sich eine anonyme Nutzungsstatistik einschalten, die einmal täglich Version und grobe Größe an kramr.de meldet und genau zeigt, was gesendet wird; selbst betrieben ist sie ab Werk aus.
+- 📋 kramr erinnert Ausleihende auf Wunsch per E-Mail an Abholung, Rückgabe und überfälliges Material: Ein Admin schaltet das je Anlass unter „Benachrichtigungen“ ein, gleich neben den Erinnerungen an das Team, legt die Tage fest und passt die Texte unter „E-Mail-Texte“ an; an einer einzelnen Buchung lässt es sich unter „Mitteilungen“ abschalten. Ohne Einschalten ändert sich nichts.
+- ⚙️ Unter „Version und Updates“ lässt sich eine anonyme Nutzungsstatistik einschalten, die einmal täglich Version und grobe Größe an kramr.de meldet und genau zeigt, was gesendet wird; selbst betrieben ist sie ab Werk aus.
+- ⚙️ Wie die Stelle heißt, die Anfragen und Buchungen bearbeitet, lässt sich unter „Auftritt“ wählen: Geschäftsstelle, Büro, Verleih, Materialausgabe oder Team. Das Wort erscheint mit passendem Artikel überall in kramr, auf der Website und in den E-Mails; selbst geschriebene E-Mail-Texte bleiben, wie sie sind.
 - 🖥️ Betreiber: Der Reverse Proxy muss auch die Adressen der Kalender-Abos vom Protokoll ausnehmen; die Vorlagen in der Anleitung sind angepasst und sollten übernommen werden.
 - 🖥️ Fehler und Feedback lassen sich direkt aus kramr melden, mit sichtbarer Liste dessen, was gesendet wird; der Menüpunkt erscheint nur, wenn der Betreiber eine Annahmestelle eingetragen hat.
 
 ### Verbesserungen
 
 - 📦 Wer die Ansprechperson eines Materials ändert, steht jetzt mit der Person vorher und nachher in der Historie des Materials.
+- 📦 Im Materialdetail lassen sich die Karten auf- und zuklappen: Leere Karten wie Bilder oder Dokumente sind zugeklappt, die Kernfelder immer offen, und eine zugeklappte Karte nennt in ihrer Kopfzeile das Wichtigste, etwa die Preise je Tarif oder ob die Ansprechperson geerbt ist.
+- 📦 In der Sortierung der Rasteransicht heißen die Tarife jetzt „Preis Intern“, „Preis Extern“ usw., damit klar ist, dass nach dem Preis sortiert wird.
 - 📋 In der Bezahlung einer Buchung zeigt ein Info-Symbol neben dem Material dessen Preishinweise, den allgemeinen und den des Tarifs der Buchung, damit sie beim Schreiben der Rechnung zur Hand sind.
-- 🖥️ In den Neuigkeiten bleibt die Liste der Versionen am Rand beim Scrollen stehen, sodass man jederzeit zu einer anderen Version springen kann.
+- ⚙️ Die Erklärung unter jeder Einstellung in der Verwaltung ist auf einen Satz gekürzt.
+- 🖥️ In den Neuigkeiten bleibt die Liste der Versionen am Rand beim Scrollen stehen und hebt die Version hervor, bei der man gerade liest, sodass man jederzeit zu einer anderen springen kann.
+- 🖥️ Die eigene Rolle steht in der Kopfzeile als Symbol vor dem Namen statt als Abzeichen dahinter, damit der Name mehr Platz hat; ausgeschrieben erscheint sie beim Darüberfahren.
+- 🖥️ Aktionen in Tabellen und Listen sehen überall gleich aus: Bearbeiten, Löschen, Archivieren, Verschieben und Kopieren als umrandetes Symbol, das beim Darüberfahren seinen Namen zeigt, seltenere Aktionen wie „Link widerrufen“ oder „Hinweis“ am Tarif mit Text.
+- 🖥️ Wiederkehrende Teile der Oberfläche sehen überall gleich aus: „Wird sofort gespeichert“ steht immer mit Blitz neben dem Kartentitel, „Weitere Aktionen“ öffnet sich über „…“ statt über ein Zahnrad, Dialoge schließen mit demselben umrandeten Kreuz, Aufklappmenüs haben einen Rahmen, und im Anfragedetail und im Profil steht die Beschriftung wie im Buchungsdetail über dem Wert.
+- 🖥️ In den Filterzeilen bleibt „Ansicht“ rechts in der ersten Zeile, Kategoriepfade stehen überall als „Zelte › SG20“, und die öffentlichen Seiten zeigen ohne eigenes Logo das Zeichen von kramr statt eines grauen Pakets.
+- 🖥️ Am Handy lassen sich die Ankreuzkästchen in Tabellen leichter treffen, „Alle als gelesen markieren“ erscheint nur bei ungelesenen Einträgen, das Profil kommt ohne Seitenleiste aus, und es heißt „Speichern und neu“, „Recht und Datenschutz“ und „Version und Updates“.
+- 🖥️ Die Dokumentation auf kramr.de ist in der Seitenleiste nach Themen gegliedert, zeigt aktuelle und zusätzliche Bildschirmfotos, und breite Tabellen und lange Variablennamen bleiben auch am Handy in der Textspalte; Fachbegriffe für den Betrieb heißen durchgehend gleich, etwa „Secret“, „Backup“ und „Log“.
+- 🖥️ Die Startseite von kramr.de zeigt den heutigen Funktionsumfang: neue Bildschirmfotos aus der Demo, hell und dunkel, ein Abschnitt zu Leihschein und Rücksprache, die Einbettung mit Dokumenten am Material und ein Verweis auf das Hosting über kramr.de.
 
 ### Fehlerbehebungen
 
 - 📦 Im Raster der Bestandsübersicht lässt sich im Menü „Ansicht“ wählen, welche Tarife die Karten nennen; bisher waren es bei mehr als zwei Tarifen immer nur die ersten beiden.
+- 📋 Die Positionen einer Buchung stehen überall in der Reihenfolge, in der sie eingetragen wurden, später hinzugefügte am Ende; bisher war die Reihenfolge zufällig.
+- 📋 In der Buchungsübersicht bricht die Buchungsnummer nicht mehr um, und der Zeitraum steht kompakter: am selben Tag als „11.01.2027, 10:00–17:00“, sonst Beginn und Ende je in einer Zeile.
+- 🖥️ Verweise in farbigen Hinweiskästen und im Titel einer Buchung sind jetzt unterstrichen und kräftiger gefärbt, damit sie gut lesbar und als Verweis erkennbar sind.
+- 🖥️ Filter wie „Auch archivierte anzeigen“ brechen in einer vollen Filterzeile nicht mehr mitten im Wort um, sondern rücken als Ganzes in die nächste Zeile.
+- 🖥️ Die Reiter der amosWEB-Einrichtung lassen sich am Handy seitlich verschieben, statt über den Rand zu ragen.
+- 🖥️ In den Neuigkeiten steht die Zahl hinter der Kategorie („Fehlerbehebungen 1“) statt davor, „kramr“ ist überall klein geschrieben, und das Profil nennt den Anmeldedienst statt „SSO-Provider“.
+- 🖥️ Betreiber: Die Anleitung zum Restore leert vor dem Einspielen die Zeilen, die kramr beim ersten Start selbst anlegt; bisher brach das Einspielen eines Backups in eine neue Datenbank mit einer Fehlermeldung ab.
 
 ### Unter der Haube
 
 - 🖥️ Für kramr.de gibt es jetzt die Annahmestelle, die gemeldete Fehler, Feedback und die Nutzungsstatistik entgegennimmt; an eurer Installation ändert sich dadurch nichts.
+- 🖥️ Betreiber: kramr wird jetzt gegen PostgreSQL 19 getestet, das die mitgelieferte `compose.yaml` seit 1.11.0 nennt; wie eine Datenbank von PostgreSQL 18 umzieht, steht in der Betreiberdoku unter „Updates und Migrationen“.
 - 🖥️ Die eingebundenen Bibliotheken, die Basis-Images und die Werkzeuge für Entwicklung und Tests sind aktualisiert.
 
 ## Version 1.11.1 (20.12.2026)
