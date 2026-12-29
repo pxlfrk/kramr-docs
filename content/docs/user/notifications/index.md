@@ -12,6 +12,8 @@ order: 50
 Nutzer mit der Rolle Administration oder Sachbearbeitung sehen in der Kopfzeile eine Glocke.
 Die Zahl daran sind deine ungelesenen Benachrichtigungen.
 
+![Der geöffnete Posteingang unter der Glocke mit ungelesenen Meldungen zu Konflikten, fehlendem Bestand und neuen Buchungen](./notification-inbox-hell.webp)
+
 - Ein Klick öffnet die letzten Einträge.
   „Alle anzeigen“ führt auf die Seite „Benachrichtigungen“.
 - Ein Eintrag nennt das Ereignis und die Buchung, zum Beispiel eine anstehende Abholung, eine überfällige Rückgabe, einen Konflikt oder eine neue Buchung.

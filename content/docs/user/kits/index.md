@@ -18,6 +18,8 @@ Es ist selbst ein Material und kann wie jedes Material Parameter tragen.
 - **Loses Set:** Es reserviert nichts automatisch.
   Wer die Bestandteile will, bucht sie als eigene Positionen.
 
+![Die Materialpositionen einer Buchung mit dem Pflicht-Set „Lagerkohte komplett“ und seinen eingerückten Bestandteilen mit der Kennzeichnung „aus Set“](./mandatory-set-hell.webp)
+
 Was ein Pflicht-Set kostet, legst du am Set fest: Hat es einen Preis, gilt er für das ganze Set samt Bestandteilen.
 Mit dem Schalter „Bestandteile einzeln berechnen“ trägt das Set keinen Preis, und jeder Bestandteil zählt mit seinem eigenen, siehe [Preise und Tarife](../pricing/index.md#pflicht-sets).
 

@@ -28,6 +28,8 @@ Ein Material, das im Zeitraum nie verliehen war, steht trotzdem in der Liste, mi
 Sortierst du nach den verliehenen Tagen, steht es am Ende oder am Anfang, je nach Richtung.
 So findest du, was nie rausgeht.
 
+![Die Auswertung als Tabelle, nach Mengentagen sortiert, mit Ausleihen, Auslastung, höchster Belegung und beschädigten und verlorenen Stücken je Material](./usage-table-hell.webp)
+
 ## Was die Spalten bedeuten
 
 | Spalte | Bedeutung |

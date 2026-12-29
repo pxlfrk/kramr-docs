@@ -10,6 +10,8 @@ order: 45
 Die Buchungsübersicht gibt es als Tabelle und als Kalender.
 Du schaltest oben zwischen beiden um.
 
+![Die Monatsansicht des Kalenders mit Buchungen als farbige Balken, Konflikt-Symbolen und Verweisen auf weitere Einträge eines Tages](./calendar-month-hell.webp)
+
 - **Woche und Monat:** Der Kalender zeigt eine Woche oder einen Monat.
 - **Balken:** Jede Buchung ist ein Balken vom Abholen bis zur Rückgabe.
   Der Status zeigt sich durch Farbe und Muster.

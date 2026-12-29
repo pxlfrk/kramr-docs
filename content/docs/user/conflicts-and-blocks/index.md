@@ -12,6 +12,8 @@ order: 44
 Ein Konflikt ist ein Hinweis, kein eigener Status und keine Sperre.
 kramr zeigt ihn bei Entwürfen und genehmigten Buchungen, deren Material sich im Zeitraum mit einer genehmigten oder abgeholten Buchung überschneidet.
 
+![Ein Entwurf mit dem Hinweis „Konflikt“ an Status und Material und der Meldung, dass im Zeitraum kein Klapptisch mehr frei ist](./conflict-hell.webp)
+
 - **Mengenmaterial:** Es gibt erst einen Konflikt, wenn die gewünschte Menge die im Zeitraum freie Menge übersteigt.
 - **Einzelne Einheiten:** Jede Einheit kann im Zeitraum nur einmal belegt sein.
 - **Die Meldung** nennt die Menge in dieser Buchung, den Bestand und die im Zeitraum freie Menge, dazu die Buchungen, die das Material belegen.

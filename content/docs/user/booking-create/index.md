@@ -15,6 +15,8 @@ Den Weg von der Ausleihe bis zur Rückgabe zeigt die [Anleitung](../tutorials/in
 Material kommt über „Material hinzufügen“ in eine Buchung.
 Die Schaltfläche ist gesperrt, bis Abhol- und Rückgabetermin eingetragen sind, damit die Auswahl zeigt, was im Zeitraum frei ist.
 
+![Der Dialog „Material hinzufügen“ mit der Suche nach „Kohte“, den freien Mengen je Treffer und einem angehakten Material mit Menge 2](./material-picker-hell.webp)
+
 - **Suchen und eingrenzen:** Der Dialog sucht in Name, Kategorie und Beschreibung.
   Du grenzt nach Kategorie und Standort ein, mit „Nur im Zeitraum Freie“ und mit „Nur Ausgewählte“, das auch zeigt, was die Buchung schon enthält.
 - **Mehrere auf einmal:** Materialien, Mengen und Einheiten gehen mit „Übernehmen“ in einem Schritt in die Buchung.

@@ -60,6 +60,8 @@ Was nach der Übernahme folgt, steht unter [Welche E-Mails Anfragende und Auslei
 
 ## Was Anfragende sehen
 
+![Die Einbettung mit Suche, Filtern nach Kategorie, Tarif und Zeitraum, der Schaltfläche „Anfrage stellen“ und Materialkarten mit Bild und Preisen je Tarif](./request-embed-hell.webp)
+
 - **Material:** Die Einbettung zeigt nur Material, das als online sichtbar markiert ist.
   Material, das nicht in jedem Tarif verleihbar ist, trägt einen Hinweis; Material, das an niemanden verleihbar ist, wird gezeigt, lässt sich aber nicht anfragen.
 - **Auswahl:** Anfragende haken im Dialog „Material hinzufügen“ beliebig viele Materialien an und tragen die Menge in der Zeile ein.

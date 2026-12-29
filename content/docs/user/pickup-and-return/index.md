@@ -34,8 +34,10 @@ So kann ein Teil schon abgeholt werden und der Rest später folgen.
 
 Bei jeder Rückgabe hältst du fest, in welchem Zustand das Material zurückkommt: **in Ordnung**, **beschädigt** oder **verloren**.
 
+![Die Rückgabe zu einer Buchung, bei der 40 Heringe auf 37 in Ordnung, 2 beschädigt und 1 verloren aufgeteilt und mit einem Vermerk versehen sind](./return-split-hell.webp)
+
 - Bei Mengenmaterial kannst du eine Position aufteilen, zum Beispiel 10 Stück in Ordnung, 1 beschädigt und 1 verloren.
-  Jede Zeile trägt ihre Menge, eine Notiz und den Zeitpunkt.
+  Jede Zeile trägt ihre Menge, einen Vermerk und den Zeitpunkt.
 - Eine einzelne Einheit hat genau eine Zeile.
 - Eine Rückgabe darf auf mehrere Tage verteilt sein.
 - **Beschädigt und verloren** verringern beide den Bestand um ihre Menge oder archivieren die Einheit.

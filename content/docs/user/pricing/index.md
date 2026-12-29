@@ -43,6 +43,8 @@ Der Betrag einer Buchung ist die **Summe ihrer Positionen**.
 Die Karte „Bezahlung“ der Buchung zeigt jede Position mit ihrem Rechenweg, zum Beispiel „10 × 3 Tage × 1,50 €“ oder „2 × 12,00 € pauschal“.
 Ein freies Betragsfeld gibt es nicht.
 
+![Die Karte „Bezahlung“ mit drei Positionen samt Rechenweg, dem Bereich für Zusatzkosten, der Summe und dem Bezahlt-Status](./payment-card-hell.webp)
+
 - **Pauschal:** Menge mal Preis.
 - **Pro Tag:** Menge mal Preis mal die Zahl der Tage.
 - **Tage** sind Kalendertage über den geplanten Zeitraum der Buchung, beide Endtage eingeschlossen: Freitag 18:00 bis Sonntag 18:00 sind 3 Tage, Samstag 10:00 bis 16:00 ist 1 Tag.

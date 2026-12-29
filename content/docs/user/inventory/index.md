@@ -23,7 +23,9 @@ Ein Klick auf den Namen eines Materials öffnet sein Detail mit den Karten Kernf
 Ein Klick auf die Überschrift einer Karte klappt sie zu oder wieder auf, über den Karten stehen „Alle aufklappen“ und „Alle zuklappen“.
 Zugeklappt nennt eine Karte in ihrer Kopfzeile das Wichtigste, etwa die Preise je Tarif oder ob die Ansprechperson geerbt oder am Material gesetzt ist.
 
-Die Kernfelder stehen immer offen.
+![Das Materialdetail eines Zelts mit geöffneter Karte „Kernfelder“ und zugeklappten Karten, die ihren Inhalt in der Kopfzeile nennen](./material-detail-hell.webp)
+
+Die Kernfelder sind beim Öffnen immer aufgeklappt.
 Bilder, Dokumente und Links und Parameter stehen zu, solange nichts darin ist.
 Klappst du eine andere Karte zu, bleibt sie auf diesem Gerät auch bei den nächsten Materialien zu, bis du sie wieder aufklappst.
 Hast du in einer zugeklappten Karte etwas geändert und noch nicht gespeichert, steht dort „geändert“.

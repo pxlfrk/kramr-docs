@@ -21,6 +21,8 @@ Sie steht für jede Rolle bereit, die kramr benutzen darf, auch für **Nur-Lesen
    kramr öffnet direkt die Buchung, das Material oder den Kontakt.
 4. **Escape** schließt den Dialog.
 
+![Der Suchdialog mit dem Begriff „zelt“ und Treffern, getrennt nach Buchungen und Material](./search-dialog-hell.webp)
+
 Pro Gruppe zeigt kramr höchstens fünf Treffer.
 Gibt es mehr, steht am Ende der Gruppe „Alle Treffer“.
 Das öffnet die Liste der Gruppe mit deinem Suchbegriff, dort kannst du weiter eingrenzen.
