@@ -25,10 +25,12 @@ services:
       # Keeps the server itself in UTC; the application pins its session too.
       TZ: UTC
     volumes:
-      # Postgres 18's Docker image stores data under a major-version subdirectory
-      # (PGDATA=/var/lib/postgresql/18/docker) and expects the mount one level up,
-      # at /var/lib/postgresql — mounting /var/lib/postgresql/data makes it refuse
-      # to start. See docker-library/postgres#37.
+      # From Postgres 18 on, the Docker image stores data under a major-version
+      # subdirectory (PGDATA=/var/lib/postgresql/<major>/docker) and expects the
+      # mount one level up, at /var/lib/postgresql — mounting
+      # /var/lib/postgresql/data makes it refuse to start. A new major version
+      # refuses to start next to the old one's directory until the data is moved
+      # (docs/public/admin/upgrades). See docker-library/postgres#37.
       - db-data:/var/lib/postgresql
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']

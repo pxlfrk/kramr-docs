@@ -23,6 +23,9 @@ klaren Meldung ab, wenn eine Pflichtvariable fehlt oder ein Wert ungültig ist:
 
 Dieselbe Meldung zeigt der Prüfaufruf aus [Upgrades](../upgrades/index.md#ablauf-eines-updates) ohne Neustart.
 
+Startet der Dienst `db` immer wieder neu und meldet `docker compose logs db` `there appears to be PostgreSQL data in: /var/lib/postgresql/18/docker`, hast du die `compose.yaml` von Version 1.11 oder später übernommen, ohne die Datenbank auf PostgreSQL 19 umzuziehen.
+Wie du die Daten umziehst oder vorerst bei 18 bleibst, steht unter [Von PostgreSQL 18 auf 19](../upgrades/index.md#von-postgresql-18-auf-19).
+
 Eine Variable, die in der `.env` steht, aber nicht im Compose-Dienst `app`
 aufgeführt ist, kommt im Container nicht an. Nutze die mitgelieferte
 `compose.yaml` und ergänze eigene Variablen dort.

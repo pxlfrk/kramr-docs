@@ -82,9 +82,9 @@ Das Skript liest nur `KRAMR_DB_USER` und `KRAMR_DB_NAME` aus der `.env` und füh
 
 ## Wiederherstellung
 
-Der Dump enthält **nur Daten**, kein Schema. Das Schema baut die Anwendung
-beim Start aus ihren Migrationen auf. Ein Restore besteht daher aus: leere
-Datenbank und leeres Bilder-Volume → Anwendung starten → Zeilen einspielen.
+Der Dump enthält **nur Daten**, kein Schema.
+Das Schema baut die Anwendung beim Start aus ihren Migrationen auf.
+Ein Restore besteht daher aus: leere Datenbank und leeres Bilder-Volume → Anwendung starten und wieder anhalten → vorbelegte Zeilen leeren und Zeilen einspielen.
 Verwende dabei das Image-Tag, unter dem der Dump entstanden ist. Die einzelnen Schritte stehen im Ablauf [Restore](../runbooks/restore.md).
 
 ## Restore-Probe

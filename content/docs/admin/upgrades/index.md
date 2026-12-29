@@ -51,6 +51,7 @@ Das Image selbst trägt weiterhin seine Tags `X.Y.Z`, `X.Y` und `latest`.
 1. **Backup ziehen**, siehe [Backup](../backup/index.md).
 2. **Änderungen lesen:** die [Neuigkeiten](../../user/release-notes/index.md) der Zielversion.
    Stammt deine Redirect-URI beim OIDC-Anbieter aus einer älteren Installation, vergleiche sie mit `<öffentliche-url>/api/auth/callback`, **bevor** du aktualisierst; sonst scheitert jede Anmeldung beim Anbieter.
+   Gehst du von 1.10 oder älter auf 1.11 oder neuer und übernimmst die neue `compose.yaml`, ziehe zuerst die Datenbank um, siehe [Von PostgreSQL 18 auf 19](#von-postgresql-18-auf-19).
 3. In der `.env` `KRAMR_IMAGE_TAG` auf die neue Version setzen.
 4. `docker compose pull`
 5. **Konfiguration prüfen** mit `docker compose run --rm --no-deps app node dist/main.js --check-config`.
@@ -124,15 +125,65 @@ Das betrifft vor allem:
 
 ## PostgreSQL-Hauptversion wechseln
 
-Mit Produktivdaten genügt es **nicht**, das Image-Tag zu ändern; das
-Datenverzeichnis einer Hauptversion ist von der nächsten nicht lesbar.
+Das Datenverzeichnis einer PostgreSQL-Hauptversion ist von der nächsten nicht lesbar.
+Ab PostgreSQL 18 legt das offizielle Image die Daten deshalb je Hauptversion in einem eigenen Ordner ab (`/var/lib/postgresql/18/docker`, `/var/lib/postgresql/19/docker`) und erwartet das Volume eine Ebene höher eingehängt (`/var/lib/postgresql`); die mitgelieferte `compose.yaml` tut das.
+Findet die neue Hauptversion den Ordner der alten, startet sie nicht, bis die Daten umgezogen sind.
 
-1. Backup ziehen.
-2. Anwendung stoppen.
-3. Daten übertragen: `pg_dump` aus dem alten und `pg_restore` in einen
-   frischen Container mit dem neuen Image, oder `pg_upgrade` auf einer Kopie.
-4. Tag anheben, Stack starten, Health-Check und Migrationslauf abwarten.
+### Von PostgreSQL 18 auf 19
 
-Ab PostgreSQL 18 erwartet das offizielle Image das Volume eine Ebene höher
-eingehängt (`/var/lib/postgresql`); die mitgelieferte Compose-Datei tut das
-bereits.
+Ab Version 1.11.0 nennt die mitgelieferte `compose.yaml` beim Dienst `db` PostgreSQL 19, bis 1.10 war es 18; das betrifft jedes Update von 1.10 oder älter auf 1.11 oder neuer.
+Wer nur `KRAMR_IMAGE_TAG` anhebt und seine `compose.yaml` behält, bleibt auf 18; kramr läuft damit weiter, getestet wird es ab Version 1.12 aber gegen PostgreSQL 19.
+Wer die neue `compose.yaml` übernimmt, ohne die Daten umzuziehen, sieht den Dienst `db` immer wieder neu starten und die Anwendung nicht hochkommen.
+`docker compose logs db` meldet dann `there appears to be PostgreSQL data in: /var/lib/postgresql/18/docker`.
+Die Daten sind dabei unberührt.
+
+Der Umzug geht über ein Backup mit PostgreSQL 18 und einen Restore in eine leere Datenbank mit PostgreSQL 19.
+Die Schritte nehmen an, dass du im Ordner der `compose.yaml` stehst und `KRAMR_DB_USER` und `KRAMR_DB_NAME` in deiner Shell gesetzt sind.
+Plane eine Unterbrechung von einigen Minuten ein; die Anwendung steht während des Umzugs.
+
+1. **Mit PostgreSQL 18 starten.**
+   Läuft dein Stack noch mit 18, weiter mit Schritt 2.
+   Hast du die neue `compose.yaml` schon übernommen, setze beim Dienst `db` die Zeile `image:` vorübergehend auf `postgres:18-alpine` und starte mit `docker compose up -d`; kramr läuft dann wieder wie vorher.
+2. **Backup ziehen.**
+   Halte zuerst die Anwendung an, damit nach dem Backup nichts mehr geschrieben wird, und sichere dann in das Verzeichnis, aus dem der Restore liest:
+
+   ```bash
+   docker compose stop app
+   KRAMR_BACKUP_DIR=/var/backups/kramr ops/backup.sh
+   ```
+
+   Das Skript ist unter [Backup](../backup/index.md) beschrieben.
+   Notiere den Zeitstempel des Paars und lass `KRAMR_IMAGE_TAG` bis zum Ende des Umzugs, wie es ist: Der Restore braucht die Version, unter der das Backup entstand.
+3. **Den alten Ordner beiseitelegen.**
+   Er bleibt bis zum Schluss erhalten, damit du zurück kannst:
+
+   ```bash
+   docker compose stop app db
+   docker compose run --rm --no-deps --entrypoint mv db \
+     /var/lib/postgresql/18/docker /var/lib/postgresql/18/vor-19
+   ```
+
+4. **PostgreSQL 19 starten.**
+   Setze die Zeile `image:` beim Dienst `db` auf den Wert der `compose.yaml` von 1.11 oder neuer (oder übernimm diese Datei jetzt) und starte nur die Datenbank mit `docker compose up -d db`.
+   Sie legt eine leere Datenbank an; warte, bis `docker compose ps` den Dienst `db` als `healthy` zeigt.
+5. **Restore** mit dem Backup aus Schritt 2, siehe [Restore](../runbooks/restore.md).
+   Den Schritt für die Bilder kannst du auslassen, das Volume `uploads` bleibt beim Umzug unberührt.
+6. **Prüfen:** `/healthz` meldet `"status": "ok"`, Material, Buchungen und Kontakte sind da.
+   `docker compose exec db psql -U "$KRAMR_DB_USER" -d "$KRAMR_DB_NAME" -tAc 'SHOW server_version'` nennt eine 19.
+7. **Aufräumen**, wenn alles stimmt: Der alte Ordner belegt so viel Platz wie die Datenbank selbst.
+
+   ```bash
+   docker compose run --rm --no-deps --entrypoint rm db -rf /var/lib/postgresql/18
+   ```
+
+Hebe danach, falls noch nicht geschehen, `KRAMR_IMAGE_TAG` wie unter [Ablauf eines Updates](#ablauf-eines-updates) an.
+
+**Zurück auf 18**, solange Schritt 7 nicht gelaufen ist:
+
+```bash
+docker compose stop app db
+docker compose run --rm --no-deps --entrypoint sh db -c \
+  'rm -rf /var/lib/postgresql/19 && mv /var/lib/postgresql/18/vor-19 /var/lib/postgresql/18/docker'
+```
+
+Setze dann die Zeile `image:` beim Dienst `db` wieder auf `postgres:18-alpine` und starte mit `docker compose up -d`.

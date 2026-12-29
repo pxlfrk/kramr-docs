@@ -98,6 +98,7 @@ Schlagworte: Buchungs-Export · Systemzustand · Sicherheitshinweie · Benachric
 - 🖥️ Der Leihschein hinter einem Link wird je Fassung nur einmal erzeugt und ist je Link auf zehn Abrufe pro Minute begrenzt.
 - 🖥️ Dokumentation und Neuigkeiten liegen jetzt unter kramr.de; die bisherige Adresse leitet dorthin weiter.
 - 🖥️ Antworten von amosWEB und der Update-Prüfung werden höchstens bis 1 MB gelesen.
+- 🖥️ Betreiber: Die mitgelieferte `compose.yaml` nennt jetzt PostgreSQL 19 statt 18; wer sie über eine bestehende Installation übernimmt, muss die Datenbank vorher umziehen, sonst startet sie nicht (Anleitung in der Betreiberdoku unter „Updates und Migrationen“, nachgetragen am 29.12.2026).
 
 ## Version 1.10.0 (27.11.2026)
 
