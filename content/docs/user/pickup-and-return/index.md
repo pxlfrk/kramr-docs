@@ -1,6 +1,6 @@
 ---
 title: Abholung und Rückgabe
-description: Material in Teilen abholen und zurückgeben und den Zustand bei der Rückgabe mit Vermerk und Fotos festhalten.
+description: Material in Teilen abholen und zurückgeben und den Zustand mit Vermerk und Fotos festhalten.
 audience: user
 order: 43
 ---
@@ -21,6 +21,24 @@ So kann ein Teil schon abgeholt werden und der Rest später folgen.
   Es wird nichts gespeichert.
   Verringere dann die Menge in der Buchung oder entferne die Position.
 - Die Erinnerung an die Abholung gilt nur für Buchungen im Status Genehmigt und endet mit der ersten Abholung.
+
+## Fotos und Vermerk bei der Abholung
+
+Hältst du den Zustand schon bei der Abholung fest, lässt er sich bei der Rückgabe vergleichen.
+In der Buchung stehen dafür unter „Materialpositionen“ neben jeder Position zwei Symbole: die Kamera für Fotos und die Sprechblase für einen Vermerk.
+Beides ist freiwillig.
+
+- Nimm die Fotos auf und schreibe den Vermerk, **bevor** du die Position oder die ganze Buchung als abgeholt erfasst; beides wird mit der Abholung gespeichert.
+- Fotos, die du vor der Abholung aufgenommen hast, bleiben 24 Stunden an der Position, auch wenn jemand anderes sie danach abholt.
+- Fotos kannst du nachreichen, bis die Position vollständig zurück ist.
+  Der Vermerk lässt sich nach der Abholung nicht mehr ändern.
+- Je Position sind bis zu 10 Fotos möglich.
+
+Bei der Rückgabe stehen Fotos und Vermerk als „Bei der Abholung“ an der Position.
+Gibt es von beiden Anlässen Fotos, wechselst du in der großen Ansicht mit „Abholung“ und „Rückgabe“ hin und her.
+
+Nimmst du die Abholung zurück, werden ihre Fotos und Vermerke gelöscht.
+Alles Weitere zu Fotos steht unter [Fotos und Vermerk](#fotos-und-vermerk).
 
 ## Rückgabe
 
@@ -67,7 +85,7 @@ Was dabei gilt, steht unter [Zusatzkosten](../pricing/index.md#zusatzkosten-bei-
 
 ## Fotos und Vermerk
 
-Bei jeder Position stehen oben rechts zwei Symbole: die Kamera für Fotos und die Sprechblase für einen Vermerk.
+Bei der Rückgabe stehen an jeder Position oben rechts zwei Symbole: die Kamera für Fotos und die Sprechblase für einen Vermerk.
 Beides ist freiwillig.
 
 - **Foto aufnehmen:** Am Smartphone öffnet sich direkt die Kamera, am Rechner wählst du eine oder mehrere Dateien aus.
@@ -83,14 +101,14 @@ Tippe auf ein Foto, um es groß zu sehen, herunterzuladen oder zu entfernen.
 Ein entferntes Foto holst du mit „Rückgängig“ gleich wieder zurück.
 
 Steht an einer Position **Fotos empfohlen**, hat jemand am Material hinterlegt, dass Fotos hier sinnvoll sind, oft mit einem Hinweis, was darauf zu sehen sein soll.
-Zurücknehmen kannst du das Material auch ohne.
+Abholen und zurücknehmen kannst du das Material auch ohne.
 
 Alle, die die Buchung sehen dürfen, sehen auch ihre Fotos: in der Buchung, in der Historie des Materials und beim Vormerken von Zusatzkosten.
 Nach außen zeigt kramr sie nie.
 Nach einer Frist löscht kramr die Fotos von selbst, ab Werk 12 Monate nach der vollständigen Rückgabe.
 Fotos von beschädigtem oder verlorenem Material bleiben, solange die Zahlung offen ist.
 
-Siehst du keine Kamera, ist die Funktion ausgeschaltet; ein Admin ändert das unter *Verwaltung › System › Funktionen*.
+Siehst du keine Kamera, ist die Funktion für Abholung oder Rückgabe ausgeschaltet; ein Admin ändert das unter *Verwaltung › System › Funktionen*.
 
 ## Eine erfasste Rückgabe korrigieren
 

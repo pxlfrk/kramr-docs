@@ -38,12 +38,12 @@ Wer Markdown kennt, tippt es direkt, zum Beispiel `**fett**` oder einen Bindestr
 Links sind nur auf Webadressen mit `https://` und auf E-Mail-Adressen möglich.
 In der Einbettung auf eurer Website erscheint die Beschreibung genauso formatiert.
 
-### Fotos bei der Rückgabe empfehlen
+### Fotos empfehlen
 
-Bei manchem Material lohnt sich bei jeder Rückgabe ein Foto, etwa bei einem Anhänger oder einem Kühlschrank.
-Schalte dafür in der Karte „Abholung und Rückgabe“ **Fotos bei der Rückgabe empfehlen** ein und schreibe bei Bedarf dazu, was zu sehen sein soll, zum Beispiel „Typenschild und Innenraum“.
-Der Hinweis steht dann bei der Rückgabe an der Position, bis ein Foto da ist.
-Er erinnert nur und verhindert keine Rückgabe, siehe [Fotos und Vermerk](../pickup-and-return/index.md#fotos-und-vermerk).
+Bei manchem Material lohnt sich bei jeder Abholung oder Rückgabe ein Foto, etwa bei einem Anhänger oder einem Kühlschrank.
+Schalte dafür in der Karte „Abholung und Rückgabe“ **Fotos bei der Abholung empfehlen** oder **Fotos bei der Rückgabe empfehlen** ein und schreibe bei Bedarf dazu, was zu sehen sein soll, zum Beispiel „Typenschild und Innenraum“.
+Der Hinweis gilt für beide und steht dann an der Position, bis ein Foto da ist.
+Er erinnert nur und verhindert weder Abholung noch Rückgabe, siehe [Fotos und Vermerk](../pickup-and-return/index.md#fotos-und-vermerk).
 
 ## Kategorien, Parameter und Bilder
 

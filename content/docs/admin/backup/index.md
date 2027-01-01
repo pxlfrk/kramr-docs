@@ -13,7 +13,7 @@ Auf einem einzelnen Server ohne Ausfallsicherung gilt: **Ohne einen einmal gepro
 ## Was gesichert wird
 
 - **Die Datenbank** als `pg_dump` im Custom-Format.
-- **Das Bilder-Volume `uploads`**: Das Original eines Material-Bildes, jedes Dokument am Material und jedes Foto einer Rückgabe liegen nur dort.
+- **Das Bilder-Volume `uploads`**: Das Original eines Material-Bildes, jedes Dokument am Material und jedes Foto einer Abholung oder Rückgabe liegen nur dort.
 
 Beide müssen vom **selben Zeitpunkt** stammen.
 Das mitgelieferte Skript `ops/backup.sh` sichert beide in einem Lauf mit gleichem Zeitstempel (`kramr-<Stempel>.dump` und `kramr-uploads-<Stempel>.tar.gz`) und veröffentlicht sie nur gemeinsam.
@@ -33,8 +33,8 @@ Entfernen und erneutes Hochladen behebt das.
 Ein täglicher Aufräum-Job löscht Dateien erst sieben Tage nach dem Entfernen eines Bildes.
 Ein Volume aus einem älteren Backup ist deshalb nie zu voll, nur womöglich um solche Bilder reicher.
 
-Fotos von Rückgaben liegen im selben Volume, ohne Original und in zwei verkleinerten Fassungen.
-Rechne sie beim Speicherplatz ein: höchstens 10 Fotos je Rückgabe, ab Werk bis zwölf Monate danach.
+Fotos von Abholungen und Rückgaben liegen im selben Volume, ohne Original und in zwei verkleinerten Fassungen.
+Rechne sie beim Speicherplatz ein: höchstens 10 Fotos je abgeholter Position und 10 je Rückgabe, ab Werk bis zwölf Monate nach der Rückgabe.
 Fehlt nach dem Einspielen die Datei zu einem Foto, lässt sie sich nicht neu erzeugen.
 
 Dokumente am Material (PDF) liegen im selben Volume und sind ohne weitere Einstellung im Backup.

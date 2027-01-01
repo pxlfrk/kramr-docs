@@ -24,6 +24,7 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `notification.always_notify_recipients` | Mailadressen, durch Komma getrennt | leer | Adressen, die jede Benachrichtigung erhalten, unabhängig von den beiden Schaltern darüber. |
 | `update_check.enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | Ob die Einstellungsseite „Version und Updates“ bei der Image-Registry nach einer neueren Version fragen darf. Ausgeschaltet findet kein ausgehender Aufruf statt. |
 | `telemetry.enabled` | Ja oder Nein | `false`, Startwert aus `KRAMR_DEFAULT_TELEMETRY_ENABLED` | Ob einmal täglich die anonyme Nutzungsstatistik an die Annahmestelle geht. Bei `KRAMR_ENVIRONMENT=demo` immer aus. Geändert wird sie unter: Verwaltung › System › Version und Updates. |
+| `booking_photos.pickup_enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_BOOKING_PHOTOS_PICKUP_ENABLED` | Ob sich bei der Abholung Fotos vom Material aufnehmen lassen. Ausgeschaltet sind vorhandene Fotos verborgen, nicht gelöscht; die Löschfrist läuft weiter. Der Vermerk bei der Abholung bleibt verfügbar. Geändert wird sie unter: Verwaltung › System › Funktionen. |
 | `booking_photos.return_enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_BOOKING_PHOTOS_RETURN_ENABLED` | Ob sich bei der Rückgabe Fotos vom Material aufnehmen lassen. Ausgeschaltet sind vorhandene Fotos verborgen, nicht gelöscht; die Löschfrist läuft weiter. Geändert wird sie unter: Verwaltung › System › Funktionen. |
 | `booking_photos.retention_months` | Zahl | `12` Monate, Startwert aus `KRAMR_DEFAULT_BOOKING_PHOTOS_RETENTION_MONTHS` | Wie viele Monate nach der vollständigen Rückgabe kramr die Fotos einer Buchung löscht, 0 bis 120. `0` löscht nie. Fotos von beschädigtem oder verlorenem Material bleiben, solange die Zahlung offen ist. Geändert wird sie unter: Verwaltung › System › Funktionen. |
 | `calendar.subscriptions_enabled` | Ja oder Nein | `true` | Ob Nutzer im eigenen Profil ein Kalender-Abo einrichten können und die Adressen antworten. Ausgeschaltet antwortet jede Adresse mit `404`; wieder eingeschaltet gelten die bestehenden weiter. Geändert wird sie unter: Verwaltung › System › Externe Kalender. |
@@ -86,7 +87,7 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 | Organisation | Recht und Datenschutz | `legal.privacy_policy_url`, `legal.links` und `contacts.inactivity_period_days` |
 | Organisation | E-Mail-Texte | die `request_mail.*`-Texte, siehe [E-Mail-Texte](#e-mail-texte-an-anfragende) |
 | System | Benachrichtigungen | `reminder.lead_time_days` (Erinnerungen an das Team), die sechs Schlüssel `borrower_reminder.*` (Erinnerungen an Ausleihende), die Empfänger (`notification.notify_creator`, `notification.notify_admins_on_new_booking`, `notification.always_notify_recipients`) und `notification.webhook_url`; darunter die fehlgeschlagenen Benachrichtigungen der letzten 7 Tage |
-| System | Funktionen | `booking_photos.return_enabled` und `booking_photos.retention_months`, siehe [Optionale Funktionen](#optionale-funktionen) |
+| System | Funktionen | `booking_photos.pickup_enabled`, `booking_photos.return_enabled` und `booking_photos.retention_months`, siehe [Optionale Funktionen](#optionale-funktionen) |
 | System | Externe Kalender | `calendar.subscriptions_enabled` und die eingebundenen Kalender, siehe [Externe Kalender](externe-kalender.md) |
 | System | Website-Einbindung | `embed.allowed_origins` und die Einbettungen |
 | System | Version und Updates | die laufende Version und `update_check.enabled` |
@@ -96,12 +97,11 @@ Die frühere Adresse `/settings` führt auf die Seite „Auftritt“.
 ## Optionale Funktionen
 
 Unter *Verwaltung › System › Funktionen* schaltest du Funktionen, die nicht jede Organisation braucht, für alle ein oder aus.
-Zurzeit sind das die [Fotos bei der Rückgabe](../../user/pickup-and-return/index.md#fotos-und-vermerk), ab Werk eingeschaltet.
+Zurzeit sind das die Fotos bei der [Abholung](../../user/pickup-and-return/index.md#fotos-und-vermerk-bei-der-abholung) und bei der [Rückgabe](../../user/pickup-and-return/index.md#fotos-und-vermerk), beide ab Werk eingeschaltet und einzeln schaltbar.
 
-- Schaltest du die Fotos aus, verschwinden Kamera und vorhandene Fotos aus der Oberfläche.
+- Schaltest du die Fotos eines Anlasses aus, verschwinden dort Kamera und vorhandene Fotos aus der Oberfläche; der Vermerk bleibt.
   Gelöscht wird dadurch nichts; schaltest du sie wieder ein, sind die Fotos wieder da, soweit ihre Löschfrist nicht abgelaufen ist.
-- „Fotos löschen nach“ legt die Löschfrist fest; sie gilt auch für ausgeblendete Fotos und lässt sich nur ändern, solange die Funktion an ist.
-- „Fotos bei der Abholung“ ist noch gesperrt und kommt mit einer späteren Version.
+- „Fotos löschen nach“ legt die Löschfrist fest; sie gilt auch für ausgeblendete Fotos und lässt sich nur ändern, solange mindestens eine der beiden Funktionen an ist.
 
 ## Wie die Geschäftsstelle heißt
 
