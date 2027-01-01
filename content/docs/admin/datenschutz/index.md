@@ -69,7 +69,7 @@ Der Wert ist fest.
 
 Ist `KRAMR_REPORT_INTAKE_URL` gesetzt, können angemeldete Personen ab der Rolle Nur-Lesen [Fehler oder Feedback melden](../../user/reporting/index.md).
 Ohne die Variable gibt es weder den Menüpunkt noch den Versand.
-Bei `KRAMR_ENVIRONMENT=demo` oder `development` bleibt die Funktion aus.
+Bei `KRAMR_ENVIRONMENT=demo` bleibt die Funktion aus.
 
 Gesendet werden nur die Art der Meldung, der Freitext, die Version von kramr, das Muster der Seite ohne Kennungen, Browser und Betriebssystem in Kurzform, der Zeitpunkt und bei einem Fehler die Fehlerkennung (Request-ID).
 Das Formular zeigt jedes dieser Felder vor dem Absenden.
@@ -122,7 +122,8 @@ Die Bemerkung zu einem Standort bleibt intern und steht nicht in der Packliste.
 kramr kann einmal täglich einen anonymen Bericht über Version und grobe Größe der Installation an die Annahmestelle von kramr.de senden.
 Selbst betrieben ist das **ab Werk aus**; bei Installationen, die über kramr.de gehostet werden, ist es ab Werk an.
 Ein Admin schaltet es unter *Verwaltung › System › Version und Updates* jederzeit ab und ein; dort steht auch der Bericht genau so, wie er gesendet wird, und wann er zuletzt ging.
-Bei `KRAMR_ENVIRONMENT` `demo` oder `development` wird nie gesendet.
+Bei `KRAMR_ENVIRONMENT=demo` wird nie gesendet.
+Spielst du die Datenbank in eine zweite Installation ein, etwa zum Testen, schalte die Statistik dort aus: Sonst senden beide unter derselben Instanz-ID.
 
 **Inhalt:**
 

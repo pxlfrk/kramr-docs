@@ -30,6 +30,14 @@ Bilder, Dokumente und Links und Parameter stehen zu, solange nichts darin ist.
 Klappst du eine andere Karte zu, bleibt sie auf diesem Gerät auch bei den nächsten Materialien zu, bis du sie wieder aufklappst.
 Hast du in einer zugeklappten Karte etwas geändert und noch nicht gespeichert, steht dort „geändert“.
 
+### Beschreibung formatieren
+
+Die Beschreibung kann fett, kursiv, Überschriften, Aufzählungen, nummerierte Listen und Links enthalten.
+Markiere Text und wähle das Format über die Buttons über dem Feld; die Tastenkürzel nennt der Tooltip des Buttons.
+Wer Markdown kennt, tippt es direkt, zum Beispiel `**fett**` oder einen Bindestrich mit Leerzeichen am Zeilenanfang, oder schaltet mit „Markdown“ auf den Quelltext um.
+Links sind nur auf Webadressen mit `https://` und auf E-Mail-Adressen möglich.
+In der Einbettung auf eurer Website erscheint die Beschreibung genauso formatiert.
+
 ## Kategorien, Parameter und Bilder
 
 Material wird nach Kategorien geordnet, mit eigenen Eigenschaften (Parametern) beschrieben und mit Fotos versehen.

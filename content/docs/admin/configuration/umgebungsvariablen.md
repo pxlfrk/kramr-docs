@@ -96,7 +96,7 @@ Mit dem Override erreichen beide Werte keinen Dienst mehr, ein Platzhalter in de
 | `KRAMR_PATH_UPLOADS` | nein | im Image `/app/uploads` | Ort der Material-Bilder und Dokumente; im Compose-Stack das Volume `uploads`. Gehört ins Backup. |
 | `KRAMR_TELEMETRY_URL` | nein | `https://intake.kramr.de` | Basisadresse der Annahmestelle für die anonyme Nutzungsstatistik; kramr hängt `/v1/usage` an. Nur `https://`, `http://` nur zum eigenen Rechner. Gesendet wird nur, wenn die Statistik eingeschaltet ist. |
 | `KRAMR_UPDATE_IMAGE` | nein | `ghcr.io/pxlfrk/kramr` | Image (`Registry/Eigentümer/Name`, ohne Tag), dessen höchster Versions-Tag die Versionsprüfung mit der laufenden Version vergleicht. Forks tragen ihr eigenes ein. |
-| `KRAMR_REPORT_INTAKE_URL` | nein | - | Basisadresse der Annahmestelle für Fehler und Feedback. Gesetzt, können angemeldete Personen ab Nur-Lesen Meldungen senden; leer bleibt die Funktion aus. Nur `https`, `http` nur für Loopback. Bei `KRAMR_ENVIRONMENT` `demo` oder `development` wird sie ignoriert. Was gesendet wird, steht unter [Datenschutzbegehren](../datenschutz/index.md#fehler-und-feedback-aus-kramr). |
+| `KRAMR_REPORT_INTAKE_URL` | nein | - | Basisadresse der Annahmestelle für Fehler und Feedback. Gesetzt, können angemeldete Personen ab Nur-Lesen Meldungen senden; leer bleibt die Funktion aus. Nur `https`, `http` nur für Loopback. Bei `KRAMR_ENVIRONMENT=demo` wird sie ignoriert. Was gesendet wird, steht unter [Datenschutzbegehren](../datenschutz/index.md#fehler-und-feedback-aus-kramr). |
 | `KRAMR_SEARCH_RATE_LIMIT` | nein | `120` | Anfragen je angemeldetem Nutzer und Zeitfenster an die globale Suche in der Kopfzeile. |
 | `KRAMR_SEARCH_RATE_WINDOW_SECONDS` | nein | `60` | Länge dieses Zeitfensters in Sekunden. |
 
@@ -160,7 +160,7 @@ Einrichtung und Fehlersuche stehen unter [Benachrichtigungen](benachrichtigungen
 | `KRAMR_DEFAULT_REMINDER_LEAD_TIME_DAYS` | nein | `2` | Startwert der Einstellung `reminder.lead_time_days`. Vorlauf der Abhol-Erinnerung in Tagen. Ganze Zahl ab `0`. |
 | `KRAMR_DEFAULT_CONTACT_INACTIVITY_PERIOD_DAYS` | nein | `1095` | Startwert der Einstellung `contacts.inactivity_period_days`. Nach so vielen Tagen ohne Buchung wird ein Kontakt zum Anonymisieren vorgeschlagen. Ganze Zahl ab `0`. |
 | `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | nein | `true` | Startwert der Einstellung `update_check.enabled`. Ob die Einstellungsseite „Version und Updates“ bei der Image-Registry nach einer neueren Version fragen darf. `false` für Server ohne ausgehende Verbindung. |
-| `KRAMR_DEFAULT_TELEMETRY_ENABLED` | nein | `false` | Startwert der Einstellung `telemetry.enabled`. Ob die anonyme Nutzungsstatistik von Anfang an gesendet wird. Bei `KRAMR_ENVIRONMENT` `demo` oder `development` immer aus. |
+| `KRAMR_DEFAULT_TELEMETRY_ENABLED` | nein | `false` | Startwert der Einstellung `telemetry.enabled`. Ob die anonyme Nutzungsstatistik von Anfang an gesendet wird. Bei `KRAMR_ENVIRONMENT=demo` immer aus. |
 | `KRAMR_DEFAULT_ADDRESS_FORM` | nein | `informal` | Startwert der Einstellung `ui.address_form`. Ob die deutschen Texte „Du“ (`informal`) oder „Sie“ (`formal`) sagen, in E-Mails, Einbettung und Anfrageseiten. |
 
 Diese Variablen gelten nur, solange die Einstellung in der Oberfläche noch nicht gespeichert wurde.

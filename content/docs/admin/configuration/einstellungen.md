@@ -23,7 +23,7 @@ Die Variablen stehen unter [Umgebungsvariablen](umgebungsvariablen.md).
 | `notification.notify_admins_on_new_booking` | Ja oder Nein | `false` | Ob alle Admins beim Anlegen einer Buchung benachrichtigt werden. |
 | `notification.always_notify_recipients` | Mailadressen, durch Komma getrennt | leer | Adressen, die jede Benachrichtigung erhalten, unabhängig von den beiden Schaltern darüber. |
 | `update_check.enabled` | Ja oder Nein | `true`, Startwert aus `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | Ob die Einstellungsseite „Version und Updates“ bei der Image-Registry nach einer neueren Version fragen darf. Ausgeschaltet findet kein ausgehender Aufruf statt. |
-| `telemetry.enabled` | Ja oder Nein | `false`, Startwert aus `KRAMR_DEFAULT_TELEMETRY_ENABLED` | Ob einmal täglich die anonyme Nutzungsstatistik an die Annahmestelle geht. Bei `demo` und `development` immer aus. Geändert wird sie unter: Verwaltung › System › Version und Updates. |
+| `telemetry.enabled` | Ja oder Nein | `false`, Startwert aus `KRAMR_DEFAULT_TELEMETRY_ENABLED` | Ob einmal täglich die anonyme Nutzungsstatistik an die Annahmestelle geht. Bei `KRAMR_ENVIRONMENT=demo` immer aus. Geändert wird sie unter: Verwaltung › System › Version und Updates. |
 | `calendar.subscriptions_enabled` | Ja oder Nein | `true` | Ob Nutzer im eigenen Profil ein Kalender-Abo einrichten können und die Adressen antworten. Ausgeschaltet antwortet jede Adresse mit `404`; wieder eingeschaltet gelten die bestehenden weiter. Geändert wird sie unter: Verwaltung › System › Externe Kalender. |
 | `borrower_reminder.pickup_enabled` | Ja oder Nein | `false` | Ob die ausleihende Person vor der Abholung einer genehmigten Ausleihe eine Erinnerung per E-Mail bekommt. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
 | `borrower_reminder.pickup_lead_days` | Tage (ganze Zahl) | `2` Tage | Wie viele Tage vor der Abholung diese Erinnerung hinausgeht, 0 bis 30. Geändert wird sie unter: Verwaltung › Organisation › E-Mail-Texte. |
@@ -147,11 +147,13 @@ Es zeigt sich nur, was die Einbettung ohnehin zeigt: Ein Material außerhalb ihr
 
 Auf der Seite „Ausleihbedingungen“ pflegst du einen Bedingungstext, den die anfragende Seite beim Einreichen einer Anfrage zur Kenntnis nimmt.
 kramr liefert keinen Mustertext; Wortlaut und rechtliche Wirksamkeit der Klick-Bestätigung prüft die Organisation selbst.
-Der Text ist reiner Text mit höchstens 20 000 Zeichen; eine Leerzeile trennt Absätze.
+Der Text lässt sich formatieren wie die Beschreibung eines Materials: fett, kursiv, Überschriften, Aufzählungen, nummerierte Listen und Links, mit höchstens 20 000 Zeichen im Quelltext.
+Fassungen, die vor dieser Möglichkeit veröffentlicht wurden, bleiben reiner Text und sehen überall aus wie bisher.
+Beginnt ein Entwurf mit einer solchen Fassung, übernimmt er ihren Text so, wie er zu lesen war; unverändert veröffentlicht, ergibt er keine neue Fassung.
 
 Der Text besteht aus **Fassungen**.
 Du bearbeitest einen **Entwurf**, siehst die **Vorschau** in der Darstellung der öffentlichen Seite und **veröffentlichst** ihn.
-Eine veröffentlichte Fassung bekommt die nächste Nummer, gilt ab diesem Zeitpunkt und lässt sich nie mehr ändern oder zurückziehen; eine Änderung ist eine neue Fassung, die sich im Text von der gültigen unterscheiden muss.
+Eine veröffentlichte Fassung bekommt die nächste Nummer, gilt ab diesem Zeitpunkt und lässt sich nie mehr ändern oder zurückziehen; eine Änderung ist eine neue Fassung, die sich in Text oder Formatierung von der gültigen unterscheiden muss.
 Ein neuer Entwurf beginnt mit dem Text der gültigen Fassung.
 Bearbeitet jemand anderes gleichzeitig den Entwurf, meldet kramr es und lädt auf Wunsch den aktuellen Stand.
 Das Veröffentlichen steht mit der Nummer der Fassung im Audit-Log.

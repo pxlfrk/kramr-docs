@@ -2338,14 +2338,18 @@ components:
                   maximum: 9007199254740991
                 publishedOn:
                   type: string
-                paragraphs:
-                  type: array
-                  items:
-                    type: string
+                format:
+                  type: string
+                  enum:
+                    - plain
+                    - markdown
+                text:
+                  type: string
               required:
                 - number
                 - publishedOn
-                - paragraphs
+                - format
+                - text
               additionalProperties: false
             - type: "null"
       required:
@@ -2617,6 +2621,11 @@ components:
           maximum: 9007199254740991
         text:
           type: string
+        format:
+          type: string
+          enum:
+            - plain
+            - markdown
         publishedAt:
           type: string
           format: date-time
@@ -2628,6 +2637,7 @@ components:
       required:
         - number
         - text
+        - format
         - publishedAt
         - currentNumber
       additionalProperties: false

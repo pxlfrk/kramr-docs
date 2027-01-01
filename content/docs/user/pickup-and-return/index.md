@@ -30,6 +30,20 @@ So kann ein Teil schon abgeholt werden und der Rest später folgen.
 - Vorzeitig zurückgegebenes Material ist sofort wieder buchbar: Eine abgeholte Position belegt nur noch, was tatsächlich draußen ist.
 - Entfernst du beim Bearbeiten die letzten offenen Positionen und ist alles Abgeholte schon zurück, schließt kramr die Buchung ab.
 
+## Nachträglich erfassen
+
+Trägst du eine Abholung oder Rückgabe erst später ein, gibst du an, wann sie tatsächlich war.
+Unter „Als abgeholt erfassen“ und über „Erfasste Rückgaben buchen“ steht **Zeitpunkt: jetzt**; mit **ändern** dahinter wählst du Datum und Uhrzeit, mit **Jetzt** neben der Uhrzeit gehst du zurück.
+
+- Der Zeitpunkt gilt für den ganzen Vorgang, also für alle Positionen, die du gemeinsam abholst oder zurücknimmst.
+- Er gilt auch, wenn du eine einzelne Position mit **Als abgeholt markieren** abholst; unter dem Knopf steht dann „für …“ mit dem Zeitpunkt.
+  Brauchen Positionen verschiedene Zeitpunkte, erfasse sie nacheinander und stelle dazwischen den Zeitpunkt um.
+- Er darf nicht in der Zukunft liegen.
+  Eine Rückgabe darf nicht vor der Abholung ihrer Position liegen.
+- Die Auswertung rechnet mit diesem Zeitpunkt, und die Historie der Buchung nennt ihn als „erfasst für …“ neben dem Zeitpunkt des Eintragens.
+- Ein erfasster Zeitpunkt lässt sich nicht bearbeiten.
+  Nimm die Abholung oder Rückgabe zurück und erfasse sie neu.
+
 ## Zustand bei der Rückgabe
 
 Bei jeder Rückgabe hältst du fest, in welchem Zustand das Material zurückkommt: **in Ordnung**, **beschädigt** oder **verloren**.
@@ -72,7 +86,8 @@ Eine archivierte Buchung lässt sich nicht korrigieren.
 ## Die Packliste drucken
 
 Für eine Buchung oder Sperre im Status Genehmigt oder Abgeholt erzeugt kramr ein Arbeitsblatt zum Drucken.
-Öffne die Buchung und wähle in der Aktionsbox „Packliste“; das PDF öffnet sich in einem neuen Tab, und du druckst es von dort.
+Öffne die Buchung und wähle in der Aktionsbox „Packliste“; sie öffnet sich direkt in kramr, und du druckst sie dort mit „Drucken“.
+Am schärfsten wird der Ausdruck, wenn du sie mit „Herunterladen“ speicherst und die Datei druckst.
 Das können alle, die die Buchung sehen dürfen, auch mit der Rolle „Nur-Lesen“.
 Für einen Entwurf, eine zurückgegebene und eine stornierte Buchung gibt es keine Packliste.
 

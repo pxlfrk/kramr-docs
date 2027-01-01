@@ -9,6 +9,7 @@ order: 41
 
 Der Leihschein ist das PDF, das festhält, was ausgeliehen wird: Zeitraum, Tarif, Positionen, Preise und die Ausleihbedingungen.
 Die Ausleihbedingungen sind die Regeln eurer Organisation für das Ausleihen.
+Der Leihschein setzt sie so, wie sie formatiert sind: Überschriften halbfett, Listen eingerückt, Kursives kursiv, und ein Link als Text mit der Adresse in Klammern.
 Die ausleihende Person bestätigt den Leihschein.
 
 ![Der obere Teil eines Leihscheins mit Ausleihender, Zeitraum, Tarif, Positionen und Summe](./lending-slip-pdf.webp)
@@ -51,7 +52,7 @@ Zusatzkosten und Änderungen nach der Rückgabe verlangen keine neue Bestätigun
 - Jede Rolle mit Lesezugriff kann ihn öffnen.
   „Leihschein“ in der Buchung öffnet ihn in kramr, mit Suche, Zoom, Seitenvorschau, Drucken und „Herunterladen“; frühere Revisionen öffnest du in der Karte „Status“ genauso.
 - Auch die ausleihende Person sieht den Leihschein auf der Bestätigungsseite so und kann ihn dort herunterladen.
-- Die Packliste öffnet sich weiter im Browser, weil ihr Ausdruck dort am schärfsten wird.
+- Die Packliste öffnet sich ebenso in kramr.
 - Eigennutzung und Sperren haben keinen Leihschein.
 - Ausleihen, die vor Einführung des Leihscheins genehmigt wurden, haben auch keinen.
 - Mit „Zurück zu Entwurf“ bleibt der Leihschein abrufbar und trägt den Vermerk „Nicht mehr gültig“.
