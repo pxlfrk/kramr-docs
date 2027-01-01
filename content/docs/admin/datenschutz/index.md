@@ -50,6 +50,25 @@ Die Frist beträgt standardmäßig drei Jahre und ist in Tagen einstellbar, sieh
 Anonymisiert wird nie automatisch, sondern nur durch die Sachbearbeitung.
 Gehe die Liste regelmäßig durch, zum Beispiel einmal im Jahr.
 
+## Fotos bei der Rückgabe
+
+Die Sachbearbeitung kann bei der Rückgabe Fotos vom Material aufnehmen, zum Beispiel von einem Schaden.
+kramr speichert davon nur zwei verkleinerte Fassungen ohne Metadaten wie Aufnahmeort oder Gerät und löscht die hochgeladene Datei gleich nach der Verarbeitung.
+Die Fotos sehen nur angemeldete Personen mit Lesezugriff, bei einer archivierten Buchung nur Admins; auf der Website und in E-Mails erscheinen sie nie.
+
+kramr löscht sie endgültig:
+
+- **24 Stunden** nach dem Hochladen, wenn niemand die Rückgabe dazu gebucht hat,
+- **7 Tage** nach dem Entfernen; so lange lässt sich ein Foto zurückholen,
+- **12 Monate** nach der vollständigen Rückgabe der Buchung; ein später nachgereichtes Foto zählt ab dem Nachreichen.
+  Die Frist stellst du unter *Verwaltung › System › Funktionen* ein, `0` löscht nie.
+  Fotos von beschädigtem oder verlorenem Material bleiben darüber hinaus, solange die Zahlung der Buchung offen ist.
+
+Beim Anonymisieren eines Kontakts bleiben die Fotos bis zu dieser Frist.
+Fotografiert deshalb nur das Material und keine Personen.
+Wer die Funktion nicht braucht, schaltet sie auf derselben Seite aus: Vorhandene Fotos sind dann verborgen, und die Frist läuft weiter.
+Den Startwert vor der ersten Änderung setzen `KRAMR_DEFAULT_BOOKING_PHOTOS_RETURN_ENABLED` und `KRAMR_DEFAULT_BOOKING_PHOTOS_RETENTION_MONTHS`, siehe [Umgebungsvariablen](../configuration/umgebungsvariablen.md).
+
 ## Auskunftsbegehren
 
 Einen eigenen Auskunftsbericht gibt es nicht.
@@ -131,7 +150,7 @@ Spielst du die Datenbank in eine zweite Installation ein, etwa zum Testen, schal
 - eine zufällige Instanz-ID aus 12 Zeichen,
 - ob die Rollen lokal oder aus OIDC-Gruppen kommen,
 - als Stufe (0, 1–5, 6–20, 21–50, 51–100, 101–200, 201–1000, über 1000): alle Nutzerkonten, die in den letzten 30 Tagen angemeldeten, die nicht archivierten Materialien und Einzelstücke, die Ausleihen ohne stornierte (ohne Sperren) und die davon in den letzten 30 Tagen angelegten,
-- die Namen der eingeschalteten Funktionen ohne deren Werte: `amosweb`, `borrower_reminders` (Erinnerungen an Ausleihende), `calendar_subscriptions` (Kalender-Abos, ab Werk erlaubt), `embeds` (Website-Einbindung), `external_calendars`, `lending_terms` (veröffentlichte Ausleihbedingungen), `mail` (SMTP eingerichtet), `webhook`.
+- die Namen der eingeschalteten Funktionen ohne deren Werte: `amosweb`, `booking_return_photos` (Fotos bei der Rückgabe, ab Werk an), `borrower_reminders` (Erinnerungen an Ausleihende), `calendar_subscriptions` (Kalender-Abos, ab Werk erlaubt), `embeds` (Website-Einbindung), `external_calendars`, `lending_terms` (veröffentlichte Ausleihbedingungen), `mail` (SMTP eingerichtet), `webhook`.
 
 Nie dabei sind Domain oder Hostname, Namen, E-Mail-Adressen, Texte, Inhalte von Buchungen oder Kontakten und genaue Zahlen.
 
@@ -153,7 +172,7 @@ Kommt der Startwert aus der Umgebungsvariable und hat kein Admin den Schalter be
 - Das Access- und das Error-Log des Reverse Proxys, siehe [Reverse Proxy](../installation/reverse-proxy.md), Anforderung 5.
 - Das Postfach der anfragenden Person.
 - Datensicherungen, die vor einer Löschung entstanden sind.
-  Das gilt für jede Löschung.
+  Das gilt für jede Löschung, auch für Fotos.
   Wäge es gegen die Aufbewahrungsdauer deiner Backups ab, siehe [Backup](../backup/index.md).
 
 Nenne in der Datenschutzerklärung deiner Organisation die Anfrage über die Website samt diesen Fristen.

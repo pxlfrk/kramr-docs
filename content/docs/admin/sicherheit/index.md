@@ -130,6 +130,8 @@ Die Sachbearbeitung der Anfragen ist nicht öffentlich.
   Die Anwendung prüft das Dateiformat und kodiert jedes Bild neu.
   Ausgeliefert wird nie das Original, sondern verkleinerte Fassungen.
   Das Original bleibt im Volume `uploads` und gehört ins [Backup](../backup/index.md).
+- **Fotos bei der Rückgabe:** Dieselben Grenzen und Prüfungen wie bei Material-Bildern.
+  kramr behält kein Original und liefert die Fotos nur an angemeldete Personen, siehe [Datenschutz](../datenschutz/index.md#fotos-bei-der-rückgabe).
 - **Dokumente am Material:** Nur PDF, höchstens 10 MB, geprüft am Inhalt der Datei.
   kramr liefert die Datei immer als Download aus (`Content-Disposition: attachment`), nie zur Anzeige im PDF-Programm des Browsers.
   Angezeigt wird sie nur in kramrs eigener PDF-Anzeige, die das Dokument selbst zeichnet.

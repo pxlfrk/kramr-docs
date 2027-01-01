@@ -3,7 +3,7 @@
 openapi: 3.1.0
 info:
   title: kramr API
-  version: 0.41.0
+  version: 0.42.0
   description: Material lending management for a youth organisation or association. Generated from the Zod schemas in @kramr/shared — do not edit by hand.
   license:
     name: MIT
@@ -3324,6 +3324,12 @@ components:
               - demand
               - heldBy
             additionalProperties: false
+        photoIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
         appointments:
           type: array
           items:

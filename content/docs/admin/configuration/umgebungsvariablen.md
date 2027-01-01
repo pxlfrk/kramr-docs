@@ -161,6 +161,8 @@ Einrichtung und Fehlersuche stehen unter [Benachrichtigungen](benachrichtigungen
 | `KRAMR_DEFAULT_CONTACT_INACTIVITY_PERIOD_DAYS` | nein | `1095` | Startwert der Einstellung `contacts.inactivity_period_days`. Nach so vielen Tagen ohne Buchung wird ein Kontakt zum Anonymisieren vorgeschlagen. Ganze Zahl ab `0`. |
 | `KRAMR_DEFAULT_UPDATE_CHECK_ENABLED` | nein | `true` | Startwert der Einstellung `update_check.enabled`. Ob die Einstellungsseite „Version und Updates“ bei der Image-Registry nach einer neueren Version fragen darf. `false` für Server ohne ausgehende Verbindung. |
 | `KRAMR_DEFAULT_TELEMETRY_ENABLED` | nein | `false` | Startwert der Einstellung `telemetry.enabled`. Ob die anonyme Nutzungsstatistik von Anfang an gesendet wird. Bei `KRAMR_ENVIRONMENT=demo` immer aus. |
+| `KRAMR_DEFAULT_BOOKING_PHOTOS_RETURN_ENABLED` | nein | `true` | Startwert der Einstellung `booking_photos.return_enabled`. Ob sich bei der Rückgabe Fotos vom Material aufnehmen lassen. |
+| `KRAMR_DEFAULT_BOOKING_PHOTOS_RETENTION_MONTHS` | nein | `12` | Startwert der Einstellung `booking_photos.retention_months`. Wie viele Monate nach der vollständigen Rückgabe kramr die Fotos einer Buchung löscht, 0 bis 120. `0` löscht nie. |
 | `KRAMR_DEFAULT_ADDRESS_FORM` | nein | `informal` | Startwert der Einstellung `ui.address_form`. Ob die deutschen Texte „Du“ (`informal`) oder „Sie“ (`formal`) sagen, in E-Mails, Einbettung und Anfrageseiten. |
 
 Diese Variablen gelten nur, solange die Einstellung in der Oberfläche noch nicht gespeichert wurde.
