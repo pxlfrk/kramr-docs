@@ -19,14 +19,14 @@ Die Art legst du beim Anlegen fest.
 
 ## Das Materialdetail
 
-Ein Klick auf den Namen eines Materials öffnet sein Detail mit den Karten Kernfelder, Ansprechperson, Bilder, Dokumente und Links, Verfügbarkeit und Preis, Bestandsart und Parameter.
+Ein Klick auf den Namen eines Materials öffnet sein Detail mit den Karten Kernfelder, Ansprechperson, Bilder, Dokumente und Links, Verfügbarkeit und Preis, Bestandsart, Abholung und Rückgabe und Parameter.
 Ein Klick auf die Überschrift einer Karte klappt sie zu oder wieder auf, über den Karten stehen „Alle aufklappen“ und „Alle zuklappen“.
 Zugeklappt nennt eine Karte in ihrer Kopfzeile das Wichtigste, etwa die Preise je Tarif oder ob die Ansprechperson geerbt oder am Material gesetzt ist.
 
 ![Das Materialdetail eines Zelts mit geöffneter Karte „Kernfelder“ und zugeklappten Karten, die ihren Inhalt in der Kopfzeile nennen](./material-detail-hell.webp)
 
 Die Kernfelder sind beim Öffnen immer aufgeklappt.
-Bilder, Dokumente und Links und Parameter stehen zu, solange nichts darin ist.
+Bilder, Dokumente und Links, Abholung und Rückgabe und Parameter stehen zu, solange nichts darin ist.
 Klappst du eine andere Karte zu, bleibt sie auf diesem Gerät auch bei den nächsten Materialien zu, bis du sie wieder aufklappst.
 Hast du in einer zugeklappten Karte etwas geändert und noch nicht gespeichert, steht dort „geändert“.
 
@@ -37,6 +37,13 @@ Markiere Text und wähle das Format über die Buttons über dem Feld; die Tasten
 Wer Markdown kennt, tippt es direkt, zum Beispiel `**fett**` oder einen Bindestrich mit Leerzeichen am Zeilenanfang, oder schaltet mit „Markdown“ auf den Quelltext um.
 Links sind nur auf Webadressen mit `https://` und auf E-Mail-Adressen möglich.
 In der Einbettung auf eurer Website erscheint die Beschreibung genauso formatiert.
+
+### Fotos bei der Rückgabe empfehlen
+
+Bei manchem Material lohnt sich bei jeder Rückgabe ein Foto, etwa bei einem Anhänger oder einem Kühlschrank.
+Schalte dafür in der Karte „Abholung und Rückgabe“ **Fotos bei der Rückgabe empfehlen** ein und schreibe bei Bedarf dazu, was zu sehen sein soll, zum Beispiel „Typenschild und Innenraum“.
+Der Hinweis steht dann bei der Rückgabe an der Position, bis ein Foto da ist.
+Er erinnert nur und verhindert keine Rückgabe, siehe [Fotos und Vermerk](../pickup-and-return/index.md#fotos-und-vermerk).
 
 ## Kategorien, Parameter und Bilder
 

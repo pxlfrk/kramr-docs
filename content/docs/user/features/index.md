@@ -32,7 +32,7 @@ Er ist ein Hinweis, keine Sperre.
 - [Leihschein und Bestätigung](../lending-slip/index.md): was die ausleihende Person bekommt und bestätigt
 - [Ansprechpersonen und Rücksprache](../consultation/index.md): wen du vor der Genehmigung fragst
 - [Konflikte und Sperren](../conflicts-and-blocks/index.md)
-- [Abholung und Rückgabe](../pickup-and-return/index.md), mit Rückgabezustand und Packliste
+- [Abholung und Rückgabe](../pickup-and-return/index.md), mit Rückgabezustand, Fotos und Packliste
 - [Kalenderansicht](../calendar/index.md)
 
 ## Kontakte

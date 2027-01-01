@@ -86,11 +86,22 @@ Was sofort gespeichert wird, etwa ein Logo oder ein externer Kalender, steht in 
 | Organisation | Recht und Datenschutz | `legal.privacy_policy_url`, `legal.links` und `contacts.inactivity_period_days` |
 | Organisation | E-Mail-Texte | die `request_mail.*`-Texte, siehe [E-Mail-Texte](#e-mail-texte-an-anfragende) |
 | System | Benachrichtigungen | `reminder.lead_time_days` (Erinnerungen an das Team), die sechs Schlüssel `borrower_reminder.*` (Erinnerungen an Ausleihende), die Empfänger (`notification.notify_creator`, `notification.notify_admins_on_new_booking`, `notification.always_notify_recipients`) und `notification.webhook_url`; darunter die fehlgeschlagenen Benachrichtigungen der letzten 7 Tage |
+| System | Funktionen | `booking_photos.return_enabled` und `booking_photos.retention_months`, siehe [Optionale Funktionen](#optionale-funktionen) |
 | System | Externe Kalender | `calendar.subscriptions_enabled` und die eingebundenen Kalender, siehe [Externe Kalender](externe-kalender.md) |
 | System | Website-Einbindung | `embed.allowed_origins` und die Einbettungen |
 | System | Version und Updates | die laufende Version und `update_check.enabled` |
 
 Die frühere Adresse `/settings` führt auf die Seite „Auftritt“.
+
+## Optionale Funktionen
+
+Unter *Verwaltung › System › Funktionen* schaltest du Funktionen, die nicht jede Organisation braucht, für alle ein oder aus.
+Zurzeit sind das die [Fotos bei der Rückgabe](../../user/pickup-and-return/index.md#fotos-und-vermerk), ab Werk eingeschaltet.
+
+- Schaltest du die Fotos aus, verschwinden Kamera und vorhandene Fotos aus der Oberfläche.
+  Gelöscht wird dadurch nichts; schaltest du sie wieder ein, sind die Fotos wieder da, soweit ihre Löschfrist nicht abgelaufen ist.
+- „Fotos löschen nach“ legt die Löschfrist fest; sie gilt auch für ausgeblendete Fotos und lässt sich nur ändern, solange die Funktion an ist.
+- „Fotos bei der Abholung“ ist noch gesperrt und kommt mit einer späteren Version.
 
 ## Wie die Geschäftsstelle heißt
 

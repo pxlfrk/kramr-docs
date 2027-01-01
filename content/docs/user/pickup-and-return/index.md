@@ -1,6 +1,6 @@
 ---
 title: Abholung und Rückgabe
-description: Material in Teilen abholen und zurückgeben und den Zustand bei der Rückgabe festhalten.
+description: Material in Teilen abholen und zurückgeben und den Zustand bei der Rückgabe mit Vermerk und Fotos festhalten.
 audience: user
 order: 43
 ---
@@ -60,9 +60,37 @@ Bei jeder Rückgabe hältst du fest, in welchem Zustand das Material zurückkomm
 - Sinkt der Bestand so, dass eine genehmigte Buchung mehr verlangt, als vorhanden ist, bekommt diese Buchung einen Konflikt-Hinweis, und die zuständige Person wird benachrichtigt.
 
 Nimmst du „Zurückgegeben“ zurück, entfernt kramr die erfassten Rückgaben und gibt dem Bestand zurück, was sie abgezogen haben.
+Die Fotos dieser Rückgaben werden dabei gelöscht.
 
 Wurde Material beschädigt oder ist es verloren, kannst du die Kosten gleich vormerken: Im Reiter „Erfasst“ gibt es bei dem Vorgang die Schaltfläche „Zusatzkosten vormerken“.
 Was dabei gilt, steht unter [Zusatzkosten](../pricing/index.md#zusatzkosten-bei-schaden-verunreinigung-und-verlust).
+
+## Fotos und Vermerk
+
+Bei jeder Position stehen oben rechts zwei Symbole: die Kamera für Fotos und die Sprechblase für einen Vermerk.
+Beides ist freiwillig.
+
+- **Foto aufnehmen:** Am Smartphone öffnet sich direkt die Kamera, am Rechner wählst du eine oder mehrere Dateien aus.
+  Fotografiere nur das Material, keine Personen.
+- Fotos werden im Hintergrund hochgeladen, du kannst währenddessen weiterarbeiten.
+  „Erfasste Rückgaben buchen“ wartet, bis alle oben sind.
+- Hat ein Foto einen Fehler, tippe auf „Erneut versuchen“ oder buche ohne das Foto.
+- Hast du eine Menge auf mehrere Zustände aufgeteilt, legt „Nächstes Foto gehört zu“ fest, wozu das nächste Foto gehört.
+- Je Rückgabevorgang sind bis zu 10 Fotos möglich.
+- Vergessen? Unter „Erfasst“ kannst du Fotos auch nach dem Buchen hinzufügen.
+
+Tippe auf ein Foto, um es groß zu sehen, herunterzuladen oder zu entfernen.
+Ein entferntes Foto holst du mit „Rückgängig“ gleich wieder zurück.
+
+Steht an einer Position **Fotos empfohlen**, hat jemand am Material hinterlegt, dass Fotos hier sinnvoll sind, oft mit einem Hinweis, was darauf zu sehen sein soll.
+Zurücknehmen kannst du das Material auch ohne.
+
+Alle, die die Buchung sehen dürfen, sehen auch ihre Fotos: in der Buchung, in der Historie des Materials und beim Vormerken von Zusatzkosten.
+Nach außen zeigt kramr sie nie.
+Nach einer Frist löscht kramr die Fotos von selbst, ab Werk 12 Monate nach der vollständigen Rückgabe.
+Fotos von beschädigtem oder verlorenem Material bleiben, solange die Zahlung offen ist.
+
+Siehst du keine Kamera, ist die Funktion ausgeschaltet; ein Admin ändert das unter *Verwaltung › System › Funktionen*.
 
 ## Eine erfasste Rückgabe korrigieren
 
@@ -79,6 +107,7 @@ Hast du eine Rückgabe falsch erfasst, korrigierst du genau diese eine:
    Du kannst trotzdem korrigieren.
 4. Nach dem Bestätigen ist die Rückgabe entfernt, und ihre Werte stehen unter „Offen“ als Eingabe.
    Ändere sie und buche sie mit „Erfasste Rückgaben buchen“ neu.
+   Fotos bleiben dabei erhalten.
 
 Ist die Bezeichnung einer verlorenen oder beschädigten Einheit inzwischen an eine andere Einheit vergeben, bleibt die Einheit archiviert, und kramr weist darauf hin.
 Eine archivierte Buchung lässt sich nicht korrigieren.
